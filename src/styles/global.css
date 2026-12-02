@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+
+@import "tailwindcss";
+
+/* =========================================
+   DZ IT — DESIGN SYSTEM
+========================================= */
+
+@theme {
+  --color-dzit-green: #009574;
+  --color-dzit-green-dark: #007A60;
+  --color-dzit-green-light: #E8F5F1;
+
+  --color-dzit-red: #ED1C24;
+  --color-dzit-grey: #818485;
+
+  --color-dzit-ink: #172D29;
+  --color-dzit-muted: #68716E;
+
+  --color-dzit-background: #FFFFFF;
+  --color-dzit-surface: #F5F7F6;
+  --color-dzit-border: #E5EAE7;
+
+  --font-sans: "Manrope", "Noto Sans Arabic", sans-serif;
+
+  --radius-card: 1rem;
+  --radius-button: 0.5rem;
+
+  --shadow-card: 0 8px 30px rgb(23 45 41 / 5%);
+}
+
+/* =========================================
+   CSS VARIABLES
+========================================= */
+
+:root {
+  color-scheme: light;
+
+  --page-width: 1280px;
+  --page-padding: 24px;
+
+  --transition-base: 250ms ease;
+}
+
+/* =========================================
+   RESET & BASE
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--color-dzit-background);
+  color: var(--color-dzit-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+body,
+button,
+input,
+textarea {
+  font-family: var(--font-sans);
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  color: white;
+  background: var(--color-dzit-green);
+}
+
+/* =========================================
+   GLOBAL UTILITIES
+========================================= */
+
+.container {
+  width: min(
+    calc(100% - var(--page-padding) * 2),
+    var(--page-width)
+  );
+  margin-inline: auto;
+}
+
+.section-padding {
+  padding-block: 100px;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.dzit-accent {
+  color: var(--color-dzit-green);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+  :root {
+    --page-padding: 20px;
+  }
+
+  .section-padding {
+    padding-block: 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,217 @@
+
+<section class="hero">
+  <img
+    class="hero-background"
+    src="/images/general/hero-infrastructure.webp"
+    alt="Modern enterprise data center infrastructure"
+    fetchpriority="high"
+  />
+
+  <div class="hero-overlay"></div>
+
+  <div class="container hero-content">
+
+    <div class="eyebrow">
+      <span class="eyebrow-line"></span>
+      DZ IT — SOLUTIONS & SYSTEMS
+    </div>
+
+    <h1>
+      La technologie au service de
+      <span>votre performance.</span>
+    </h1>
+
+    <p class="hero-description">
+      Des solutions technologiques intégrées pour répondre
+      aux enjeux d'infrastructure, de sécurité et de
+      transformation des entreprises.
+    </p>
+
+    <div class="hero-actions">
+      <a href="/fr/solutions" class="primary-button">
+        Découvrir nos solutions ↗
+      </a>
+
+      <a href="/fr/about" class="secondary-button">
+        Découvrir DZ IT →
+      </a>
+    </div>
+
+  </div>
+
+  <div class="hero-bottom">
+    <span>01 / TECHNOLOGY</span>
+    <span>Infrastructure · Security · Systems</span>
+    <span>DZ IT</span>
+  </div>
+
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    width: 100%;
+    min-height: 680px;
+    min-height: min(760px, calc(100svh - 94px));
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: #123c32;
+    color: white;
+  }
+
+  .hero-background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(
+        90deg,
+        rgba(5, 31, 25, 0.94) 0%,
+        rgba(5, 31, 25, 0.78) 42%,
+        rgba(5, 31, 25, 0.25) 100%
+      ),
+      linear-gradient(
+        0deg,
+        rgba(5, 31, 25, 0.45),
+        transparent 40%
+      );
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding-block: 110px 140px;
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+  }
+
+  .eyebrow-line {
+    width: 32px;
+    height: 2px;
+    background: #ed1c24;
+  }
+
+  .hero h1 {
+    max-width: 850px;
+    margin: 32px 0 24px;
+    font-size: clamp(46px, 6.2vw, 86px);
+    line-height: 1.08;
+    letter-spacing: -3px;
+    font-weight: 800;
+    text-wrap: balance;
+  }
+
+  .hero h1 span {
+    display: block;
+    color: #42c7a4;
+  }
+
+  .hero-description {
+    max-width: 590px;
+    color: rgba(255,255,255,.82);
+    font-size: 17px;
+    line-height: 1.9;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 28px;
+    margin-top: 38px;
+  }
+
+  .primary-button {
+    padding: 17px 24px;
+    background: #009574;
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    transition: background 200ms ease;
+  }
+
+  .primary-button:hover {
+    background: #007a60;
+  }
+
+  .secondary-button {
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .secondary-button:hover {
+    color: #42c7a4;
+  }
+
+  .hero-bottom {
+    position: absolute;
+    z-index: 2;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(1280px, calc(100% - 48px));
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,.25);
+    color: rgba(255,255,255,.8);
+    font-size: 10px;
+    letter-spacing: 1.4px;
+  }
+
+  @media (max-width: 768px) {
+    .hero {
+      min-height: 680px;
+      min-height: calc(100svh - 76px);
+    }
+
+    .hero-overlay {
+      background: linear-gradient(
+        90deg,
+        rgba(5,31,25,.90),
+        rgba(5,31,25,.55)
+      );
+    }
+
+    .hero-content {
+      padding-block: 80px 115px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 10vw, 64px);
+      letter-spacing: -2px;
+    }
+
+    .hero-description {
+      font-size: 14px;
+    }
+
+    .hero-bottom {
+      width: calc(100% - 40px);
+      font-size: 9px;
+    }
+
+    .hero-bottom span:nth-child(2) {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,37 @@
+
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+  lang?: "fr" | "ar" | "en";
+}
+
+const {
+  title,
+  description = "DZ IT — Solutions & Systems. Votre partenaire technologique.",
+  lang = "fr",
+} = Astro.props;
+
+const direction = lang === "ar" ? "rtl" : "ltr";
+---
+
+<!doctype html>
+<html lang={lang} dir={direction}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#009574" />
+
+    <title>{title} | DZ IT</title>
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+
+  <body>
+    <slot />
+  </body>
+</html>

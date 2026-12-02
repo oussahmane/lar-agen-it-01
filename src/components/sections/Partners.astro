@@ -1,0 +1,178 @@
+
+---
+const partners = [
+  { name: "Cisco", file: "cisco.svg" },
+  { name: "Hewlett Packard", file: "hp.svg" },
+  { name: "Dell", file: "dell.svg" },
+  { name: "Fortinet", file: "fortinet.svg" },
+  { name: "Hikvision", file: "hikvision.svg" },
+  { name: "Alcatel", file: "alcatel.svg" },
+  { name: "Epson", file: "epson.svg" },
+  { name: "Black Box", file: "blackbox.svg" },
+];
+---
+
+<section class="partners-section" id="partners">
+  <div class="container">
+
+    <div class="partners-heading">
+      <div class="section-eyebrow">
+        <span></span>
+        NOTRE ÉCOSYSTÈME TECHNOLOGIQUE
+      </div>
+
+      <h2>
+        Des technologies reconnues.
+        <span>Des solutions adaptées.</span>
+      </h2>
+
+      <p>
+        Les fabricants et marques technologiques présentés
+        sur notre ancien site témoignent de notre univers
+        de solutions et d'équipements professionnels.
+      </p>
+    </div>
+
+    <div class="partners-grid">
+      {partners.map((partner) => (
+        <div class="partner-item" title={partner.name}>
+          <img
+            src={`/images/partners/${partner.file}`}
+            alt={partner.name}
+            loading="lazy"
+          />
+        </div>
+      ))}
+    </div>
+
+    <div class="partners-note">
+      <span></span>
+      Marques présentées à titre indicatif — partenariats à confirmer.
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .partners-section {
+    padding-block: 95px;
+    background: #f5f7f6;
+    border-top: 1px solid #e5eae7;
+  }
+
+  .partners-heading {
+    max-width: 720px;
+    margin: 0 auto 55px;
+    text-align: center;
+  }
+
+  .section-eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #009574;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+  }
+
+  .section-eyebrow span {
+    width: 25px;
+    height: 2px;
+    background: #ed1c24;
+  }
+
+  .partners-heading h2 {
+    margin: 22px 0 15px;
+    color: #172d29;
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.2;
+    letter-spacing: -1.8px;
+    font-weight: 800;
+  }
+
+  .partners-heading h2 span {
+    display: block;
+    color: #009574;
+  }
+
+  .partners-heading p {
+    max-width: 560px;
+    margin: 0 auto;
+    color: #68716e;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .partners-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid #dfe7e2;
+    border-left: 1px solid #dfe7e2;
+    background: white;
+  }
+
+  .partner-item {
+    min-height: 125px;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid #dfe7e2;
+    border-bottom: 1px solid #dfe7e2;
+    transition: background 200ms ease;
+  }
+
+  .partner-item:hover {
+    background: #e8f5f1;
+  }
+
+  .partner-item img {
+    width: 100%;
+    max-width: 135px;
+    max-height: 55px;
+    object-fit: contain;
+    filter: grayscale(1);
+    opacity: .65;
+    transition: filter 250ms ease, opacity 250ms ease;
+  }
+
+  .partner-item:hover img {
+    filter: grayscale(0);
+    opacity: 1;
+  }
+
+  .partners-note {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 25px;
+    color: #818485;
+    font-size: 10px;
+    text-align: center;
+  }
+
+  .partners-note span {
+    width: 6px;
+    height: 6px;
+    background: #ed1c24;
+    border-radius: 50%;
+  }
+
+  @media (max-width: 650px) {
+    .partners-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .partner-item {
+      min-height: 100px;
+      padding: 18px;
+    }
+
+    .partners-section {
+      padding-block: 70px;
+    }
+  }
+</style>

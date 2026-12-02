@@ -1,0 +1,441 @@
+
+---
+const contactEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? "";
+---
+
+<section class="contact-section">
+  <div class="contact-container">
+    <div class="contact-intro">
+      <span class="eyebrow">CONTACT</span>
+      <h1>Parlons de votre <span>prochain projet.</span></h1>
+      <p>
+        Vous avez un besoin en infrastructure IT, en solutions technologiques
+        ou en systèmes de sécurité ? Présentez-nous votre projet.
+        Notre équipe pourra étudier votre demande.
+      </p>
+
+      <div class="contact-info">
+        <div class="info-item">
+          <span class="info-icon">01</span>
+          <div>
+            <h3>Solutions IT</h3>
+            <p>Des solutions adaptées à vos besoins professionnels.</p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <span class="info-icon">02</span>
+          <div>
+            <h3>Infrastructure & réseaux</h3>
+            <p>Des infrastructures techniques pensées pour votre activité.</p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <span class="info-icon">03</span>
+          <div>
+            <h3>Systèmes de sécurité</h3>
+            <p>Des solutions pour renforcer la sécurité de vos installations.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-card">
+      <div class="form-heading">
+        <span>VOTRE DEMANDE</span>
+        <h2>Envoyez-nous un message</h2>
+        <p>Les champs marqués d'un * sont obligatoires.</p>
+      </div>
+
+      <form
+        id="contact-form"
+        data-endpoint={contactEndpoint}
+      >
+        <div class="form-grid">
+          <label>
+            Nom complet *
+            <input
+              type="text"
+              name="name"
+              placeholder="Votre nom"
+              autocomplete="name"
+              required
+              minlength="2"
+            />
+          </label>
+
+          <label>
+            Adresse e-mail *
+            <input
+              type="email"
+              name="email"
+              placeholder="vous@entreprise.com"
+              autocomplete="email"
+              required
+            />
+          </label>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            Entreprise
+            <input
+              type="text"
+              name="company"
+              placeholder="Nom de votre entreprise"
+              autocomplete="organization"
+            />
+          </label>
+
+          <label>
+            Téléphone
+            <input
+              type="tel"
+              name="phone"
+              placeholder="Votre numéro de téléphone"
+              autocomplete="tel"
+            />
+          </label>
+        </div>
+
+        <label>
+          Domaine concerné *
+          <select name="service" required>
+            <option value="">Sélectionnez un domaine</option>
+            <option value="Solutions IT">Solutions IT</option>
+            <option value="Téléphonie et collaboration">Téléphonie et collaboration</option>
+            <option value="Équipements">Équipements</option>
+            <option value="Infrastructure IT">Infrastructure IT</option>
+            <option value="Systèmes de sécurité">Systèmes de sécurité</option>
+            <option value="Affichage">Affichage</option>
+            <option value="Autre">Autre demande</option>
+          </select>
+        </label>
+
+        <label>
+          Votre message *
+          <textarea
+            name="message"
+            rows="5"
+            placeholder="Décrivez brièvement votre besoin..."
+            required
+            minlength="10"
+          ></textarea>
+        </label>
+
+        <!-- Honeypot anti-spam: keep hidden from real users -->
+        <div class="form-honeypot" aria-hidden="true">
+          <label>
+            Ne pas remplir
+            <input type="text" name="website" tabindex="-1" autocomplete="off" />
+          </label>
+        </div>
+
+        <button type="submit" id="contact-submit">
+          Envoyer ma demande
+          <span aria-hidden="true">→</span>
+        </button>
+
+        <p id="contact-status" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-section {
+    padding: 110px 24px;
+    background: #f7f9f8;
+  }
+
+  .contact-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 90px;
+    align-items: start;
+  }
+
+  .eyebrow,
+  .form-heading > span {
+    color: #159b79;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+  }
+
+  .contact-intro h1 {
+    margin: 20px 0;
+    color: #102c27;
+    font-size: clamp(38px, 5vw, 58px);
+    line-height: 1.12;
+    letter-spacing: -2px;
+  }
+
+  .contact-intro h1 span {
+    color: #159b79;
+  }
+
+  .contact-intro > p {
+    max-width: 480px;
+    color: #66736f;
+    line-height: 1.8;
+    font-size: 16px;
+  }
+
+  .contact-info {
+    margin-top: 50px;
+    display: grid;
+    gap: 28px;
+  }
+
+  .info-item {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+  }
+
+  .info-icon {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    color: #159b79;
+    background: #e3f4ed;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .info-item h3 {
+    margin: 0 0 6px;
+    color: #18342e;
+    font-size: 16px;
+  }
+
+  .info-item p {
+    margin: 0;
+    color: #77827e;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .contact-form-card {
+    padding: 42px;
+    background: white;
+    border: 1px solid #e8eeeb;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(16, 44, 39, 0.06);
+  }
+
+  .form-heading h2 {
+    margin: 12px 0 8px;
+    color: #102c27;
+    font-size: 28px;
+    letter-spacing: -0.7px;
+  }
+
+  .form-heading p {
+    margin: 0 0 30px;
+    color: #89938f;
+    font-size: 13px;
+  }
+
+  #contact-form {
+    display: grid;
+    gap: 20px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  #contact-form label {
+    display: grid;
+    gap: 9px;
+    color: #344b45;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  #contact-form input,
+  #contact-form select,
+  #contact-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 15px;
+    border: 1px solid #e2e9e5;
+    border-radius: 9px;
+    background: #fbfcfb;
+    color: #18342e;
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  #contact-form input:focus,
+  #contact-form select:focus,
+  #contact-form textarea:focus {
+    border-color: #159b79;
+    box-shadow: 0 0 0 3px rgba(21, 155, 121, 0.1);
+  }
+
+  #contact-form textarea {
+    resize: vertical;
+    min-height: 130px;
+  }
+
+  #contact-form button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px 22px;
+    border: 0;
+    border-radius: 9px;
+    background: #159b79;
+    color: white;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  #contact-form button:hover {
+    background: #107d62;
+    transform: translateY(-2px);
+  }
+
+  #contact-form button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+    transform: none;
+  }
+
+  .form-status {
+    min-height: 20px;
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .form-status.success {
+    color: #13845f;
+  }
+
+  .form-status.error {
+    color: #c0392b;
+  }
+
+  .form-honeypot {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 850px) {
+    .contact-container {
+      grid-template-columns: 1fr;
+      gap: 45px;
+    }
+
+    .contact-section {
+      padding: 75px 20px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .contact-form-card {
+      padding: 25px 18px;
+    }
+
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .contact-intro h1 {
+      letter-spacing: -1px;
+    }
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#contact-form");
+
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const status = document.querySelector<HTMLParagraphElement>("#contact-status");
+    const submitButton = document.querySelector<HTMLButtonElement>("#contact-submit");
+    const endpoint = form.dataset.endpoint;
+
+    if (!status || !submitButton) return;
+
+    if (!endpoint) {
+      status.textContent =
+        "Le formulaire n'est pas encore connecté. Veuillez réessayer ultérieurement.";
+      status.className = "form-status error";
+      return;
+    }
+
+    const data = new FormData(form);
+
+    // Basic honeypot check.
+    if (String(data.get("website") ?? "").trim() !== "") {
+      status.textContent = "Votre demande a été prise en compte.";
+      status.className = "form-status success";
+      form.reset();
+      return;
+    }
+
+    const payload = {
+      name: String(data.get("name") ?? "").trim(),
+      email: String(data.get("email") ?? "").trim(),
+      company: String(data.get("company") ?? "").trim(),
+      phone: String(data.get("phone") ?? "").trim(),
+      service: String(data.get("service") ?? ""),
+      message: String(data.get("message") ?? "").trim(),
+    };
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Envoi en cours...";
+    status.textContent = "";
+
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+
+      if (!response.ok) {
+        throw new Error("Request failed");
+      }
+
+      status.textContent =
+        "Merci ! Votre demande a été envoyée avec succès.";
+      status.className = "form-status success";
+      form.reset();
+    } catch {
+      status.textContent =
+        "Une erreur est survenue. Veuillez réessayer ou nous contacter par un autre moyen.";
+      status.className = "form-status error";
+    } finally {
+      submitButton.disabled = false;
+      submitButton.innerHTML = 'Envoyer ma demande <span aria-hidden="true">→</span>';
+    }
+  });
+</script>

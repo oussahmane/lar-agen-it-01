@@ -1,0 +1,237 @@
+
+---
+---
+
+<section class="contact-cta" id="contact">
+  <div class="container cta-container">
+
+    <div class="cta-content">
+      <div class="cta-eyebrow">
+        <span></span>
+        DONNONS VIE À VOS PROJETS
+      </div>
+
+      <h2>
+        Vous avez un projet
+        <span>technologique ?</span>
+      </h2>
+
+      <p>
+        Infrastructure IT, systèmes de sécurité ou équipements
+        professionnels : échangeons sur vos besoins et
+        construisons ensemble une solution adaptée.
+      </p>
+
+      <a href="/fr/contact" class="cta-button">
+        Parlons de votre projet
+        <span>↗</span>
+      </a>
+    </div>
+
+    <div class="cta-decoration" aria-hidden="true">
+      <div class="decoration-ring ring-one"></div>
+      <div class="decoration-ring ring-two"></div>
+      <div class="decoration-ring ring-three"></div>
+      <div class="decoration-center">
+        <span>DZ</span>
+        <strong>IT</strong>
+        <i></i>
+      </div>
+    </div>
+
+    <div class="cta-bottom">
+      <span>DZ IT — SOLUTIONS & SYSTEMS</span>
+      <span>VOTRE PARTENAIRE TECHNOLOGIQUE</span>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .contact-cta {
+    position: relative;
+    overflow: hidden;
+    background: #eaf5f1;
+    padding-block: 100px 30px;
+  }
+
+  .cta-container {
+    position: relative;
+    min-height: 380px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .cta-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+  }
+
+  .cta-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #009574;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+  }
+
+  .cta-eyebrow span {
+    width: 28px;
+    height: 2px;
+    background: #ed1c24;
+  }
+
+  .cta-content h2 {
+    margin: 23px 0;
+    color: #172d29;
+    font-size: clamp(40px, 5vw, 65px);
+    line-height: 1.1;
+    letter-spacing: -2.5px;
+    font-weight: 800;
+  }
+
+  .cta-content h2 span {
+    display: block;
+    color: #009574;
+  }
+
+  .cta-content p {
+    max-width: 530px;
+    color: #68716e;
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .cta-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 35px;
+    margin-top: 25px;
+    padding: 17px 23px;
+    background: #009574;
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    transition: background 200ms ease, transform 200ms ease;
+  }
+
+  .cta-button:hover {
+    background: #007a60;
+    transform: translateY(-2px);
+  }
+
+  .cta-button span {
+    font-size: 18px;
+  }
+
+  .cta-decoration {
+    position: absolute;
+    width: 440px;
+    height: 440px;
+    right: -35px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+  }
+
+  .decoration-ring {
+    position: absolute;
+    border: 1px solid rgba(0,149,116,.17);
+    border-radius: 50%;
+  }
+
+  .ring-one {
+    width: 170px;
+    height: 170px;
+  }
+
+  .ring-two {
+    width: 290px;
+    height: 290px;
+  }
+
+  .ring-three {
+    width: 410px;
+    height: 410px;
+  }
+
+  .decoration-center {
+    width: 110px;
+    height: 110px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    background: #009574;
+    color: white;
+    box-shadow: 0 20px 60px rgba(0,149,116,.2);
+    font-size: 27px;
+    font-weight: 800;
+  }
+
+  .decoration-center strong {
+    color: white;
+  }
+
+  .decoration-center i {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    margin: -35px 0 0 47px;
+    background: #ed1c24;
+    border-radius: 50%;
+  }
+
+  .cta-bottom {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(0,149,116,.2);
+    color: #818485;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  @media (max-width: 850px) {
+    .cta-container {
+      min-height: auto;
+    }
+
+    .cta-decoration {
+      right: -200px;
+      opacity: .25;
+    }
+
+    .cta-content {
+      max-width: 600px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .contact-cta {
+      padding-block: 75px 25px;
+    }
+
+    .cta-content h2 {
+      font-size: 43px;
+      letter-spacing: -1.8px;
+    }
+
+    .cta-decoration {
+      right: -250px;
+    }
+
+    .cta-bottom {
+      flex-direction: column;
+    }
+  }
+</style>

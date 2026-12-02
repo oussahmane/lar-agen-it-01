@@ -1,0 +1,332 @@
+
+---
+const principles = [
+  {
+    number: "01",
+    title: "Des solutions sur mesure",
+    description:
+      "Des réponses adaptées aux besoins, aux contraintes et aux environnements de chaque entreprise.",
+  },
+  {
+    number: "02",
+    title: "Une expertise multidomaine",
+    description:
+      "Une approche qui associe ingénierie IT, infrastructures techniques et systèmes de sécurité.",
+  },
+  {
+    number: "03",
+    title: "Une vision intégrée",
+    description:
+      "Des domaines technologiques complémentaires pensés pour fonctionner ensemble.",
+  },
+  {
+    number: "04",
+    title: "Une approche orientée entreprise",
+    description:
+      "Des solutions conçues autour des enjeux opérationnels et des exigences des environnements professionnels.",
+  },
+];
+---
+
+<section class="why-section" id="approche">
+  <div class="why-background-pattern"></div>
+
+  <div class="container why-container">
+
+    <div class="why-heading">
+      <div class="why-eyebrow">
+        <span></span>
+        NOTRE APPROCHE
+      </div>
+
+      <h2>
+        Comprendre vos enjeux.
+        <span>Concevoir les bonnes solutions.</span>
+      </h2>
+
+      <p>
+        Chaque environnement professionnel est différent.
+        Notre approche repose sur la compréhension de vos besoins
+        et la conception de solutions technologiques adaptées.
+      </p>
+    </div>
+
+    <div class="why-content">
+
+      <div class="why-visual">
+        <img
+          src="/images/general/why-dzit.webp"
+          alt="Infrastructure réseau et équipements technologiques professionnels"
+          loading="lazy"
+        />
+
+        <div class="why-image-overlay"></div>
+
+        <div class="why-image-caption">
+          <span>DZ IT</span>
+          <span>SOLUTIONS & SYSTEMS</span>
+        </div>
+
+        <div class="why-image-mark">
+          <span class="mark-circle"></span>
+          TECHNOLOGY INTEGRATION
+        </div>
+      </div>
+
+      <div class="principles">
+        {principles.map((principle) => (
+          <article class="principle">
+            <span class="principle-number">{principle.number}</span>
+
+            <div class="principle-content">
+              <h3>{principle.title}</h3>
+              <p>{principle.description}</p>
+            </div>
+
+            <span class="principle-arrow">↗</span>
+          </article>
+        ))}
+      </div>
+
+    </div>
+
+    <div class="why-bottom">
+      <span>INGÉNIERIE IT · INFRASTRUCTURE · SÉCURITÉ</span>
+      <span class="bottom-accent"></span>
+      <span>DZ IT — SOLUTIONS & SYSTEMS</span>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .why-section {
+    position: relative;
+    overflow: hidden;
+    padding-block: 110px;
+    background: #102f29;
+    color: white;
+  }
+
+  .why-background-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: .08;
+    background-image:
+      linear-gradient(rgba(255,255,255,.15) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.15) 1px, transparent 1px);
+    background-size: 65px 65px;
+    mask-image: linear-gradient(90deg, transparent, black);
+  }
+
+  .why-container {
+    position: relative;
+    z-index: 1;
+  }
+
+  .why-heading {
+    max-width: 800px;
+    margin-bottom: 60px;
+  }
+
+  .why-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #58c9a9;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+  }
+
+  .why-eyebrow span {
+    width: 28px;
+    height: 2px;
+    background: #ed1c24;
+  }
+
+  .why-heading h2 {
+    margin: 23px 0;
+    font-size: clamp(37px, 4.5vw, 61px);
+    line-height: 1.13;
+    letter-spacing: -2.5px;
+    font-weight: 800;
+  }
+
+  .why-heading h2 span {
+    display: block;
+    color: #58c9a9;
+  }
+
+  .why-heading p {
+    max-width: 600px;
+    color: rgba(255,255,255,.65);
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .why-content {
+    display: grid;
+    grid-template-columns: .95fr 1.05fr;
+    gap: 65px;
+    align-items: stretch;
+  }
+
+  .why-visual {
+    position: relative;
+    min-height: 510px;
+    overflow: hidden;
+    background: #234b40;
+  }
+
+  .why-visual img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .why-image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      transparent 45%,
+      rgba(7,28,23,.85)
+    );
+  }
+
+  .why-image-caption {
+    position: absolute;
+    bottom: 28px;
+    left: 28px;
+    right: 28px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: white;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+
+  .why-image-mark {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 15px;
+    background: white;
+    color: #172d29;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+
+  .mark-circle {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ed1c24;
+  }
+
+  .principles {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .principle {
+    display: grid;
+    grid-template-columns: 38px 1fr 25px;
+    align-items: start;
+    gap: 18px;
+    padding: 27px 0;
+    border-bottom: 1px solid rgba(255,255,255,.16);
+    transition: padding 200ms ease;
+  }
+
+  .principle:first-child {
+    border-top: 1px solid rgba(255,255,255,.16);
+  }
+
+  .principle:hover {
+    padding-inline: 8px;
+  }
+
+  .principle-number {
+    color: #58c9a9;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .principle-content h3 {
+    margin: 0;
+    color: white;
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  .principle-content p {
+    margin: 9px 0 0;
+    color: rgba(255,255,255,.58);
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .principle-arrow {
+    color: #58c9a9;
+    font-size: 18px;
+    transition: transform 200ms ease;
+  }
+
+  .principle:hover .principle-arrow {
+    transform: translate(3px, -3px);
+  }
+
+  .why-bottom {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 65px;
+    color: rgba(255,255,255,.45);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .bottom-accent {
+    width: 45px;
+    height: 2px;
+    background: #ed1c24;
+  }
+
+  @media (max-width: 850px) {
+    .why-content {
+      grid-template-columns: 1fr;
+      gap: 35px;
+    }
+
+    .why-visual {
+      min-height: 400px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .why-section {
+      padding-block: 75px;
+    }
+
+    .why-heading h2 {
+      letter-spacing: -1.5px;
+    }
+
+    .why-visual {
+      min-height: 320px;
+    }
+
+    .why-bottom {
+      flex-wrap: wrap;
+    }
+  }
+</style>

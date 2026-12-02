@@ -1,0 +1,226 @@
+
+---
+const links = [
+  { /*label: "Accueil", href: "/pages/index.astro" */ },
+  { label: "Accueil", href: "/" },
+
+  { label: "À propos", href: "/fr/about" },
+  { label: "Solutions", href: "/fr/solutions" },
+  { label: "Services", href: "/fr/services" },
+  { label: "Réalisations", href: "/fr/projects" },
+  { label: "Partenaires", href: "/fr/partners" },
+];
+---
+
+<header class="site-header">
+  <div class="container nav-inner">
+    <a href="/fr/" class="brand" aria-label="DZ IT - Accueil">
+      <img
+        src="/images/logo/dzit-logo.png"
+        alt="DZ IT Solutions & Systems"
+      />
+    </a>
+
+    <nav class="desktop-nav" aria-label="Navigation principale">
+      {links.map((link) => (
+        <a
+          href={link.href}
+          class:list={["nav-link", { active: link.href === "/fr/" }]}
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="nav-actions">
+      <a href="/fr/contact" class="nav-contact">
+        Parlons de votre projet
+        <span aria-hidden="true">↗</span>
+      </a>
+
+      <details class="mobile-menu">
+        <summary aria-label="Ouvrir le menu">
+          <span></span>
+          <span></span>
+        </summary>
+
+        <nav class="mobile-nav" aria-label="Navigation mobile">
+          {links.map((link) => (
+            <a href={link.href}>{link.label}</a>
+          ))}
+          <a href="/fr/contact" class="mobile-contact">
+            Contactez-nous ↗
+          </a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgb(255 255 255 / 94%);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid #e9eeeb;
+  }
+
+  .nav-inner {
+    min-height: 94px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .brand img {
+    width: 168px;
+    height: auto;
+  }
+
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 2vw, 30px);
+  }
+
+  .nav-link {
+    position: relative;
+    color: #59645f;
+    font-size: 13px;
+    font-weight: 600;
+    transition: color 200ms ease;
+  }
+
+  .nav-link:hover,
+  .nav-link.active {
+    color: #009574;
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .nav-contact {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #009574;
+    color: white;
+    padding: 14px 18px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: background 200ms ease;
+  }
+
+  .nav-contact:hover {
+    background: #007a60;
+  }
+
+  .mobile-menu {
+    display: none;
+  }
+
+  @media (max-width: 1050px) {
+    .desktop-nav {
+      gap: 14px;
+    }
+
+    .brand img {
+      width: 140px;
+    }
+
+    .nav-contact {
+      padding: 12px;
+    }
+  }
+
+  @media (max-width: 850px) {
+    .nav-inner {
+      min-height: 76px;
+    }
+
+    .desktop-nav,
+    .nav-contact {
+      display: none;
+    }
+
+    .brand img {
+      width: 145px;
+    }
+
+    .mobile-menu {
+      display: block;
+      position: relative;
+    }
+
+    .mobile-menu summary {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      list-style: none;
+      border: 1px solid #e5ebe7;
+      border-radius: 5px;
+    }
+
+    .mobile-menu summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .mobile-menu summary span {
+      height: 2px;
+      width: 19px;
+      background: #009574;
+    }
+
+    .mobile-nav {
+      position: absolute;
+      top: 58px;
+      right: 0;
+      width: min(290px, calc(100vw - 40px));
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: white;
+      border: 1px solid #e5ebe7;
+      box-shadow: 0 15px 40px rgb(0 0 0 / 10%);
+      border-radius: 8px;
+    }
+
+    .mobile-nav a {
+      padding: 12px;
+      color: #172d29;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .mobile-nav a:hover {
+      background: #e8f5f1;
+      color: #009574;
+    }
+
+    .mobile-nav .mobile-contact {
+      background: #009574;
+      color: white;
+      margin-top: 6px;
+      border-radius: 5px;
+    }
+  }
+</style>
