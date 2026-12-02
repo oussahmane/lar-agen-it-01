@@ -22,3 +22,14 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+
+# Additional environment files
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+
+# Build output
+dist/

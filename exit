@@ -1,0 +1,44 @@
+ .gitignore                                                              |  11 [32m+++++++++++[m
+ .vscode/extensions.json                                                 |   4 [31m----[m
+ .vscode/launch.json                                                     |  11 [31m-----------[m
+ frontend-history.bundle                                                 | Bin [31m0[m -> [32m714303[m bytes
+ .env.example => frontend/.env.example                                   |   0
+ frontend/.gitignore                                                     |  24 [32m++++++++++++++++++++++++[m
+ AGENTS.md => frontend/AGENTS.md                                         |   0
+ frontend/README.md                                                      |  43 [32m+++++++++++++++++++++++++++++++++++++++++++[m
+ astro.config.mjs => frontend/astro.config.mjs                           |   0
+ package-lock.json => frontend/package-lock.json                         |   0
+ package.json => frontend/package.json                                   |   0
+ {public => frontend/public}/favicon.ico                                 | Bin
+ {public => frontend/public}/favicon.svg                                 |   0
+ {public => frontend/public}/images/general/about-infrastructure.webp    | Bin
+ {public => frontend/public}/images/general/hero-infrastructure.webp     | Bin
+ {public => frontend/public}/images/general/why-dzit.webp                | Bin
+ {public => frontend/public}/images/logo/dzit-logo.png                   | Bin
+ {public => frontend/public}/images/partners/alcatel.svg                 |   0
+ {public => frontend/public}/images/partners/blackbox.svg                |   0
+ {public => frontend/public}/images/partners/cisco.svg                   |   0
+ {public => frontend/public}/images/partners/dell.svg                    |   0
+ {public => frontend/public}/images/partners/epson.svg                   |   0
+ {public => frontend/public}/images/partners/fortinet.svg                |   0
+ {public => frontend/public}/images/partners/hikvision.svg               |   0
+ {public => frontend/public}/images/partners/hp.svg                      |   0
+ {public => frontend/public}/images/projects/access-control.webp         | Bin
+ {public => frontend/public}/images/projects/network-infrastructure.webp | Bin
+ {public => frontend/public}/images/projects/video-surveillance.webp     | Bin
+ {src => frontend/src}/components/layout/Footer.astro                    |   0
+ {src => frontend/src}/components/layout/Navbar.astro                    |   0
+ {src => frontend/src}/components/sections/AboutIntro.astro              |   0
+ {src => frontend/src}/components/sections/ContactCTA.astro              |   0
+ {src => frontend/src}/components/sections/ContactForm.astro             |   0
+ {src => frontend/src}/components/sections/Hero.astro                    |   0
+ {src => frontend/src}/components/sections/Partners.astro                |   0
+ {src => frontend/src}/components/sections/Projects.astro                |   0
+ {src => frontend/src}/components/sections/Services.astro                |   0
+ {src => frontend/src}/components/sections/WhyDzit.astro                 |   0
+ {src => frontend/src}/layouts/MainLayout.astro                          |   0
+ {src => frontend/src}/pages/fr/contact.astro                            |   0
+ {src => frontend/src}/pages/index.astro                                 |   0
+ {src => frontend/src}/styles/global.css                                 |   0
+ tsconfig.json => frontend/tsconfig.json                                 |   0
+ 43 files changed, 78 insertions(+), 15 deletions(-)
