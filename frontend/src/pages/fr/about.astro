@@ -1,0 +1,646 @@
+
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import Navbar from "../../components/layout/Navbar.astro";
+import Footer from "../../components/layout/Footer.astro";
+---
+
+<MainLayout
+  title="À propos de DZ IT"
+  description="Découvrez DZ IT, spécialiste de l'ingénierie IT, des infrastructures techniques et des systèmes de sécurité."
+  lang="fr"
+>
+  <Navbar />
+
+  <main>
+    <!-- HERO -->
+    <section class="about-hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <span class="eyebrow">QUI SOMMES-NOUS ?</span>
+        <h1>La technologie au service de vos ambitions.</h1>
+        <p>
+          Ingénierie IT, infrastructures techniques et systèmes de sécurité :
+          DZ IT accompagne les entreprises dans leurs projets technologiques.
+        </p>
+        <a href="/fr/contact" class="primary-button">
+          Parlons de votre projet <span>→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="intro-section section-padding">
+      <div class="intro-grid">
+        <div class="intro-image">
+          <img
+            src="/images/general/about-infrastructure.webp"
+            alt="Infrastructure informatique et équipements réseau"
+            loading="lazy"
+          />
+          <div class="image-label">
+            <span>IT</span>
+            <span>Infrastructure</span>
+            <span>Sécurité</span>
+          </div>
+        </div>
+
+        <div class="intro-content">
+          <span class="eyebrow">DZ IT — SOLUTIONS & SYSTEMS</span>
+          <h2>
+            Des solutions technologiques conçues autour de vos besoins.
+          </h2>
+
+          <p>
+            Axée sur les métiers de l'ingénierie IT, des infrastructures
+            techniques et des systèmes de sécurité, DZ IT propose des
+            solutions adaptées aux besoins des entreprises et aux exigences
+            de leurs environnements professionnels.
+          </p>
+
+          <p>
+            Notre approche associe les technologies informatiques,
+            l'intégration des infrastructures et les systèmes de sécurité
+            afin de répondre aux différents enjeux techniques des organisations.
+          </p>
+
+          <a href="/fr/services/solutions-it" class="text-link">
+            Découvrir nos solutions <span>→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERTISE -->
+    <section class="expertise-section section-padding">
+      <div class="section-heading">
+        <span class="eyebrow">NOTRE EXPERTISE</span>
+        <h2>Des compétences au croisement de plusieurs domaines.</h2>
+        <p>
+          Une approche globale des environnements informatiques et
+          des infrastructures techniques.
+        </p>
+      </div>
+
+      <div class="expertise-grid">
+        <article class="expertise-card">
+          <div class="card-number">01</div>
+          <div class="card-icon">⌘</div>
+          <h3>Ingénierie IT</h3>
+          <p>
+            Des solutions informatiques pour les entreprises, notamment
+            les infrastructures réseau, le stockage des données,
+            la cybersécurité et le support technique.
+          </p>
+          <a href="/fr/services/solutions-it">En savoir plus <span>→</span></a>
+        </article>
+
+        <article class="expertise-card">
+          <div class="card-number">02</div>
+          <div class="card-icon">▤</div>
+          <h3>Infrastructure technique</h3>
+          <p>
+            Installation et intégration d'infrastructures CFA,
+            notamment les infrastructures IT et les systèmes de sécurité.
+          </p>
+          <a href="/fr/services/infrastructure">En savoir plus <span>→</span></a>
+        </article>
+
+        <article class="expertise-card">
+          <div class="card-number">03</div>
+          <div class="card-icon">◈</div>
+          <h3>Systèmes de sécurité</h3>
+          <p>
+            Des solutions techniques destinées à répondre aux besoins
+            de sécurité et de contrôle des environnements professionnels.
+          </p>
+          <a href="/fr/services/systemes-securite">En savoir plus <span>→</span></a>
+        </article>
+      </div>
+    </section>
+
+    <!-- AREAS OF INTERVENTION -->
+    <section class="domains-section section-padding">
+      <div class="domains-grid">
+        <div class="domains-content">
+          <span class="eyebrow">NOS DOMAINES D'INTERVENTION</span>
+          <h2>Une vision intégrée de votre environnement technologique.</h2>
+          <p>
+            Les besoins technologiques d'une entreprise ne se limitent
+            pas à un seul équipement ou à une seule infrastructure.
+            DZ IT intervient sur plusieurs domaines complémentaires
+            pour proposer des réponses adaptées à chaque contexte.
+          </p>
+
+          <a href="/fr/contact" class="primary-button">
+            Discuter de vos besoins <span>→</span>
+          </a>
+        </div>
+
+        <div class="domain-list">
+          <a href="/fr/services/solutions-it" class="domain-item">
+            <span>01</span>
+            <strong>Solutions IT</strong>
+            <span class="domain-arrow">↗</span>
+          </a>
+
+          <a href="/fr/services/telephonie-collaboration" class="domain-item">
+            <span>02</span>
+            <strong>Téléphonie & collaboration</strong>
+            <span class="domain-arrow">↗</span>
+          </a>
+
+          <a href="/fr/services/equipements" class="domain-item">
+            <span>03</span>
+            <strong>Équipements informatiques</strong>
+            <span class="domain-arrow">↗</span>
+          </a>
+
+          <a href="/fr/services/infrastructure" class="domain-item">
+            <span>04</span>
+            <strong>Infrastructure IT</strong>
+            <span class="domain-arrow">↗</span>
+          </a>
+
+          <a href="/fr/services/systemes-securite" class="domain-item">
+            <span>05</span>
+            <strong>Systèmes de sécurité</strong>
+            <span class="domain-arrow">↗</span>
+          </a>
+
+          <a href="/fr/services/affichage" class="domain-item">
+            <span>06</span>
+            <strong>Solutions d'affichage</strong>
+            <span class="domain-arrow">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPROACH -->
+    <section class="approach-section section-padding">
+      <div class="approach-heading">
+        <span class="eyebrow">NOTRE APPROCHE</span>
+        <h2>Comprendre. Concevoir. Intégrer.</h2>
+        <p>
+          Chaque environnement professionnel présente des contraintes
+          et des besoins spécifiques. Notre démarche commence par
+          leur compréhension afin d'orienter les solutions proposées.
+        </p>
+      </div>
+
+      <div class="approach-grid">
+        <div class="approach-item">
+          <span>01</span>
+          <h3>Comprendre</h3>
+          <p>
+            Identifier les besoins, les contraintes et les objectifs
+            techniques de votre organisation.
+          </p>
+        </div>
+
+        <div class="approach-item">
+          <span>02</span>
+          <h3>Concevoir</h3>
+          <p>
+            Étudier une réponse adaptée à votre environnement
+            et aux technologies nécessaires.
+          </p>
+        </div>
+
+        <div class="approach-item">
+          <span>03</span>
+          <h3>Intégrer</h3>
+          <p>
+            Mettre en place une solution cohérente avec
+            votre infrastructure et vos besoins.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="about-cta">
+      <div>
+        <span class="eyebrow">VOTRE PROCHAIN PROJET</span>
+        <h2>Construisons ensemble votre environnement technologique.</h2>
+        <p>
+          Échangeons sur vos besoins en ingénierie IT,
+          infrastructures techniques et systèmes de sécurité.
+        </p>
+      </div>
+
+      <a href="/fr/contact" class="cta-button">
+        Contactez-nous <span>→</span>
+      </a>
+    </section>
+  </main>
+
+  <Footer />
+</MainLayout>
+
+<style>
+  :global(html) {
+    scroll-behavior: smooth;
+  }
+
+  .section-padding {
+    padding: 110px 24px;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    color: #159b79;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.2px;
+  }
+
+  .about-hero {
+    min-height: 570px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 90px 8%;
+    background:
+      linear-gradient(90deg, rgba(5, 26, 22, 0.94), rgba(5, 26, 22, 0.45)),
+      url("/images/general/hero-infrastructure.webp") center/cover no-repeat;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+  }
+
+  .hero-content h1 {
+    margin: 20px 0;
+    color: white;
+    font-size: clamp(42px, 6vw, 72px);
+    line-height: 1.08;
+    letter-spacing: -2px;
+  }
+
+  .hero-content p {
+    max-width: 590px;
+    color: #d1dfda;
+    font-size: 17px;
+    line-height: 1.8;
+  }
+
+  .primary-button,
+  .cta-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 25px;
+    padding: 16px 22px;
+    border-radius: 7px;
+    background: #159b79;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background .2s, transform .2s;
+  }
+
+  .primary-button:hover,
+  .cta-button:hover {
+    background: #107d62;
+    transform: translateY(-2px);
+  }
+
+  .intro-section {
+    background: white;
+  }
+
+  .intro-grid {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 85px;
+    align-items: center;
+  }
+
+  .intro-image {
+    position: relative;
+  }
+
+  .intro-image img {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    border-radius: 12px;
+  }
+
+  .image-label {
+    position: absolute;
+    left: 20px;
+    bottom: 20px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .image-label span {
+    padding: 9px 13px;
+    border-radius: 5px;
+    background: rgba(9, 35, 29, .88);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .intro-content h2,
+  .section-heading h2,
+  .domains-content h2,
+  .approach-heading h2 {
+    margin: 17px 0;
+    color: #102c27;
+    font-size: clamp(30px, 4vw, 43px);
+    line-height: 1.2;
+    letter-spacing: -1.3px;
+  }
+
+  .intro-content p,
+  .domains-content p,
+  .approach-heading p {
+    color: #687771;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  .text-link {
+    display: inline-flex;
+    gap: 12px;
+    margin-top: 20px;
+    color: #159b79;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .expertise-section {
+    background: #f6f9f7;
+  }
+
+  .section-heading {
+    max-width: 700px;
+    margin: 0 auto 55px;
+    text-align: center;
+  }
+
+  .section-heading p {
+    color: #74817c;
+    line-height: 1.8;
+  }
+
+  .expertise-grid {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+
+  .expertise-card {
+    position: relative;
+    padding: 35px 30px;
+    border: 1px solid #e6ece8;
+    border-radius: 12px;
+    background: white;
+    transition: transform .25s, box-shadow .25s;
+  }
+
+  .expertise-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 45px rgba(16, 44, 39, .07);
+  }
+
+  .card-number {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    color: #d9e9e2;
+    font-size: 25px;
+    font-weight: 900;
+  }
+
+  .card-icon {
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #e6f5ef;
+    color: #159b79;
+    font-size: 25px;
+  }
+
+  .expertise-card h3 {
+    margin: 28px 0 12px;
+    color: #16372f;
+    font-size: 20px;
+  }
+
+  .expertise-card p {
+    min-height: 115px;
+    color: #718079;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .expertise-card a {
+    display: inline-flex;
+    gap: 12px;
+    margin-top: 15px;
+    color: #159b79;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+  }
+
+  .domains-section {
+    background: white;
+  }
+
+  .domains-grid {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 90px;
+    align-items: center;
+  }
+
+  .domains-content p {
+    margin-bottom: 20px;
+  }
+
+  .domain-list {
+    border-top: 1px solid #e6ece8;
+  }
+
+  .domain-item {
+    display: grid;
+    grid-template-columns: 45px 1fr 25px;
+    align-items: center;
+    gap: 15px;
+    padding: 22px 5px;
+    border-bottom: 1px solid #e6ece8;
+    color: #18342e;
+    text-decoration: none;
+    transition: color .2s, padding .2s;
+  }
+
+  .domain-item:hover {
+    padding-left: 12px;
+    color: #159b79;
+  }
+
+  .domain-item > span:first-child {
+    color: #159b79;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .domain-item strong {
+    font-size: 15px;
+  }
+
+  .domain-arrow {
+    font-size: 19px;
+  }
+
+  .approach-section {
+    background: #f6f9f7;
+  }
+
+  .approach-heading {
+    max-width: 720px;
+    margin: 0 auto 55px;
+    text-align: center;
+  }
+
+  .approach-grid {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+  }
+
+  .approach-item {
+    padding-top: 25px;
+    border-top: 2px solid #dce9e2;
+  }
+
+  .approach-item > span {
+    color: #159b79;
+    font-size: 13px;
+    font-weight: 900;
+  }
+
+  .approach-item h3 {
+    margin: 15px 0 10px;
+    color: #18342e;
+    font-size: 21px;
+  }
+
+  .approach-item p {
+    color: #718079;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .about-cta {
+    padding: 75px max(24px, calc((100% - 1200px) / 2));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    background: #102c27;
+  }
+
+  .about-cta .eyebrow {
+    color: #58c9a6;
+  }
+
+  .about-cta h2 {
+    max-width: 680px;
+    margin: 15px 0;
+    color: white;
+    font-size: clamp(30px, 4vw, 43px);
+    line-height: 1.2;
+  }
+
+  .about-cta p {
+    max-width: 650px;
+    color: #bdcdc6;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .cta-button {
+    flex-shrink: 0;
+    margin: 0;
+  }
+
+  @media (max-width: 900px) {
+    .intro-grid,
+    .domains-grid {
+      grid-template-columns: 1fr;
+      gap: 45px;
+    }
+
+    .expertise-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .expertise-card:last-child {
+      grid-column: 1 / -1;
+    }
+
+    .about-cta {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .section-padding {
+      padding: 75px 20px;
+    }
+
+    .about-hero {
+      min-height: 520px;
+      padding: 75px 22px;
+    }
+
+    .hero-content h1 {
+      letter-spacing: -1px;
+    }
+
+    .intro-image img {
+      height: 330px;
+    }
+
+    .expertise-grid,
+    .approach-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .expertise-card:last-child {
+      grid-column: auto;
+    }
+
+    .expertise-card p {
+      min-height: auto;
+    }
+
+    .about-cta {
+      padding: 65px 22px;
+    }
+  }
+</style>
+</MainLayout>

@@ -1,363 +1,43 @@
-
 ---
-const services = [
-  {
-    number: "01",
-    title: "Solutions IT",
-    description:
-      "Des solutions informatiques complètes intégrant les réseaux, le stockage, la cybersécurité et le support technique.",
-    tag: "IT SOLUTIONS",
-    href: "/fr/services/solutions-it",
-    icon: "solutions",
-  },
-  {
-    number: "02",
-    title: "Téléphonie & collaboration",
-    description:
-      "Des outils de communication professionnels, de téléphonie et de visioconférence pour connecter vos équipes.",
-    tag: "COMMUNICATION",
-    href: "/fr/services/telephonie-collaboration",
-    icon: "communication",
-  },
-  {
-    number: "03",
-    title: "Équipements",
-    description:
-      "Une offre d'équipements informatiques et de composants adaptés aux environnements professionnels.",
-    tag: "IT EQUIPMENT",
-    href: "/fr/services/equipements",
-    icon: "equipment",
-  },
-  {
-    number: "04",
-    title: "Infrastructure",
-    description:
-      "Conception, installation et intégration d'infrastructures IT et de systèmes à courants faibles.",
-    tag: "INFRASTRUCTURE",
-    href: "/fr/services/infrastructure",
-    icon: "infrastructure",
-  },
-  {
-    number: "05",
-    title: "Systèmes de sécurité",
-    description:
-      "Des solutions de détection incendie, anti-intrusion, contrôle d'accès et surveillance.",
-    tag: "SECURITY SYSTEMS",
-    href: "/fr/services/systemes-securite",
-    icon: "security",
-  },
-  {
-    number: "06",
-    title: "Affichage",
-    description:
-      "Des solutions d'affichage professionnel adaptées aux besoins de communication et de visualisation.",
-    tag: "DISPLAY SOLUTIONS",
-    href: "/fr/services/affichage",
-    icon: "display",
-  },
-];
+const apiBaseUrl = import.meta.env.API_BASE_URL;
+
+if (!apiBaseUrl) {
+  throw new Error("API_BASE_URL is not configured.");
+}
+
+const response = await fetch(`${apiBaseUrl}/services?locale=fr`);
+
+if (!response.ok) {
+  throw new Error(`Failed to fetch services: ${response.status}`);
+}
+
+const payload = await response.json();
+const backendServices = Array.isArray(payload) ? payload : payload.data ?? [];
+
+const iconBySlug: Record<string, string> = {
+  "solutions-it": "solutions",
+  "telephonie-collaboration": "communication",
+  "equipements": "equipment",
+  "infrastructure": "infrastructure",
+  "systemes-securite": "security",
+  "affichage": "display",
+};
+
+const tagBySlug: Record<string, string> = {
+  "solutions-it": "IT SOLUTIONS",
+  "telephonie-collaboration": "COMMUNICATION",
+  "equipements": "IT EQUIPMENT",
+  "infrastructure": "INFRASTRUCTURE",
+  "systemes-securite": "SECURITY SYSTEMS",
+  "affichage": "DISPLAY SOLUTIONS",
+};
+
+const services = backendServices.map((service: any) => ({
+  number: String(service.sort_order).padStart(2, "0"),
+  title: service.title,
+  description: service.excerpt || service.description || "",
+  tag: tagBySlug[service.slug] || service.slug.toUpperCase(),
+  href: `/fr/services/${service.slug}`,
+  icon: iconBySlug[service.slug] || "solutions",
+}));
 ---
-
-<section class="services section-padding" id="services">
-  <div class="container">
-
-    <div class="section-top">
-      <div>
-        <div class="section-eyebrow">
-          <span></span>
-          NOS DOMAINES D'EXPERTISE
-        </div>
-
-        <h2>
-          Des expertises complémentaires.
-          <span>Une vision intégrée.</span>
-        </h2>
-      </div>
-
-      <p class="section-intro">
-        De l'infrastructure IT aux systèmes de sécurité,
-        nous accompagnons les entreprises avec des solutions
-        adaptées à leurs environnements et à leurs enjeux.
-      </p>
-    </div>
-
-    <div class="services-grid">
-      {services.map((service) => (
-        <a class="service-card" href={service.href}>
-          <div class="card-top">
-            <span class="service-number">{service.number}</span>
-
-            <div class="service-icon">
-              {service.icon === "solutions" && (
-                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                  <rect x="7" y="8" width="34" height="11" rx="2"/>
-                  <rect x="7" y="29" width="34" height="11" rx="2"/>
-                  <path d="M14 13.5h2M14 34.5h2M24 19v10"/>
-                </svg>
-              )}
-
-              {service.icon === "communication" && (
-                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                  <rect x="13" y="5" width="22" height="38" rx="4"/>
-                  <path d="M20 10h8M21 37h6M8 16v15M40 16v15"/>
-                </svg>
-              )}
-
-              {service.icon === "equipment" && (
-                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                  <rect x="5" y="8" width="38" height="25" rx="2"/>
-                  <path d="M18 40h12M24 33v7M12 14h24"/>
-                </svg>
-              )}
-
-              {service.icon === "infrastructure" && (
-                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                  <rect x="18" y="5" width="12" height="10" rx="2"/>
-                  <rect x="4" y="33" width="12" height="10" rx="2"/>
-                  <rect x="32" y="33" width="12" height="10" rx="2"/>
-                  <path d="M24 15v9M10 33v-9h28v9"/>
-                </svg>
-              )}
-
-              {service.icon === "security" && (
-                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                  <path d="M24 4 40 10v12c0 11-7 18-16 22C15 40 8 33 8 22V10L24 4Z"/>
-                  <path d="m17 23 5 5 10-11"/>
-                </svg>
-              )}
-
-              {service.icon === "display" && (
-                <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-                  <rect x="4" y="7" width="40" height="27" rx="2"/>
-                  <path d="M18 41h12M24 34v7M11 14h26"/>
-                </svg>
-              )}
-            </div>
-          </div>
-
-          <div class="card-content">
-            <span class="service-tag">{service.tag}</span>
-            <h3>{service.title}</h3>
-            <p>{service.description}</p>
-          </div>
-
-          <div class="card-footer">
-            <span>En savoir plus</span>
-            <span class="card-arrow">↗</span>
-          </div>
-        </a>
-      ))}
-    </div>
-
-    <div class="services-bottom">
-      <span>UNE APPROCHE GLOBALE DE VOS BESOINS TECHNOLOGIQUES</span>
-      <a href="/fr/services">Explorer tous nos services ↗</a>
-    </div>
-
-  </div>
-</section>
-
-<style>
-  .services {
-    background: #f5f7f6;
-  }
-
-  .section-top {
-    display: grid;
-    grid-template-columns: 1.1fr .7fr;
-    align-items: end;
-    gap: 70px;
-    margin-bottom: 55px;
-  }
-
-  .section-eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: #009574;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 1.8px;
-  }
-
-  .section-eyebrow span {
-    width: 28px;
-    height: 2px;
-    background: #ed1c24;
-  }
-
-  .section-top h2 {
-    max-width: 680px;
-    margin: 22px 0 0;
-    color: #172d29;
-    font-size: clamp(35px, 4.2vw, 57px);
-    line-height: 1.15;
-    letter-spacing: -2px;
-    font-weight: 800;
-  }
-
-  .section-top h2 span {
-    display: block;
-    color: #009574;
-  }
-
-  .section-intro {
-    max-width: 440px;
-    margin: 0 0 5px;
-    color: #68716e;
-    font-size: 15px;
-    line-height: 1.9;
-  }
-
-  .services-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    border-top: 1px solid #dfe7e2;
-    border-left: 1px solid #dfe7e2;
-  }
-
-  .service-card {
-    min-height: 300px;
-    padding: 30px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    background: white;
-    border-right: 1px solid #dfe7e2;
-    border-bottom: 1px solid #dfe7e2;
-    transition:
-      background 250ms ease,
-      transform 250ms ease;
-  }
-
-  .service-card:hover {
-    position: relative;
-    z-index: 1;
-    background: #eaf5f1;
-  }
-
-  .card-top,
-  .card-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .service-number {
-    color: #a1aaa5;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 1px;
-  }
-
-  .service-icon {
-    width: 50px;
-    height: 50px;
-    display: grid;
-    place-items: center;
-    background: #e8f5f1;
-    color: #009574;
-    transition: background 250ms ease, color 250ms ease;
-  }
-
-  .service-icon svg {
-    width: 27px;
-    height: 27px;
-    stroke: currentColor;
-    stroke-width: 1.6;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  .service-card:hover .service-icon {
-    background: #009574;
-    color: white;
-  }
-
-  .service-tag {
-    color: #009574;
-    font-size: 9px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-  }
-
-  .card-content h3 {
-    margin: 10px 0;
-    color: #172d29;
-    font-size: 21px;
-    font-weight: 800;
-    line-height: 1.3;
-  }
-
-  .card-content p {
-    max-width: 340px;
-    margin: 0;
-    color: #68716e;
-    font-size: 13px;
-    line-height: 1.8;
-  }
-
-  .card-footer {
-    padding-top: 25px;
-    margin-top: 20px;
-    border-top: 1px solid #e9eeeb;
-    color: #172d29;
-    font-size: 11px;
-    font-weight: 700;
-  }
-
-  .card-arrow {
-    color: #009574;
-    font-size: 19px;
-    transition: transform 200ms ease;
-  }
-
-  .service-card:hover .card-arrow {
-    transform: translate(3px, -3px);
-  }
-
-  .services-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    margin-top: 30px;
-    color: #818485;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1px;
-  }
-
-  .services-bottom a {
-    color: #009574;
-    font-size: 12px;
-    letter-spacing: 0;
-  }
-
-  @media (max-width: 900px) {
-    .section-top {
-      grid-template-columns: 1fr;
-      gap: 20px;
-    }
-
-    .services-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 600px) {
-    .services-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .service-card {
-      min-height: 265px;
-      padding: 25px;
-    }
-
-    .services-bottom {
-      align-items: flex-start;
-      flex-direction: column;
-    }
-  }
-</style>

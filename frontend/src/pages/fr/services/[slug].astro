@@ -1,0 +1,598 @@
+
+---
+import MainLayout from "../../../layouts/MainLayout.astro";
+import Navbar from "../../../components/layout/Navbar.astro";
+import Footer from "../../../components/layout/Footer.astro";
+import { services } from "../../../data/services";
+
+export function getStaticPaths() {
+  return services.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+const { service } = Astro.props;
+const otherServices = services.filter((item) => item.slug !== service.slug);
+---
+
+<MainLayout
+  title={service.title}
+  description={service.description}
+  lang="fr"
+>
+  <Navbar />
+
+  <main>
+    <!-- SERVICE HERO -->
+    <section class="service-hero">
+      <div class="hero-background">
+        <img src={service.image} alt={service.title} />
+      </div>
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content">
+        <div class="breadcrumb">
+          <a href="/fr">Accueil</a>
+          <span>/</span>
+          <span>Services</span>
+          <span>/</span>
+          <span>{service.shortTitle}</span>
+        </div>
+
+        <span class="eyebrow">NOS SOLUTIONS — {service.number}</span>
+
+        <h1>{service.title}</h1>
+
+        <p>{service.subtitle}</p>
+
+        <a href="/fr/contact" class="primary-button">
+          Parler de votre projet <span>→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="overview-section">
+      <div class="overview-container">
+        <div>
+          <span class="eyebrow">PRÉSENTATION</span>
+          <h2>{service.description}</h2>
+        </div>
+
+        <div class="overview-copy">
+          <p>{service.overview}</p>
+          <div class="keyword-list">
+            {service.keywords.map((keyword) => (
+              <span>{keyword}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAPABILITIES -->
+    <section class="capabilities-section">
+      <div class="section-container">
+        <div class="section-heading">
+          <span class="eyebrow">NOTRE EXPERTISE</span>
+          <h2>Nos domaines d'intervention</h2>
+          <p>
+            Découvrez les différents aspects de notre offre
+            dans le domaine {service.title.toLowerCase()}.
+          </p>
+        </div>
+
+        <div class="capabilities-grid">
+          {service.capabilities.map((capability, index) => (
+            <article class="capability-card">
+              <span class="capability-number">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+
+              <div class="capability-line"></div>
+
+              <h3>{capability.title}</h3>
+              <p>{capability.description}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section class="benefits-section">
+      <div class="benefits-container">
+        <div class="benefits-content">
+          <span class="eyebrow">NOTRE APPROCHE</span>
+          <h2>Une réponse adaptée à votre environnement.</h2>
+          <p>
+            Chaque organisation possède ses propres besoins et contraintes.
+            Notre approche prend en compte votre contexte technique
+            pour orienter les solutions proposées.
+          </p>
+        </div>
+
+        <div class="benefits-list">
+          {service.benefits.map((benefit, index) => (
+            <div class="benefit-item">
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <p>{benefit}</p>
+              <span class="check">✓</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- OTHER SERVICES -->
+    <section class="other-services-section">
+      <div class="section-container">
+        <div class="other-heading">
+          <div>
+            <span class="eyebrow">DÉCOUVRIR AUSSI</span>
+            <h2>Nos autres domaines d'expertise</h2>
+          </div>
+
+          <a href="/fr/contact" class="text-link">
+            Nous contacter <span>→</span>
+          </a>
+        </div>
+
+        <div class="other-services-grid">
+          {otherServices.map((item) => (
+            <a
+              href={`/fr/services/${item.slug}`}
+              class="other-service-card"
+            >
+              <span>{item.number}</span>
+              <h3>{item.title}</h3>
+              <span class="other-arrow">↗</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="service-cta">
+      <div>
+        <span class="eyebrow">VOTRE PROJET</span>
+        <h2>Vous avez un besoin en {service.shortTitle.toLowerCase()} ?</h2>
+        <p>
+          Contactez DZ IT pour présenter votre besoin
+          et échanger sur votre environnement technique.
+        </p>
+      </div>
+
+      <a href="/fr/contact" class="cta-button">
+        Demander un échange <span>→</span>
+      </a>
+    </section>
+  </main>
+
+  <Footer />
+</MainLayout>
+
+<style>
+  .service-hero {
+    position: relative;
+    min-height: 540px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    padding: 90px max(24px, calc((100% - 1200px) / 2));
+    background: #102c27;
+  }
+
+  .hero-background,
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero-background img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(7, 30, 25, .96) 0%,
+      rgba(7, 30, 25, .78) 55%,
+      rgba(7, 30, 25, .3) 100%
+    );
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 850px;
+  }
+
+  .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 45px;
+    color: #c1d0c9;
+    font-size: 12px;
+  }
+
+  .breadcrumb a {
+    color: #fff;
+    text-decoration: none;
+  }
+
+  .eyebrow {
+    color: #40c49b;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+  }
+
+  .hero-content h1 {
+    margin: 18px 0;
+    color: white;
+    font-size: clamp(42px, 6vw, 70px);
+    line-height: 1.1;
+    letter-spacing: -2px;
+  }
+
+  .hero-content > p {
+    max-width: 650px;
+    color: #d3dfda;
+    font-size: 17px;
+    line-height: 1.8;
+  }
+
+  .primary-button,
+  .cta-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 25px;
+    padding: 16px 22px;
+    border-radius: 7px;
+    background: #159b79;
+    color: white;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: .2s;
+  }
+
+  .primary-button:hover,
+  .cta-button:hover {
+    background: #107d62;
+    transform: translateY(-2px);
+  }
+
+  .overview-section {
+    padding: 100px 24px;
+    background: white;
+  }
+
+  .overview-container {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 85px;
+    align-items: start;
+  }
+
+  .overview-container h2 {
+    margin: 18px 0 0;
+    color: #102c27;
+    font-size: clamp(29px, 4vw, 42px);
+    line-height: 1.25;
+    letter-spacing: -1px;
+  }
+
+  .overview-copy > p {
+    margin-top: 28px;
+    color: #6b7972;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  .keyword-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 25px;
+  }
+
+  .keyword-list span {
+    padding: 9px 13px;
+    border-radius: 5px;
+    background: #eaf5f0;
+    color: #168567;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .capabilities-section {
+    padding: 100px 24px;
+    background: #f6f9f7;
+  }
+
+  .section-container {
+    max-width: 1200px;
+    margin: auto;
+  }
+
+  .section-heading {
+    max-width: 700px;
+    margin: 0 auto 55px;
+    text-align: center;
+  }
+
+  .section-heading h2,
+  .other-heading h2 {
+    margin: 16px 0;
+    color: #102c27;
+    font-size: clamp(30px, 4vw, 43px);
+    line-height: 1.2;
+    letter-spacing: -1px;
+  }
+
+  .section-heading p {
+    color: #738078;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .capabilities-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .capability-card {
+    position: relative;
+    min-height: 225px;
+    padding: 30px;
+    border: 1px solid #e5ece7;
+    border-radius: 10px;
+    background: white;
+    transition: transform .2s, box-shadow .2s;
+  }
+
+  .capability-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 40px rgba(16, 44, 39, .06);
+  }
+
+  .capability-number {
+    color: #159b79;
+    font-size: 12px;
+    font-weight: 900;
+  }
+
+  .capability-line {
+    width: 35px;
+    height: 2px;
+    margin: 22px 0;
+    background: #159b79;
+  }
+
+  .capability-card h3 {
+    margin: 0 0 12px;
+    color: #18342e;
+    font-size: 19px;
+  }
+
+  .capability-card p {
+    margin: 0;
+    color: #75817b;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .benefits-section {
+    padding: 100px 24px;
+    background: #102c27;
+  }
+
+  .benefits-container {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 90px;
+    align-items: center;
+  }
+
+  .benefits-content h2 {
+    margin: 18px 0;
+    color: white;
+    font-size: clamp(30px, 4vw, 43px);
+    line-height: 1.2;
+  }
+
+  .benefits-content > p {
+    color: #c0d0c8;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  .benefits-list {
+    border-top: 1px solid rgba(255,255,255,.17);
+  }
+
+  .benefit-item {
+    display: grid;
+    grid-template-columns: 35px 1fr 20px;
+    gap: 15px;
+    align-items: center;
+    padding: 22px 0;
+    border-bottom: 1px solid rgba(255,255,255,.17);
+  }
+
+  .benefit-item > span:first-child {
+    color: #50c9a2;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .benefit-item p {
+    color: #e4ede8;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .benefit-item .check {
+    color: #50c9a2;
+    font-weight: 900;
+  }
+
+  .other-services-section {
+    padding: 100px 24px;
+    background: white;
+  }
+
+  .other-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 40px;
+  }
+
+  .text-link {
+    color: #159b79;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .other-services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+  }
+
+  .other-service-card {
+    position: relative;
+    min-height: 145px;
+    padding: 25px;
+    border: 1px solid #e7eee9;
+    border-radius: 9px;
+    color: #18342e;
+    text-decoration: none;
+    transition: .2s;
+  }
+
+  .other-service-card:hover {
+    border-color: #159b79;
+    background: #f5faf7;
+  }
+
+  .other-service-card > span:first-child {
+    color: #159b79;
+    font-size: 12px;
+    font-weight: 900;
+  }
+
+  .other-service-card h3 {
+    max-width: 85%;
+    margin-top: 25px;
+    font-size: 17px;
+  }
+
+  .other-arrow {
+    position: absolute;
+    right: 23px;
+    bottom: 23px;
+    color: #159b79;
+    font-size: 20px;
+  }
+
+  .service-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    padding: 75px max(24px, calc((100% - 1200px) / 2));
+    background: #f1f7f4;
+  }
+
+  .service-cta h2 {
+    max-width: 700px;
+    margin: 15px 0;
+    color: #102c27;
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.2;
+  }
+
+  .service-cta p {
+    max-width: 650px;
+    color: #6b7972;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .cta-button {
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 850px) {
+    .overview-container,
+    .benefits-container {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .capabilities-grid,
+    .other-services-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .service-cta {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .service-hero {
+      min-height: 500px;
+      padding: 75px 22px;
+    }
+
+    .hero-content h1 {
+      letter-spacing: -1px;
+    }
+
+    .overview-section,
+    .capabilities-section,
+    .benefits-section,
+    .other-services-section {
+      padding: 75px 20px;
+    }
+
+    .capabilities-grid,
+    .other-services-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .capability-card {
+      min-height: auto;
+    }
+
+    .other-heading {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .service-cta {
+      padding: 65px 22px;
+    }
+  }
+</style>

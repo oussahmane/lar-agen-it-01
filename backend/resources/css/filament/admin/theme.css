@@ -1,0 +1,47 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+
+
+
+/* Dashboard chart styling */
+.fi-wi-chart {
+    --chart-border-width: 2;
+    --chart-line-tension: 0.35;
+    --chart-point-radius: 4;
+    --chart-point-style: circle;
+    --chart-legend-box-width: 12;
+    --chart-legend-border-radius: 4;
+}
+
+/* Chart data colors */
+.fi-wi-chart .fi-wi-chart-bg-color {
+    @apply text-primary-500 dark:text-primary-400;
+}
+
+.fi-wi-chart .fi-wi-chart-border-color {
+    @apply text-primary-600 dark:text-primary-300;
+}
+
+/* Grid and axis labels */
+.fi-wi-chart .fi-wi-chart-grid-color {
+    @apply text-gray-200 dark:text-gray-700;
+}
+
+.fi-wi-chart .fi-wi-chart-text-color {
+    @apply text-gray-600 dark:text-gray-300;
+}
+
+/* Tooltip */
+.fi-wi-chart .fi-wi-chart-tooltip-bg-color {
+    @apply text-gray-900 dark:text-gray-100;
+}
+
+.fi-wi-chart .fi-wi-chart-tooltip-text-color {
+    @apply text-white dark:text-gray-900;
+}
+
+.fi-wi-chart .fi-wi-chart-tooltip-border-color {
+    @apply text-gray-300 dark:text-gray-700;
+}

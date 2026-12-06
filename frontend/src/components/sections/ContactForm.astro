@@ -114,6 +114,17 @@ const contactEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? "";
         </label>
 
         <label>
+          Objet de la demande
+          <input
+            type="text"
+            name="subject"
+            placeholder="Ex. : Demande de devis, information technique..."
+            maxlength="255"
+          />
+        </label>
+
+
+        <label>
           Votre message *
           <textarea
             name="message"
@@ -404,6 +415,7 @@ const contactEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? "";
       company: String(data.get("company") ?? "").trim(),
       phone: String(data.get("phone") ?? "").trim(),
       service: String(data.get("service") ?? ""),
+      subject: String(data.get("subject") ?? "").trim(),
       message: String(data.get("message") ?? "").trim(),
     };
 
