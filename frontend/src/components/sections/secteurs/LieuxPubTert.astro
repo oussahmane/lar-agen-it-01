@@ -1,0 +1,53 @@
+
+<section class="sector">
+  <div class="content">
+    <span class="eyebrow">SECTEURS D'ACTIVITÉ · 06</span>
+    <span class="overline">LIEUX PUBLICS & SECTEUR TERTIAIRE</span>
+    <h1>Des espaces intelligents <span>et sécurisés.</span></h1>
+    <p class="intro">
+      Des solutions intégrées pour les espaces accueillant du public,
+      les bureaux et les environnements tertiaires.
+    </p>
+    <div class="features">
+      <article><b>01</b><div><h3>Gestion des accès</h3><p>Contrôle d'accès et gestion des entrées.</p></div></article>
+      <article><b>02</b><div><h3>Communication & affichage</h3><p>Solutions audiovisuelles et affichage dynamique.</p></div></article>
+      <article><b>03</b><div><h3>Protection des espaces</h3><p>Vidéosurveillance et systèmes de sécurité.</p></div></article>
+    </div>
+    <a href="/fr/contact" class="cta">Échanger avec notre équipe <span>↗</span></a>
+  </div>
+
+  <div class="visual">
+    <div class="top">SMART PUBLIC SPACES <span>06 / 08</span></div>
+    <div class="space">
+      <div class="floor"></div>
+      <div class="tower"><i></i><i></i><i></i><i></i></div>
+      <div class="side-building"></div>
+      <div class="screen"><span>DZ IT</span><b>SMART SPACE</b></div>
+      <div class="access"><i></i><span>ACCESS CONTROL</span></div>
+    </div>
+    <div class="bottom">DZ IT · SMART ENVIRONMENTS</div>
+  </div>
+</section>
+
+<style>
+.sector{max-width:1450px;margin:auto;padding:145px 5% 90px;display:grid;grid-template-columns:1fr 1fr;gap:75px;align-items:center;color:#173a30}
+.content{max-width:610px}.eyebrow{color:#008b69;font-size:10px;font-weight:800;letter-spacing:2px}.overline{display:block;margin-top:55px;color:#96a49b;font-size:10px;font-weight:800;letter-spacing:2px}
+h1{font-size:clamp(40px,5vw,65px);line-height:1.08;letter-spacing:-2px;margin:18px 0 25px}h1 span{display:block;color:#008b69}
+.intro{color:#718078;font-size:15px;line-height:1.9}.features{display:grid;gap:22px;margin-top:35px}
+.features article{display:flex;gap:18px}.features article>b{color:#009574;font-size:12px}.features h3{font-size:14px;margin:0 0 6px}.features p{font-size:12px;color:#829087;margin:0;line-height:1.7}
+.cta{display:inline-flex;gap:25px;margin-top:35px;padding-bottom:10px;border-bottom:2px solid #009574;color:#008565;text-decoration:none;font-size:13px;font-weight:800}
+.visual{position:relative;min-height:510px;overflow:hidden;background:linear-gradient(145deg,#174b3c,#071e19);display:grid;place-items:center;color:white}
+.visual:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff10 1px,transparent 1px),linear-gradient(90deg,#ffffff10 1px,transparent 1px);background-size:35px 35px}
+.top,.bottom{position:absolute;left:25px;right:25px;display:flex;justify-content:space-between;color:#a9c9bc;font-size:9px;font-weight:800;letter-spacing:1.5px}.top{top:25px}.bottom{bottom:22px}
+.space{position:relative;width:80%;height:260px}
+.floor{position:absolute;bottom:0;width:100%;height:10px;background:#65cba4;transform:skewX(-20deg)}
+.tower{position:absolute;bottom:10px;left:15%;width:105px;height:220px;background:linear-gradient(90deg,#3b765e,#a3c9b5,#3b765e);display:flex;flex-direction:column;justify-content:space-evenly;align-items:center}
+.tower i{width:70%;height:7px;background:#174b3b}
+.side-building{position:absolute;bottom:10px;right:8%;width:110px;height:145px;background:linear-gradient(90deg,#467d66,#9cc6b0);border-top:7px solid #73d2a9}
+.screen{position:absolute;top:40px;right:0;width:135px;padding:18px;background:#ffffff13;border:1px solid #ffffff50;display:flex;flex-direction:column;gap:8px;backdrop-filter:blur(8px)}
+.screen span{color:#79e1b8;font-size:12px;font-weight:900}.screen b{font-size:9px;color:#d6e7df}
+.access{position:absolute;bottom:35px;left:0;display:flex;gap:8px;align-items:center;color:#c0d9ce;font-size:9px}
+.access i{width:8px;height:8px;border-radius:50%;background:#6de3ad}
+@media(max-width:900px){.sector{grid-template-columns:1fr;gap:45px}.visual{min-height:430px}}
+@media(max-width:550px){.sector{padding:110px 20px 65px}.overline{margin-top:35px}.visual{min-height:350px}.space{transform:scale(.85)}}
+</style>

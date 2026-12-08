@@ -1,0 +1,102 @@
+---
+import MainLayout from "../../../layouts/MainLayout.astro";
+import Navbar from "../../layout/Navbar.astro";
+import Footer from "../../layout/Footer.astro";
+import AdminSecPub from "./AdminSecPub.astro";
+import Aeroports from "./Aeroports.astro";
+import EnergOilGas from "./EnergOilGas.astro";
+import HotelSant from "./HotelSant.astro";
+import Industrie from "./Industrie.astro";
+import LieuxPubTert from "./LieuxPubTert.astro";
+import PortLogis from "./PortLogis.astro";
+import Transport from "./Transport.astro";
+import { sectors, type SectorLocale } from "../../../data/sectors";
+
+const components = {
+  "administration-services-publics": AdminSecPub,
+  aeroports: Aeroports,
+  "energie-oil-gas": EnergOilGas,
+  "hotellerie-sante": HotelSant,
+  industrie: Industrie,
+  "lieux-publics-tertiaire": LieuxPubTert,
+  "ports-logistique": PortLogis,
+  "transport-mobilite": Transport,
+};
+
+const { lang, slug } = Astro.props as { lang: SectorLocale; slug: string };
+const copy = sectors[slug]?.[lang];
+const Visual = components[slug as keyof typeof components];
+const rtl = lang === "ar";
+const contactPath = lang === "fr" ? "/fr/contact" : "/fr/contact";
+const switchPaths = {
+  fr: `/fr/secteurs/${slug}`,
+  en: `/en/secteurs/${slug}`,
+  ar: `/ar/secteurs/${slug}`,
+};
+---
+{copy && Visual && (
+  <MainLayout title={`${copy.name} | DZ IT`} description={copy.intro}>
+    <Navbar />
+    <main class="sector-page" lang={lang} dir={rtl ? "rtl" : "ltr"}>
+      <section class="sector-copy">
+        <div class="copy-inner">
+          <nav class="breadcrumb">
+            <a href={`/${lang}`}>{lang === "fr" ? "Accueil" : lang === "en" ? "Home" : "الرئيسية"}</a>
+            <span>/</span>
+            {lang === "fr" ? "Secteurs" : lang === "en" ? "Sectors" : "القطاعات"}
+          </nav>
+          <p class="eyebrow">{copy.eyebrow}</p>
+          <p class="overline">{copy.name}</p>
+          <h1>{copy.title} <span>{copy.accent}</span></h1>
+          <p class="intro">{copy.intro}</p>
+          <div class="features">
+            {copy.features.map((feature, index) => (
+              <article><b>{String(index + 1).padStart(2, "0")}</b><div><h2>{feature.title}</h2><p>{feature.description}</p></div></article>
+            ))}
+          </div>
+          <a href={contactPath} class="cta">{copy.cta}<span>↗</span></a>
+        </div>
+      </section>
+
+      <section class="sector-visual" aria-label={copy.name}>
+        <Visual />
+      </section>
+
+      <nav class="language-switcher" aria-label="Language selector">
+        <a href={switchPaths.fr} lang="fr" aria-current={lang === "fr" ? "page" : undefined}>FR</a>
+        <a href={switchPaths.en} lang="en" aria-current={lang === "en" ? "page" : undefined}>EN</a>
+        <a href={switchPaths.ar} lang="ar" aria-current={lang === "ar" ? "page" : undefined}>AR</a>
+      </nav>
+    </main>
+    <Footer />
+  </MainLayout>
+)}
+
+<style>
+  .sector-page{--green:#008b69;--dark:#173a30;color:#173a30;background:#fff}
+  .sector-copy{max-width:1450px;margin:auto;padding:145px 5% 70px}
+  .copy-inner{max-width:900px}
+  .breadcrumb{display:flex;gap:12px;margin-bottom:40px;color:#829087;font-size:13px}
+  .breadcrumb a{color:inherit;text-decoration:none}
+  .eyebrow{color:#008b69;font-size:10px;font-weight:800;letter-spacing:2px;margin:0}
+  .overline{display:block;margin-top:38px;color:#96a49b;font-size:10px;font-weight:800;letter-spacing:2px}
+  h1{font-size:clamp(40px,5vw,65px);line-height:1.08;letter-spacing:-2px;margin:18px 0 25px;font-weight:700}
+  h1 span{display:block;color:#008b69}
+  .intro{color:#718078;font-size:16px;line-height:1.9;max-width:760px}
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;margin-top:42px}
+  .features article{display:flex;gap:15px;align-items:flex-start}
+  .features article>b{color:#009574;font-size:12px}
+  .features h2{font-size:14px;margin:0 0 7px}
+  .features p{font-size:12px;color:#829087;margin:0;line-height:1.7}
+  .cta{display:inline-flex;gap:25px;margin-top:35px;padding-bottom:10px;border-bottom:2px solid #009574;color:#008565;text-decoration:none;font-size:13px;font-weight:800}
+  .sector-visual :global(.sector){display:block!important;max-width:1450px!important;margin:0 auto!important;padding:0 5% 80px!important}
+  .sector-visual :global(.sector > .content){display:none!important}
+  .sector-visual :global(.sector > .visual){width:100%;min-height:510px}
+  .language-switcher{display:flex;justify-content:center;gap:12px;padding:20px;background:#f5f8f7}
+  .language-switcher a{padding:8px 13px;color:#536563;text-decoration:none;font-size:12px;font-weight:700}
+  .language-switcher a[aria-current="page"]{color:#087d68;background:#e2f2ed}
+  [dir="rtl"] .copy-inner{text-align:right}
+  [dir="rtl"] .features article{flex-direction:row}
+  @media(max-width:900px){.features{grid-template-columns:1fr}.sector-copy{padding-top:110px}}
+  @media(max-width:550px){.sector-copy{padding-inline:20px}.sector-visual :global(.sector){padding-inline:20px!important}.sector-visual :global(.sector > .visual){min-height:350px}}
+</style>

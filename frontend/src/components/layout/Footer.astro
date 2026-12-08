@@ -28,7 +28,7 @@ const companyLinks = [
       <div class="footer-brand">
         <a href="/" aria-label="DZ IT Accueil">
           <img
-            src="/images/logo/dzit-logo.png"
+            src="/images/logo/dzit-logo-2.png"
             alt="DZ IT Solutions & Systems"
           />
         </a>
@@ -39,7 +39,7 @@ const companyLinks = [
         </p>
 
         <a href="/fr/contact" class="footer-contact-link">
-          Échangeons sur votre projet <span aria-hidden="true">↗</span>
+          Échangeons sur votre projet
         </a>
       </div>
 
@@ -68,7 +68,7 @@ const companyLinks = [
         </p>
 
         <a href="/fr/contact" class="footer-contact-button">
-          Nous contacter ↗
+          Nous contacter 
         </a>
       </div>
 
@@ -105,12 +105,14 @@ const companyLinks = [
     padding-bottom: 65px;
   }
 
-  .footer-brand img {
-    width: 205px;
-    height: auto;
-    padding: 10px;
-    background: white;
-  }
+.footer-brand img {
+  display: block;
+  width: 205px;
+  height: auto;
+  padding: 0;
+  background: transparent;
+  object-fit: contain;
+}
 
   .footer-brand p {
     max-width: 290px;

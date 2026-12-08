@@ -1,0 +1,52 @@
+
+<section class="sector">
+  <div class="content">
+    <span class="eyebrow">SECTEURS D'ACTIVITÉ · 03</span>
+    <span class="overline">ÉNERGIE, OIL & GAS</span>
+    <h1>Des systèmes fiables pour <span>les environnements critiques.</span></h1>
+    <p class="intro">
+      Des infrastructures informatiques, de communication et de sécurité
+      adaptées aux installations énergétiques et aux environnements industriels exigeants.
+    </p>
+    <div class="features">
+      <article><b>01</b><div><h3>Infrastructure réseau</h3><p>Connectivité et interconnexion des installations.</p></div></article>
+      <article><b>02</b><div><h3>Sécurité & surveillance</h3><p>Solutions de contrôle et de supervision.</p></div></article>
+      <article><b>03</b><div><h3>Systèmes techniques</h3><p>Communication et infrastructures informatiques.</p></div></article>
+    </div>
+    <a href="/fr/contact" class="cta">Étudier votre besoin <span>↗</span></a>
+  </div>
+
+  <div class="visual">
+    <div class="top">ENERGY INFRASTRUCTURE <span>03 / 08</span></div>
+    <div class="plant">
+      <div class="pipe pipe1"></div><div class="pipe pipe2"></div>
+      <div class="tower t1"><i></i><i></i><i></i></div>
+      <div class="tower t2"><i></i><i></i></div>
+      <div class="tank"></div>
+      <div class="ground"></div>
+    </div>
+    <div class="status"><i></i><span>INDUSTRIAL SYSTEMS</span><b>CONNECTED</b></div>
+    <div class="bottom">DZ IT · ENERGY & INDUSTRY</div>
+  </div>
+</section>
+
+<style>
+.sector{max-width:1450px;margin:auto;padding:145px 5% 90px;display:grid;grid-template-columns:1fr 1fr;gap:75px;align-items:center;color:#173a30}
+.content{max-width:610px}.eyebrow{color:#008b69;font-size:10px;font-weight:800;letter-spacing:2px}.overline{display:block;margin-top:55px;color:#96a49b;font-size:10px;font-weight:800;letter-spacing:2px}
+h1{font-size:clamp(40px,5vw,65px);line-height:1.08;letter-spacing:-2px;margin:18px 0 25px}h1 span{display:block;color:#008b69}
+.intro{color:#718078;font-size:15px;line-height:1.9}.features{display:grid;gap:22px;margin-top:35px}
+.features article{display:flex;gap:18px}.features article>b{color:#009574;font-size:12px}.features h3{font-size:14px;margin:0 0 6px}.features p{font-size:12px;color:#829087;margin:0;line-height:1.7}
+.cta{display:inline-flex;gap:25px;margin-top:35px;padding-bottom:10px;border-bottom:2px solid #009574;color:#008565;text-decoration:none;font-size:13px;font-weight:800}
+.visual{position:relative;min-height:510px;overflow:hidden;background:linear-gradient(145deg,#183f35,#071d19);display:grid;place-items:center;color:white}
+.visual:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff10 1px,transparent 1px),linear-gradient(90deg,#ffffff10 1px,transparent 1px);background-size:35px 35px}
+.top,.bottom{position:absolute;left:25px;right:25px;display:flex;justify-content:space-between;color:#a9c9bc;font-size:9px;font-weight:800;letter-spacing:1.5px}.top{top:25px}.bottom{bottom:22px}
+.plant{position:relative;width:80%;height:270px;border-bottom:7px solid #5eaa8e}
+.tower{position:absolute;bottom:7px;width:90px;background:linear-gradient(90deg,#477c6a,#9ac9b4,#477c6a);border:1px solid #b0d9c8;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center}
+.tower i{width:75%;height:4px;background:#153c31}.t1{height:190px;left:15%}.t2{height:135px;left:47%;width:65px}
+.tank{position:absolute;bottom:7px;right:5%;width:95px;height:105px;border:3px solid #80bba2;border-radius:40px 40px 5px 5px;background:linear-gradient(90deg,#1a493b,#33745c,#1a493b)}
+.pipe{position:absolute;height:5px;background:#70d1a9;box-shadow:0 0 12px #70d1a955}.pipe1{top:35px;left:10%;width:80%}.pipe2{top:85px;left:30%;width:55%}
+.ground{position:absolute;bottom:0;width:100%;height:7px;background:#69d1a8}
+.status{position:absolute;top:70px;right:25px;display:flex;align-items:center;gap:8px;font-size:9px;color:#a9c9bc}.status i{width:7px;height:7px;background:#6be3a9;border-radius:50%}.status b{color:#70d7ad}
+@media(max-width:900px){.sector{grid-template-columns:1fr;gap:45px}.visual{min-height:430px}}
+@media(max-width:550px){.sector{padding:110px 20px 65px}.overline{margin-top:35px}.visual{min-height:350px}.plant{transform:scale(.85)}}
+</style>

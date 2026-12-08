@@ -1,217 +1,875 @@
 
-<section class="hero">
-  <img
-    class="hero-background"
-    src="/images/general/hero-infrastructure.webp"
-    alt="Modern enterprise data center infrastructure"
-    fetchpriority="high"
-  />
+---
+const slides = [
+  {
+    image: "/images/general/hero-1.webp",
+    alt: "Vue panoramique sur Alger et ses infrastructures au coucher du soleil",
+    eyebrow: "INTÉGRATEUR DE SOLUTIONS IT & INFRASTRUCTURES",
+    heading: "Nous connectons",
+    highlight: "les territoires",
+    ending: "et leurs opportunités.",
+    description:
+      "Des solutions technologiques qui rapprochent les entreprises, les infrastructures et les personnes.",
+  },
+  {
+    image: "/images/general/hero-2.webp",
+    alt: "Infrastructure moderne de centres de données et serveurs",
+    eyebrow: "INFRASTRUCTURE IT & RÉSEAUX",
+    heading: "Nous bâtissons",
+    highlight: "des infrastructures fiables",
+    ending: "pour votre activité.",
+    description:
+      "Conception, intégration et déploiement d'infrastructures informatiques performantes, évolutives et connectées.",
+  },
+  {
+    image: "/images/general/hero-3.webp",
+    alt: "Centre moderne de supervision et de cybersécurité",
+    eyebrow: "CYBERSÉCURITÉ, SÉCURITÉ & SMART BUILDING",
+    heading: "Nous anticipons",
+    highlight: "les risques",
+    ending: "pour protéger l'essentiel.",
+    description:
+      "Des technologies de sécurité et de supervision pour protéger vos systèmes, vos infrastructures et vos activités.",
+  },
+];
+---
 
-  <div class="hero-overlay"></div>
+<section class="hero" id="hero-carousel" aria-label="Présentation DZ IT">
 
-  <div class="container hero-content">
+  <!-- BACKGROUND SLIDES -->
+  <div class="hero-backgrounds" aria-hidden="true">
+    {slides.map((slide, index) => (
+      <div
+        class:list={[
+          "hero-background-slide",
+          { "is-active": index === 0 },
+        ]}
+        data-hero-background
+        style={`--slide-index: ${index}`}
+      >
+        <img
+          src={slide.image}
+          alt=""
+          loading={index === 0 ? "eager" : "lazy"}
+          fetchpriority={index === 0 ? "high" : "auto"}
+          decoding="async"
+        />
+      </div>
+    ))}
+  </div>
 
-    <div class="eyebrow">
-      <span class="eyebrow-line"></span>
-      DZ IT — SOLUTIONS & SYSTEMS
-    </div>
+  <!-- OVERLAY -->
+  <div class="hero-overlay" aria-hidden="true"></div>
 
-    <h1>
-      La technologie au service de
-      <span>votre performance.</span>
-    </h1>
+  <!-- HERO CONTENT -->
+  <div class="container hero-layout">
 
-    <p class="hero-description">
-      Des solutions technologiques intégrées pour répondre
-      aux enjeux d'infrastructure, de sécurité et de
-      transformation des entreprises.
-    </p>
+    <div class="hero-copy" aria-live="polite">
+      {slides.map((slide, index) => (
+        <div
+          class:list={[
+            "hero-content",
+            { "is-active": index === 0 },
+          ]}
+          data-hero-content
+          aria-hidden={index !== 0}
+        >
+          <div class="eyebrow">
+            <span class="eyebrow-line"></span>
+            {slide.eyebrow}
+          </div>
 
-    <div class="hero-actions">
-      <a href="/fr/solutions" class="primary-button">
-        Découvrir nos solutions ↗
-      </a>
+          <h1>
+            {slide.heading}
+            <strong>{slide.highlight}</strong>
+            <span>{slide.ending}</span>
+          </h1>
 
-      <a href="/fr/about" class="secondary-button">
-        Découvrir DZ IT →
-      </a>
+          <p class="hero-description">
+            {slide.description}
+          </p>
+
+          <div class="hero-actions">
+            <a
+              href="/fr/services/solutions-it"
+              class="primary-button"
+              tabindex={index === 0 ? 0 : -1}
+            >
+              Découvrir nos solutions
+              <span aria-hidden="true">↗</span>
+            </a>
+
+            <a
+              href="/fr/about"
+              class="secondary-button"
+              tabindex={index === 0 ? 0 : -1}
+            >
+              Découvrir DZ IT
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      ))}
     </div>
 
   </div>
 
-  <div class="hero-bottom">
-    <span>01 / TECHNOLOGY</span>
-    <span>Infrastructure · Security · Systems</span>
-    <span>DZ IT</span>
+  <!-- CAROUSEL NAVIGATION -->
+  <div class="hero-navigation" aria-label="Navigation du carrousel">
+
+    <div class="hero-counter">
+      <span class="current-slide">01</span>
+      <span class="counter-divider"></span>
+      <span class="total-slides">03</span>
+    </div>
+
+    <div class="hero-dots">
+      {slides.map((slide, index) => (
+        <button
+          class:list={[
+            "hero-dot",
+            { "is-active": index === 0 },
+          ]}
+          type="button"
+          data-hero-dot
+          data-index={index}
+          aria-label={`Afficher la diapositive ${index + 1}`}
+          aria-pressed={index === 0 ? "true" : "false"}
+        >
+          <span></span>
+        </button>
+      ))}
+    </div>
+
+    <div class="hero-arrows">
+      <button
+        class="hero-arrow"
+        type="button"
+        data-hero-prev
+        aria-label="Diapositive précédente"
+      >
+        <span aria-hidden="true">←</span>
+      </button>
+
+      <button
+        class="hero-arrow"
+        type="button"
+        data-hero-next
+        aria-label="Diapositive suivante"
+      >
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- BOTTOM PROGRESS -->
+  <div class="hero-progress" aria-hidden="true">
+    <span data-hero-progress></span>
   </div>
 
 </section>
 
+<script>
+  const initHeroCarousel = () => {
+    const root = document.querySelector("#hero-carousel");
+
+    if (!root || root.dataset.initialized === "true") return;
+
+    root.dataset.initialized = "true";
+
+    const backgrounds = Array.from(
+      root.querySelectorAll("[data-hero-background]")
+    );
+
+    const contents = Array.from(
+      root.querySelectorAll("[data-hero-content]")
+    );
+
+    const dots = Array.from(
+      root.querySelectorAll("[data-hero-dot]")
+    );
+
+    const prevButton = root.querySelector("[data-hero-prev]");
+    const nextButton = root.querySelector("[data-hero-next]");
+    const counter = root.querySelector(".current-slide");
+    const progress = root.querySelector("[data-hero-progress]");
+
+    const duration = 6500;
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+
+    let activeIndex = 0;
+    let timer = null;
+    let startedAt = 0;
+    let remaining = duration;
+    let paused = false;
+
+    const setActive = (index) => {
+      activeIndex = (index + backgrounds.length) % backgrounds.length;
+
+      backgrounds.forEach((slide, i) => {
+        slide.classList.toggle("is-active", i === activeIndex);
+      });
+
+      contents.forEach((content, i) => {
+        const active = i === activeIndex;
+
+        content.classList.toggle("is-active", active);
+        content.setAttribute("aria-hidden", String(!active));
+
+        content.querySelectorAll("a").forEach((link) => {
+          link.tabIndex = active ? 0 : -1;
+        });
+      });
+
+      dots.forEach((dot, i) => {
+        const active = i === activeIndex;
+
+        dot.classList.toggle("is-active", active);
+        dot.setAttribute("aria-pressed", String(active));
+      });
+
+      if (counter) {
+        counter.textContent = String(activeIndex + 1).padStart(2, "0");
+      }
+
+      if (progress) {
+        progress.style.transform = `scaleX(${(activeIndex + 1) / backgrounds.length})`;
+      }
+    };
+
+    const stopTimer = () => {
+      if (timer !== null) {
+        clearTimeout(timer);
+        timer = null;
+      }
+    };
+
+    const scheduleNext = () => {
+      stopTimer();
+
+      if (paused || reducedMotion.matches) return;
+
+      startedAt = Date.now();
+
+      timer = window.setTimeout(() => {
+        setActive(activeIndex + 1);
+        remaining = duration;
+        scheduleNext();
+      }, remaining);
+    };
+
+    const pause = () => {
+      if (paused) return;
+
+      paused = true;
+
+      if (timer !== null) {
+        remaining = Math.max(0, remaining - (Date.now() - startedAt));
+      }
+
+      stopTimer();
+    };
+
+    const resume = () => {
+      if (!paused) return;
+
+      paused = false;
+      scheduleNext();
+    };
+
+    const goTo = (index) => {
+      setActive(index);
+      remaining = duration;
+      scheduleNext();
+    };
+
+    prevButton?.addEventListener("click", () => {
+      goTo(activeIndex - 1);
+    });
+
+    nextButton?.addEventListener("click", () => {
+      goTo(activeIndex + 1);
+    });
+
+    dots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        goTo(Number(dot.dataset.index));
+      });
+    });
+
+    root.addEventListener("mouseenter", pause);
+    root.addEventListener("mouseleave", resume);
+
+    root.addEventListener("focusin", pause);
+
+    root.addEventListener("focusout", (event) => {
+      if (!root.contains(event.relatedTarget)) {
+        resume();
+      }
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        pause();
+      } else {
+        resume();
+      }
+    });
+
+    reducedMotion.addEventListener("change", () => {
+      if (reducedMotion.matches) {
+        pause();
+      } else {
+        resume();
+      }
+    });
+
+    setActive(0);
+
+    if (!reducedMotion.matches) {
+      scheduleNext();
+    }
+  };
+
+  initHeroCarousel();
+</script>
+
 <style>
+  /* =========================================
+     HERO BASE
+  ========================================= */
+
   .hero {
+    --green: #009574;
+    --green-dark: #007a60;
+    --green-light: #55d2ae;
+    --red: #ed1c24;
+
     position: relative;
-    width: 100%;
-    min-height: 680px;
-    min-height: min(760px, calc(100svh - 94px));
     display: flex;
     align-items: center;
+    width: 100%;
+    height: 100svh;
+    min-height: 620px;
     overflow: hidden;
-    background: #123c32;
-    color: white;
+    isolation: isolate;
+    background: #102d26;
+    color: #fff;
   }
 
-  .hero-background {
+  /* =========================================
+     BACKGROUND CAROUSEL
+  ========================================= */
+
+  .hero-backgrounds {
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+    overflow: hidden;
+    background: #102d26;
+  }
+
+  .hero-background-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 1200ms ease,
+      visibility 1200ms ease;
+  }
+
+  .hero-background-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .hero-background-slide img {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: center;
+    transform: scale(1.04);
+    transition: transform 7500ms ease;
   }
+
+  .hero-background-slide.is-active img {
+    transform: scale(1);
+  }
+
+  /* =========================================
+     OVERLAY
+  ========================================= */
 
   .hero-overlay {
     position: absolute;
     inset: 0;
+    z-index: -2;
     background:
       linear-gradient(
         90deg,
-        rgba(5, 31, 25, 0.94) 0%,
-        rgba(5, 31, 25, 0.78) 42%,
-        rgba(5, 31, 25, 0.25) 100%
+        rgba(5, 25, 21, 0.92) 0%,
+        rgba(5, 25, 21, 0.79) 32%,
+        rgba(5, 25, 21, 0.42) 68%,
+        rgba(5, 25, 21, 0.18) 100%
       ),
       linear-gradient(
         0deg,
-        rgba(5, 31, 25, 0.45),
-        transparent 40%
+        rgba(5, 25, 21, 0.55) 0%,
+        transparent 48%
       );
   }
 
-  .hero-content {
-    position: relative;
-    z-index: 2;
-    padding-block: 110px 140px;
-  }
+  /* =========================================
+     CONTENT LAYOUT
+  ========================================= */
 
-  .eyebrow {
+  .hero-layout {
+    position: relative;
+    z-index: 1;
     display: flex;
     align-items: center;
-    gap: 13px;
-    color: #fff;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 2px;
+    width: 100%;
+    padding-top: 100px;
+    padding-bottom: 100px;
   }
 
-  .eyebrow-line {
-    width: 32px;
-    height: 2px;
-    background: #ed1c24;
+  .hero-copy {
+    position: relative;
+    width: 100%;
+    max-width: 850px;
+    min-height: 420px;
   }
+
+  .hero-content {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    max-width: 850px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(22px);
+    transition:
+      opacity 650ms ease,
+      transform 650ms ease,
+      visibility 650ms ease;
+  }
+
+  .hero-content.is-active {
+    position: relative;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  /* =========================================
+     EYEBROW
+  ========================================= */
+
+  .hero .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    line-height: 1.7;
+  }
+
+  .hero .eyebrow-line {
+    width: 34px;
+    height: 2px;
+    flex-shrink: 0;
+    background: var(--red);
+  }
+
+  /* =========================================
+     HEADLINE
+  ========================================= */
 
   .hero h1 {
-    max-width: 850px;
-    margin: 32px 0 24px;
-    font-size: clamp(46px, 6.2vw, 86px);
-    line-height: 1.08;
-    letter-spacing: -3px;
-    font-weight: 800;
+    max-width: 820px;
+    margin: 25px 0 20px;
+    color: #fff;
+    font-size: clamp(40px, 5vw, 68px);
+    line-height: 1.1;
+    letter-spacing: -2.2px;
+    font-weight: 400;
     text-wrap: balance;
+  }
+
+  .hero h1 strong {
+    display: block;
+    color: #fff;
+    font-weight: 800;
   }
 
   .hero h1 span {
     display: block;
-    color: #42c7a4;
+    color: var(--green-light);
+    font-weight: 800;
   }
 
+  /* =========================================
+     DESCRIPTION
+  ========================================= */
+
   .hero-description {
-    max-width: 590px;
-    color: rgba(255,255,255,.82);
-    font-size: 17px;
-    line-height: 1.9;
+    max-width: 570px;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 15px;
+    line-height: 1.8;
   }
+
+  /* =========================================
+     BUTTONS
+  ========================================= */
 
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 28px;
-    margin-top: 38px;
+    margin-top: 32px;
+  }
+
+  .hero-actions a {
+    text-decoration: none;
   }
 
   .primary-button {
-    padding: 17px 24px;
-    background: #009574;
-    color: white;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 17px 22px;
+    background: var(--green);
+    color: #fff;
     font-size: 13px;
     font-weight: 700;
-    transition: background 200ms ease;
+    transition:
+      background 200ms ease,
+      transform 200ms ease;
   }
 
   .primary-button:hover {
-    background: #007a60;
+    background: var(--green-dark);
+    transform: translateY(-2px);
+  }
+
+  .primary-button span {
+    font-size: 17px;
+    line-height: 1;
   }
 
   .secondary-button {
-    color: white;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #fff;
     font-size: 13px;
     font-weight: 700;
+    transition: color 200ms ease;
   }
 
   .secondary-button:hover {
-    color: #42c7a4;
+    color: var(--green-light);
   }
 
-  .hero-bottom {
+  .secondary-button span {
+    font-size: 17px;
+  }
+
+  /* =========================================
+     CAROUSEL NAVIGATION
+  ========================================= */
+
+  .hero-navigation {
     position: absolute;
-    z-index: 2;
-    bottom: 25px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: min(1280px, calc(100% - 48px));
+    right: max(24px, calc((100% - 1400px) / 2));
+    bottom: 45px;
+    z-index: 5;
     display: flex;
-    justify-content: space-between;
-    gap: 15px;
-    padding-top: 20px;
-    border-top: 1px solid rgba(255,255,255,.25);
-    color: rgba(255,255,255,.8);
-    font-size: 10px;
-    letter-spacing: 1.4px;
+    align-items: center;
+    gap: 28px;
   }
 
-  @media (max-width: 768px) {
-    .hero {
-      min-height: 680px;
-      min-height: calc(100svh - 76px);
-    }
+  .hero-counter {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
 
-    .hero-overlay {
-      background: linear-gradient(
-        90deg,
-        rgba(5,31,25,.90),
-        rgba(5,31,25,.55)
-      );
-    }
+  .current-slide {
+    color: #fff;
+    font-size: 16px;
+  }
 
+  .counter-divider {
+    width: 22px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.45);
+  }
+
+  .hero-dots {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .hero-dot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .hero-dot span {
+    display: block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.45);
+    transition:
+      width 300ms ease,
+      background 300ms ease,
+      border-radius 300ms ease;
+  }
+
+  .hero-dot.is-active span {
+    width: 25px;
+    border-radius: 2px;
+    background: var(--green-light);
+  }
+
+  .hero-dot:hover span {
+    background: #fff;
+  }
+
+  .hero-arrows {
+    display: flex;
+    gap: 8px;
+  }
+
+  .hero-arrow {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+    cursor: pointer;
+    transition:
+      background 200ms ease,
+      border-color 200ms ease;
+  }
+
+  .hero-arrow:hover {
+    background: var(--green);
+    border-color: var(--green);
+  }
+
+  .hero-arrow span {
+    font-size: 18px;
+  }
+
+  /* =========================================
+     PROGRESS
+  ========================================= */
+
+  .hero-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    z-index: 6;
+    width: 100%;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  .hero-progress span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--green);
+    transform: scaleX(0.3333);
+    transform-origin: left;
+    transition: transform 600ms ease;
+  }
+
+  /* =========================================
+     TABLET
+  ========================================= */
+
+  @media (max-width: 1050px) {
+    .hero-copy,
     .hero-content {
-      padding-block: 80px 115px;
+      max-width: 740px;
     }
 
     .hero h1 {
-      font-size: clamp(42px, 10vw, 64px);
-      letter-spacing: -2px;
+      font-size: clamp(38px, 5.5vw, 58px);
+    }
+
+    .hero-navigation {
+      right: 25px;
+    }
+  }
+
+  /* =========================================
+     MOBILE
+  ========================================= */
+
+  @media (max-width: 760px) {
+    .hero {
+      min-height: 650px;
+      height: 100svh;
+    }
+
+    .hero-background-slide img {
+      object-position: 60% center;
+    }
+
+    .hero-overlay {
+      background:
+        linear-gradient(
+          90deg,
+          rgba(5, 25, 21, 0.92),
+          rgba(5, 25, 21, 0.72)
+        ),
+        linear-gradient(
+          0deg,
+          rgba(5, 25, 21, 0.55),
+          transparent
+        );
+    }
+
+    .hero-layout {
+      padding-top: 90px;
+      padding-bottom: 110px;
+    }
+
+    .hero-copy {
+      min-height: 410px;
+    }
+
+    .hero-content {
+      max-width: 100%;
+    }
+
+    .hero .eyebrow {
+      flex-wrap: wrap;
+      font-size: 9px;
+      letter-spacing: 1.2px;
+    }
+
+    .hero h1 {
+      margin: 22px 0 18px;
+      font-size: clamp(34px, 8vw, 48px);
+      line-height: 1.12;
+      letter-spacing: -1.5px;
     }
 
     .hero-description {
       font-size: 14px;
+      line-height: 1.8;
     }
 
-    .hero-bottom {
-      width: calc(100% - 40px);
-      font-size: 9px;
+    .hero-actions {
+      gap: 22px;
+      margin-top: 26px;
     }
 
-    .hero-bottom span:nth-child(2) {
-      display: none;
+    .hero-navigation {
+      right: 20px;
+      bottom: 35px;
+      left: 20px;
+      justify-content: space-between;
+      gap: 12px;
+    }
+  }
+
+  /* =========================================
+     SMALL MOBILE
+  ========================================= */
+
+  @media (max-width: 420px) {
+    .hero {
+      min-height: 620px;
+    }
+
+    .hero-copy {
+      min-height: 430px;
+    }
+
+    .hero h1 {
+      font-size: 35px;
+      letter-spacing: -1.2px;
+    }
+
+    .hero-actions {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .hero-description {
+      font-size: 13px;
+    }
+
+    .hero-navigation {
+      bottom: 27px;
+    }
+
+    .hero-arrow {
+      width: 34px;
+      height: 34px;
+    }
+  }
+
+  /* =========================================
+     ACCESSIBILITY
+  ========================================= */
+
+  .hero button:focus-visible,
+  .hero a:focus-visible {
+    outline: 2px solid var(--green-light);
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-background-slide,
+    .hero-background-slide img,
+    .hero-content,
+    .hero-dot span,
+    .hero-arrow,
+    .hero-progress span {
+      transition: none !important;
+      animation: none !important;
+    }
+
+    .hero-background-slide img {
+      transform: none !important;
     }
   }
 </style>

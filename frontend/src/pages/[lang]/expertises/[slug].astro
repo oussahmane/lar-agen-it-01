@@ -1,0 +1,115 @@
+---
+import MainLayout from "../../../layouts/MainLayout.astro";
+import { expertises, categories, type Locale } from "../../../data/expertises";
+import Navbar from "../../../components/layout/Navbar.astro";
+import Footer from "../../../components/layout/Footer.astro";
+
+export function getStaticPaths() {
+  const langs = ["fr", "en", "ar"] as const;
+  return langs.flatMap((lang) =>
+    Object.entries(expertises).map(([slug, expertise]) => ({
+      params: { lang, slug },
+      props: { expertise },
+    }))
+  );
+}
+
+const { lang, slug } = Astro.params;
+const locale = lang as Locale;
+const { expertise } = Astro.props;
+const content = expertise[locale];
+const category = categories[locale][expertise.category];
+const rtl = locale === "ar";
+const homeLabel = { fr: "Accueil", en: "Home", ar: "الرئيسية" }[locale];
+const expertiseLabel = { fr: "Expertises", en: "Expertise", ar: "خبراتنا" }[locale];
+const capabilitiesLabel = { fr: "Nos capacités", en: "Our capabilities", ar: "قدراتنا" }[locale];
+const applicationsLabel = { fr: "Domaines d'application", en: "Application areas", ar: "مجالات التطبيق" }[locale];
+const overviewLabel = { fr: "Aperçu", en: "Overview", ar: "نظرة عامة" }[locale];
+const contactLabel = { fr: "Contactez-nous", en: "Contact us", ar: "اتصلوا بنا" }[locale];
+const ctaTitle = {
+  fr: "Construisons une solution adaptée à vos besoins.",
+  en: "Let's build a solution around your needs.",
+  ar: "لنبنِ حلاً يناسب احتياجاتكم.",
+}[locale];
+const switchPaths = ["fr", "en", "ar"].map((l) => ({ lang: l, href: `/${l}/expertises/${slug}` }));
+---
+<MainLayout title={`${content.title} | DZ IT`} description={content.description}>
+  <Navbar />
+
+  <main class:list={["expertise-page", { rtl }]} lang={locale} dir={rtl ? "rtl" : "ltr"}>
+    <section class="hero">
+      <div class="hero-content">
+        <nav class="breadcrumb"><a href={`/${locale}`}>{homeLabel}</a><span>/</span>{expertiseLabel}</nav>
+        <p class="eyebrow">{category}</p>
+        <h1>{content.title}</h1>
+        <p class="subtitle">{content.subtitle}</p>
+        <a class="primary-link" href={`/${locale}/contact`}>{contactLabel} <span>↗</span></a>
+      </div>
+      <div class="hero-brand" aria-hidden="true">DZ<span>.</span>IT</div>
+    </section>
+
+    <section class="content-section overview">
+      <p class="section-label"><span>01</span>{overviewLabel}</p>
+      <div><h2>{content.subtitle}</h2><p class="description">{content.description}</p></div>
+    </section>
+
+    <section class="feature-section">
+      <div class="content-section inner">
+        <p class="section-label"><span>02</span>{capabilitiesLabel}</p>
+        <h2>{locale === "fr" ? "Une approche complète, de l'étude à l'intégration." : locale === "en" ? "A complete approach, from design to integration." : "نهج متكامل من الدراسة إلى التنفيذ."}</h2>
+        <div class="feature-grid">
+          {content.features.map((feature, i) => (
+            <article class="feature-card"><span>{String(i + 1).padStart(2, "0")}</span><i></i><h3>{feature}</h3></article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section applications">
+      <p class="section-label"><span>03</span>{applicationsLabel}</p>
+      <div><h2>{locale === "fr" ? "Des solutions adaptées à vos environnements." : locale === "en" ? "Solutions adapted to your environments." : "حلول تتكيف مع بيئاتكم."}</h2>
+        <ul>{content.uses.map((use) => <li>{use}</li>)}</ul>
+      </div>
+    </section>
+
+    <section class="cta"><div class="cta-inner"><h2>{ctaTitle}</h2><a href={`/${locale}/contact`}>{contactLabel} ↗</a></div></section>
+    <nav class="languages" aria-label="Language selector">
+      {switchPaths.map((item) => <a href={item.href} lang={item.lang} aria-current={item.lang === locale ? "page" : undefined}>{item.lang.toUpperCase()}</a>)}
+    </nav>
+  </main>
+
+  <Footer />
+</MainLayout>
+
+<style>
+  .expertise-page{--green:#087d68;--dark:#092c2b;--ink:#172b2b;--muted:#647474;color:var(--ink);background:#fff}
+  .hero{min-height:570px;position:relative;display:flex;align-items:center;overflow:hidden;padding:125px max(7vw,24px) 85px;color:white;background:radial-gradient(ellipse at 80% 35%,rgba(14,151,126,.42),transparent 36%),linear-gradient(115deg,#071d20,#0b3835 58%,#075d50)}
+  .hero:before,.hero:after{content:"";position:absolute;width:520px;height:520px;border:1px solid #ffffff20;border-radius:50%;right:8%;top:50%;transform:translateY(-50%);box-shadow:0 0 0 55px #ffffff08,0 0 0 110px #ffffff05}
+  .hero:after{width:350px;height:350px;right:14%;box-shadow:none}
+  .hero-content{position:relative;z-index:1;max-width:760px}
+  .breadcrumb{display:flex;gap:12px;color:#ffffffa8;font-size:13px;margin-bottom:52px}.breadcrumb a{color:inherit;text-decoration:none}
+  .eyebrow,.section-label{text-transform:uppercase;letter-spacing:.12em;font-size:11px;font-weight:700}
+  .eyebrow{color:#70d8bf;margin-bottom:18px}
+  .hero h1{font-size:clamp(42px,6vw,76px);line-height:1.05;letter-spacing:-.045em;margin:0;font-weight:650}
+  .subtitle{color:#ffffffc9;font-size:clamp(17px,2vw,22px);line-height:1.6;max-width:620px;margin:24px 0 32px}
+  .primary-link{display:inline-flex;gap:28px;padding:15px 20px;background:white;color:var(--dark);text-decoration:none;font-size:13px;font-weight:700}
+  .hero-brand{position:absolute;right:8%;bottom:10%;font-size:clamp(54px,8vw,110px);font-weight:800;letter-spacing:-.08em;color:#ffffff12}.hero-brand span{color:#e45b4c}
+  .content-section{width:min(1180px,86%);margin:auto;display:grid;grid-template-columns:.65fr 1.35fr;gap:60px;padding-block:100px}
+  .section-label{color:var(--green);display:flex;gap:14px;margin:0}.section-label span{color:#9aabaa}
+  .overview h2,.applications h2,.inner>h2{font-size:clamp(28px,3.5vw,42px);line-height:1.2;letter-spacing:-.035em;margin:0 0 24px}
+  .description{font-size:17px;line-height:1.9;color:var(--muted);margin:0;max-width:760px}
+  .feature-section{background:#f3f7f6}.feature-section .inner{display:block;padding-block:95px 110px}
+  .inner>h2{max-width:720px;margin:28px 0 46px}
+  .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .feature-card{min-height:185px;padding:25px;background:white;border:1px solid #e5edeb}
+  .feature-card>span{font-size:12px;color:var(--green);font-weight:700}.feature-card i{display:block;width:34px;height:2px;background:#e45b4c;margin:25px 0 18px}
+  .feature-card h3{font-size:17px;line-height:1.5;margin:0;font-weight:600}
+  .applications ul{list-style:none;padding:0;margin:25px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 25px}
+  .applications li{padding:17px 0;border-bottom:1px solid #e3eae8;color:#405453}.applications li:before{content:"↗";color:var(--green);margin-inline-end:12px}
+  .cta{background:#092c2b;color:white;padding:65px 7%}.cta-inner{width:min(1180px,100%);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:35px}
+  .cta h2{font-size:clamp(26px,3.5vw,42px);line-height:1.2;max-width:700px;margin:0}.cta a{flex:none;background:white;color:var(--dark);padding:16px 20px;text-decoration:none;font-weight:700;font-size:13px}
+  .languages{display:flex;justify-content:center;gap:10px;padding:18px;background:#f5f8f7}.languages a{padding:8px 13px;color:#536563;text-decoration:none;font-size:12px;font-weight:700}.languages a[aria-current=page]{color:var(--green);background:#e2f2ed}
+  .rtl{text-align:right}.rtl .hero-brand{right:auto;left:8%}
+  @media(max-width:800px){.hero{min-height:520px}.hero:before{right:-45%}.hero:after{right:-30%}.content-section{grid-template-columns:1fr;gap:25px;padding-block:70px}.feature-section .inner{padding-block:70px}.feature-grid{grid-template-columns:repeat(2,1fr)}.cta-inner{align-items:flex-start;flex-direction:column}}
+  @media(max-width:520px){.content-section{width:calc(100% - 40px)}.feature-grid,.applications ul{grid-template-columns:1fr}.hero-brand{display:none}.breadcrumb{margin-bottom:38px}}
+</style>

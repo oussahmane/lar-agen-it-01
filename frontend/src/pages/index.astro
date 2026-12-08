@@ -12,6 +12,13 @@ import Partners from "../components/sections/Partners.astro";
 import WhyDzit from "../components/sections/WhyDzit.astro";
 import ContactCTA from "../components/sections/ContactCTA.astro";
 import Projects from "../components/sections/Projects.astro";
+import Statistics from "../components/sections/Statistics.astro";
+import ValueProposition from "../components/sections/ValueProposition.astro";
+
+
+import SectorsTimeline from "../components/sections/SectorsTimeline.astro";
+
+import ExpertiseGrid from "../components/sections/ExpertiseGrid.astro";
 ---
 
 <MainLayout
@@ -23,11 +30,16 @@ import Projects from "../components/sections/Projects.astro";
 
   <main>
     <Hero />
-    <AboutIntro />
-    <Services />
+    <!-- <AboutIntro /> -->
+    <Statistics />
+    <ValueProposition />
+    <!-- <Services /> -->
+	  <!-- <Projects /> -->
+    <ExpertiseGrid />
+    <SectorsTimeline />
     <Partners />
-	<Projects />
-    <WhyDzit />
+
+    <!-- <WhyDzit /> -->
     <ContactCTA />
   </main>
 

@@ -1,0 +1,58 @@
+
+<section class="sector">
+  <div class="content">
+    <span class="eyebrow">SECTEURS D'ACTIVITÉ · 08</span>
+    <span class="overline">TRANSPORT & MOBILITÉ</span>
+    <h1>Des infrastructures connectées <span>pour la mobilité.</span></h1>
+    <p class="intro">
+      Des solutions informatiques, de communication et de sécurité
+      pour accompagner les infrastructures de transport et les
+      environnements de mobilité.
+    </p>
+    <div class="features">
+      <article><b>01</b><div><h3>Connectivité & réseaux</h3><p>Infrastructure réseau pour les sites et équipements.</p></div></article>
+      <article><b>02</b><div><h3>Surveillance & contrôle</h3><p>Systèmes de sécurité et gestion des accès.</p></div></article>
+      <article><b>03</b><div><h3>Information & communication</h3><p>Affichage et systèmes audiovisuels.</p></div></article>
+    </div>
+    <a href="/fr/contact" class="cta">Discutons de votre projet <span>↗</span></a>
+  </div>
+
+  <div class="visual">
+    <div class="top">TRANSPORT & MOBILITY <span>08 / 08</span></div>
+    <div class="transport">
+      <div class="route route1"></div><div class="route route2"></div>
+      <div class="station s1"><i></i><span>01</span></div>
+      <div class="station s2"><i></i><span>02</span></div>
+      <div class="station s3"><i></i><span>03</span></div>
+      <div class="vehicle"><div class="vehicle-window"></div><div class="wheel w1"></div><div class="wheel w2"></div></div>
+    </div>
+    <div class="network-label"><i></i><span>CONNECTED MOBILITY</span></div>
+    <div class="bottom">DZ IT · TRANSPORT SYSTEMS</div>
+  </div>
+</section>
+
+<style>
+.sector{max-width:1450px;margin:auto;padding:145px 5% 90px;display:grid;grid-template-columns:1fr 1fr;gap:75px;align-items:center;color:#173a30}
+.content{max-width:610px}.eyebrow{color:#008b69;font-size:10px;font-weight:800;letter-spacing:2px}.overline{display:block;margin-top:55px;color:#96a49b;font-size:10px;font-weight:800;letter-spacing:2px}
+h1{font-size:clamp(40px,5vw,65px);line-height:1.08;letter-spacing:-2px;margin:18px 0 25px}h1 span{display:block;color:#008b69}
+.intro{color:#718078;font-size:15px;line-height:1.9}.features{display:grid;gap:22px;margin-top:35px}
+.features article{display:flex;gap:18px}.features article>b{color:#009574;font-size:12px}.features h3{font-size:14px;margin:0 0 6px}.features p{font-size:12px;color:#829087;margin:0;line-height:1.7}
+.cta{display:inline-flex;gap:25px;margin-top:35px;padding-bottom:10px;border-bottom:2px solid #009574;color:#008565;text-decoration:none;font-size:13px;font-weight:800}
+.visual{position:relative;min-height:510px;overflow:hidden;background:linear-gradient(145deg,#174b3c,#071e19);display:grid;place-items:center;color:white}
+.visual:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff10 1px,transparent 1px),linear-gradient(90deg,#ffffff10 1px,transparent 1px);background-size:35px 35px}
+.top,.bottom{position:absolute;left:25px;right:25px;display:flex;justify-content:space-between;color:#a9c9bc;font-size:9px;font-weight:800;letter-spacing:1.5px}.top{top:25px}.bottom{bottom:22px}
+.transport{position:relative;width:85%;height:250px}
+.route{position:absolute;left:5%;right:5%;height:5px;background:#70d2a9;border-radius:5px;transform:rotate(-15deg)}
+.route1{top:75px}.route2{top:165px;transform:rotate(15deg);opacity:.55}
+.station{position:absolute;width:52px;height:52px;border:2px solid #70d2a9;border-radius:50%;background:#104536;display:grid;place-items:center;box-shadow:0 0 25px #45d5a255}
+.station i{width:12px;height:12px;border-radius:50%;background:#8af1c6}.station span{position:absolute;top:60px;color:#b6d8c9;font-size:9px;font-weight:800}
+.s1{top:35px;left:8%}.s2{top:105px;left:45%}.s3{top:30px;right:8%}
+.vehicle{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);width:150px;height:65px;border-radius:20px 20px 8px 8px;background:linear-gradient(180deg,#9acbb4,#397a60);border:2px solid #a7e4c7}
+.vehicle-window{position:absolute;top:10px;left:15px;right:15px;height:25px;background:#174b3d;border-radius:8px}
+.wheel{position:absolute;bottom:-10px;width:20px;height:20px;border:4px solid #a2cdb8;border-radius:50%;background:#102d25}
+.w1{left:20px}.w2{right:20px}
+.network-label{position:absolute;top:80px;right:25px;display:flex;align-items:center;gap:8px;color:#a9c9bc;font-size:9px}
+.network-label i{width:7px;height:7px;background:#70e3ad;border-radius:50%}
+@media(max-width:900px){.sector{grid-template-columns:1fr;gap:45px}.visual{min-height:430px}}
+@media(max-width:550px){.sector{padding:110px 20px 65px}.overline{margin-top:35px}.visual{min-height:350px}.transport{transform:scale(.85)}}
+</style>

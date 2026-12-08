@@ -1,0 +1,57 @@
+
+<section class="sector">
+  <div class="content">
+    <span class="eyebrow">SECTEURS D'ACTIVITÉ · 07</span>
+    <span class="overline">PORTS & LOGISTIQUE</span>
+    <h1>Connecter les plateformes <span>logistiques.</span></h1>
+    <p class="intro">
+      Des solutions technologiques pour les ports, plateformes logistiques
+      et zones de stockage : connectivité, surveillance et communication.
+    </p>
+    <div class="features">
+      <article><b>01</b><div><h3>Réseaux & infrastructure</h3><p>Connectivité des installations et des opérations.</p></div></article>
+      <article><b>02</b><div><h3>Surveillance des sites</h3><p>Vidéosurveillance et contrôle des accès.</p></div></article>
+      <article><b>03</b><div><h3>Communication</h3><p>Solutions de téléphonie et systèmes audiovisuels.</p></div></article>
+    </div>
+    <a href="/fr/contact" class="cta">Parler de votre projet <span>↗</span></a>
+  </div>
+
+  <div class="visual">
+    <div class="top">PORT & LOGISTICS SYSTEMS <span>07 / 08</span></div>
+    <div class="port">
+      <div class="crane">
+        <div class="crane-top"></div><div class="crane-leg"></div><div class="crane-arm"></div><div class="crane-cable"></div>
+      </div>
+      <div class="containers"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="water"></div>
+    </div>
+    <div class="signal"><i></i><span>LOGISTICS NETWORK</span><b>CONNECTED</b></div>
+    <div class="bottom">DZ IT · PORT & LOGISTICS</div>
+  </div>
+</section>
+
+<style>
+.sector{max-width:1450px;margin:auto;padding:145px 5% 90px;display:grid;grid-template-columns:1fr 1fr;gap:75px;align-items:center;color:#173a30}
+.content{max-width:610px}.eyebrow{color:#008b69;font-size:10px;font-weight:800;letter-spacing:2px}.overline{display:block;margin-top:55px;color:#96a49b;font-size:10px;font-weight:800;letter-spacing:2px}
+h1{font-size:clamp(40px,5vw,65px);line-height:1.08;letter-spacing:-2px;margin:18px 0 25px}h1 span{display:block;color:#008b69}
+.intro{color:#718078;font-size:15px;line-height:1.9}.features{display:grid;gap:22px;margin-top:35px}
+.features article{display:flex;gap:18px}.features article>b{color:#009574;font-size:12px}.features h3{font-size:14px;margin:0 0 6px}.features p{font-size:12px;color:#829087;margin:0;line-height:1.7}
+.cta{display:inline-flex;gap:25px;margin-top:35px;padding-bottom:10px;border-bottom:2px solid #009574;color:#008565;text-decoration:none;font-size:13px;font-weight:800}
+.visual{position:relative;min-height:510px;overflow:hidden;background:linear-gradient(180deg,#143e34,#0a2922 70%,#123e37);display:grid;place-items:center;color:white}
+.visual:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff10 1px,transparent 1px),linear-gradient(90deg,#ffffff10 1px,transparent 1px);background-size:35px 35px}
+.top,.bottom{position:absolute;left:25px;right:25px;display:flex;justify-content:space-between;color:#a9c9bc;font-size:9px;font-weight:800;letter-spacing:1.5px}.top{top:25px}.bottom{bottom:22px}
+.port{position:relative;width:80%;height:280px}
+.crane{position:absolute;top:0;left:25%;width:180px;height:190px}
+.crane-top{position:absolute;top:0;left:0;width:7px;height:180px;background:#75cda6}
+.crane-arm{position:absolute;top:0;left:0;width:180px;height:7px;background:#75cda6}
+.crane-leg{position:absolute;top:0;left:145px;width:7px;height:180px;background:#75cda6;transform:rotate(35deg);transform-origin:top}
+.crane-cable{position:absolute;top:7px;left:120px;width:2px;height:100px;background:#9ce3c4}
+.containers{position:absolute;bottom:35px;left:0;right:0;display:flex;gap:5px;align-items:end}
+.containers i{height:65px;flex:1;background:linear-gradient(90deg,#347c61,#71b998);border:1px solid #9bd6ba}
+.containers i:nth-child(2){height:90px;background:linear-gradient(90deg,#a64e3d,#d97d61)}
+.containers i:nth-child(3){height:75px}.containers i:nth-child(4){height:105px;background:linear-gradient(90deg,#b18a44,#e2bd69)}.containers i:nth-child(5){height:60px}
+.water{position:absolute;bottom:0;width:100%;height:28px;border-top:2px solid #6cd3ad;background:repeating-linear-gradient(90deg,#1b6554 0 25px,#174b41 25px 50px)}
+.signal{position:absolute;top:80px;right:25px;display:flex;gap:8px;align-items:center;font-size:9px;color:#a9c9bc}.signal i{width:7px;height:7px;border-radius:50%;background:#70e3ad}.signal b{color:#70e3ad}
+@media(max-width:900px){.sector{grid-template-columns:1fr;gap:45px}.visual{min-height:430px}}
+@media(max-width:550px){.sector{padding:110px 20px 65px}.overline{margin-top:35px}.visual{min-height:350px}.port{transform:scale(.85)}}
+</style>

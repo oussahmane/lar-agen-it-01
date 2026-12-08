@@ -1,0 +1,525 @@
+
+---
+const expertiseGroups = [
+  {
+    category: "IT, RÉSEAUX & CYBERSÉCURITÉ",
+    title: "IT, Réseaux & Cybersécurité",
+    description:
+      "Conception et intégration d'infrastructures informatiques, de réseaux d'entreprise et de solutions de cybersécurité.",
+    image: "/images/homeexperise/itrecs.webp",
+    specialties: [
+      { name: "Réseaux d'entreprise", slug: "reseaux-entreprise" },
+      { name: "Data Center", slug: "data-center" },
+      { name: "Systèmes Cloud", slug: "systemes-cloud" },
+      { name: "Cybersécurité", slug: "cybersecurite" },
+    ],
+  },
+  {
+    category: "INFRASTRUCTURES CFA",
+    title: "Infrastructures CFA",
+    description:
+      "Des infrastructures de communication fiables pour connecter les équipements, les espaces et les équipes.",
+    image: "/images/homeexperise/infacfa.webp",
+    specialties: [
+      { name: "VDI", slug: "vdi" },
+      { name: "Fibre optique", slug: "fibre-optique" },
+      { name: "Téléphonie", slug: "telephonie" },
+      { name: "Audiovisuel", slug: "audiovisuel" },
+      { name: "Collaboration", slug: "collaboration" },
+    ],
+  },
+  {
+    category: "SÉCURITÉ & SÛRETÉ",
+    title: "Sécurité & Sûreté",
+    description:
+      "Des systèmes de sécurité intégrés pour la surveillance, le contrôle des accès et la protection des sites.",
+    image: "/images/homeexperise/secsur.webp",
+    specialties: [
+      { name: "Vidéosurveillance", slug: "videosurveillance" },
+      { name: "Contrôle d'accès", slug: "controle-acces" },
+      { name: "Détection d'intrusion", slug: "intrusion" },
+      { name: "Interphonie", slug: "interphonie" },
+      { name: "Gestion de parking", slug: "parking" },
+    ],
+  },
+  {
+    category: "SMART BUILDING & SAFETY",
+    title: "Smart Building & Safety",
+    description:
+      "Des solutions de gestion technique et de sécurité pour superviser les installations et les bâtiments.",
+    image: "/images/homeexperise/smblsf.webp",
+    specialties: [
+      { name: "GTB / BMS", slug: "gtb-bms" },
+      { name: "Détection incendie", slug: "detection-incendie" },
+      { name: "CMSI", slug: "cmsi" },
+      { name: "Extinction", slug: "extinction" },
+      { name: "Supervision", slug: "supervision" },
+    ],
+  },
+];
+---
+
+<section class="expertise-section" data-expertise>
+  <div class="expertise-container">
+
+    <header class="expertise-heading">
+      <div class="heading-content">
+        <span class="section-eyebrow">NOS EXPERTISES</span>
+
+        <h2>
+          Des expertises complémentaires
+          <span>pour vos infrastructures.</span>
+        </h2>
+
+        <p>
+          DZ IT accompagne les organisations dans la conception,
+          l'intégration et l'évolution de leurs environnements technologiques.
+        </p>
+      </div>
+    </header>
+
+    <div class="expertise-grid">
+      {expertiseGroups.map((group) => (
+        <article class="expertise-card">
+
+          <div class="card-visual">
+            <img
+              src={group.image}
+              alt={group.title}
+              class="expertise-image"
+              loading="lazy"
+              decoding="async"
+              width="800"
+              height="1000"
+            />
+          </div>
+
+          <div class="card-body">
+
+            <div class="card-meta">
+              <span class="card-category">{group.category}</span>
+            </div>
+
+            <h3>{group.title}</h3>
+
+            <p class="card-description">
+              {group.description}
+            </p>
+
+            <div class="specialty-list">
+              {group.specialties.map((specialty) => (
+                <a
+                  href={`/fr/expertises/${specialty.slug}`}
+                  class="specialty-link"
+                >
+                  {specialty.name}
+                  <span aria-hidden="true">↗</span>
+                </a>
+              ))}
+            </div>
+
+            <a
+              href={`/fr/expertises/${group.specialties[0].slug}`}
+              class="card-action"
+            >
+              Découvrir le domaine
+              <span aria-hidden="true">→</span>
+            </a>
+
+          </div>
+        </article>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .expertise-section {
+    --ink: #202b35;
+    --muted: #687681;
+    --accent: #c83232;
+    --surface: #ffffff;
+
+    padding: 104px 0;
+    color: var(--ink);
+    background: #f5f6f7;
+  }
+
+  .expertise-container {
+    width: min(1240px, calc(100% - 64px));
+    margin: 0 auto;
+  }
+
+  /* Heading */
+
+  .expertise-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 36px;
+    margin-bottom: 42px;
+  }
+
+  .heading-content {
+    max-width: 790px;
+  }
+
+  .section-eyebrow {
+    display: inline-block;
+    margin-bottom: 18px;
+    color: #687681;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  .heading-content h2 {
+    max-width: 760px;
+    margin: 0;
+    color: #202b35;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 650;
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+  }
+
+  .heading-content h2 span {
+    display: block;
+    color: #596874;
+  }
+
+  .heading-content p {
+    max-width: 640px;
+    margin: 18px 0 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  /* Expertise grid */
+
+  .expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  /* Cards */
+
+  .expertise-card {
+    display: grid;
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+    min-height: 330px;
+    overflow: hidden;
+    border: 1px solid #dfe4e8;
+    background: var(--surface);
+    transition:
+      border-color .25s ease,
+      box-shadow .25s ease,
+      transform .25s ease;
+  }
+
+  .expertise-card:hover {
+    border-color: #c5cdd3;
+    box-shadow: 0 12px 30px rgba(26, 39, 49, .07);
+    transform: translateY(-3px);
+  }
+
+  /* Image area */
+
+  .card-visual {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    min-height: 330px;
+    overflow: hidden;
+    border-right: 1px solid #e5e9ec;
+    background: #edf0f2;
+  }
+
+  .expertise-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 330px;
+    object-fit: cover;
+    object-position: center;
+    transition: transform .45s ease;
+  }
+
+  .expertise-card:hover .expertise-image {
+    transform: scale(1.035);
+  }
+
+  /* Card content */
+
+  .card-body {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 25px 24px 22px;
+  }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .card-category {
+    color: #77838c;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+  }
+
+  .card-body h3 {
+    margin: 0;
+    color: #202b35;
+    font-size: clamp(19px, 1.7vw, 23px);
+    font-weight: 650;
+    line-height: 1.25;
+    letter-spacing: -.45px;
+  }
+
+  .card-description {
+    margin: 11px 0 18px;
+    color: #687681;
+    font-size: 12.5px;
+    line-height: 1.7;
+  }
+
+  /* Specialties */
+
+  .specialty-list {
+    display: flex;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 7px 13px;
+    margin-bottom: 20px;
+  }
+
+  .specialty-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #4f5d67;
+    font-size: 11px;
+    line-height: 1.5;
+    text-decoration: none;
+    transition: color .2s ease;
+  }
+
+  .specialty-link span {
+    color: #9aa4ab;
+    font-size: 12px;
+    opacity: 0;
+    transform: translate(-2px, 2px);
+    transition: opacity .2s ease, transform .2s ease;
+  }
+
+  .specialty-link:hover {
+    color: var(--accent);
+  }
+
+  .specialty-link:hover span {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+
+  /* Action */
+
+  .card-action {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 13px;
+    border-top: 1px solid #e7eaed;
+    color: #27343e;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color .2s ease;
+  }
+
+  .card-action span {
+    color: var(--accent);
+    font-size: 17px;
+    transition: transform .2s ease;
+  }
+
+  .card-action:hover {
+    color: var(--accent);
+  }
+
+  .card-action:hover span {
+    transform: translateX(4px);
+  }
+
+  /* Tablet */
+
+  @media (max-width: 1050px) {
+    .expertise-container {
+      width: min(calc(100% - 40px), 850px);
+    }
+
+    .expertise-card {
+      grid-template-columns: 1fr;
+    }
+
+    .card-visual {
+      min-height: 220px;
+      border-right: 0;
+      border-bottom: 1px solid #e5e9ec;
+    }
+
+    .expertise-image {
+      width: 100%;
+      height: 220px;
+      min-height: 220px;
+      object-position: center;
+    }
+
+    .card-body {
+      padding: 21px;
+    }
+  }
+
+  /* Mobile */
+
+  @media (max-width: 700px) {
+    .expertise-section {
+      padding: 72px 0;
+    }
+
+    .expertise-container {
+      width: calc(100% - 36px);
+    }
+
+    .expertise-heading {
+      display: block;
+      margin-bottom: 30px;
+    }
+
+    .heading-content h2 {
+      font-size: clamp(29px, 8vw, 38px);
+      letter-spacing: -1px;
+    }
+
+    .heading-content p {
+      font-size: 13px;
+    }
+
+    .expertise-grid {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .expertise-card {
+      grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+      min-height: 290px;
+    }
+
+    .card-visual {
+      min-height: 290px;
+      border-right: 1px solid #e5e9ec;
+      border-bottom: 0;
+    }
+
+    .expertise-image {
+      height: 100%;
+      min-height: 290px;
+    }
+
+    .card-body {
+      padding: 19px 16px;
+    }
+
+    .card-meta {
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .card-category {
+      font-size: 8px;
+      letter-spacing: .6px;
+    }
+
+    .card-body h3 {
+      font-size: 18px;
+    }
+
+    .card-description {
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .specialty-list {
+      gap: 6px 9px;
+    }
+
+    .specialty-link {
+      font-size: 10px;
+    }
+  }
+
+  /* Small mobile */
+
+  @media (max-width: 430px) {
+    .expertise-card {
+      grid-template-columns: 1fr;
+    }
+
+    .card-visual {
+      min-height: 230px;
+      border-right: 0;
+      border-bottom: 1px solid #e5e9ec;
+    }
+
+    .expertise-image {
+      width: 100%;
+      height: 230px;
+      min-height: 230px;
+    }
+
+    .card-body {
+      padding: 20px;
+    }
+
+    .card-body h3 {
+      font-size: 21px;
+    }
+
+    .card-description {
+      font-size: 12px;
+    }
+
+    .specialty-link {
+      font-size: 11px;
+    }
+  }
+
+  /* Reduced motion */
+
+  @media (prefers-reduced-motion: reduce) {
+    .expertise-card,
+    .expertise-image,
+    .specialty-link,
+    .specialty-link span,
+    .card-action,
+    .card-action span {
+      transition: none;
+    }
+
+    .expertise-card:hover .expertise-image {
+      transform: none;
+    }
+  }
+</style>

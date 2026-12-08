@@ -1,0 +1,58 @@
+
+<section class="sector">
+  <div class="content">
+    <span class="eyebrow">SECTEURS D'ACTIVITÉ · 05</span>
+    <span class="overline">INDUSTRIE & PRODUCTION</span>
+    <h1>Accompagner l'industrie <span>dans sa transformation.</span></h1>
+    <p class="intro">
+      Des infrastructures technologiques conçues pour soutenir les
+      environnements de production, améliorer la connectivité et renforcer
+      la sécurité des sites industriels.
+    </p>
+    <div class="features">
+      <article><b>01</b><div><h3>Réseaux industriels</h3><p>Connectivité et infrastructures de communication.</p></div></article>
+      <article><b>02</b><div><h3>Supervision & systèmes</h3><p>Solutions de supervision des infrastructures.</p></div></article>
+      <article><b>03</b><div><h3>Sécurité industrielle</h3><p>Contrôle d'accès et surveillance des installations.</p></div></article>
+    </div>
+    <a href="/fr/contact" class="cta">Étudier votre projet <span>↗</span></a>
+  </div>
+
+  <div class="visual">
+    <div class="top">INDUSTRIAL TECHNOLOGY <span>05 / 08</span></div>
+    <div class="factory">
+      <div class="chimney"></div><div class="chimney second"></div>
+      <div class="factory-body"><div class="roof"></div><div class="windows"></div><div class="door"></div></div>
+      <div class="conveyor"></div>
+      <div class="factory-light"></div>
+    </div>
+    <div class="metrics">
+      <span>INFRASTRUCTURE</span><b>CONNECTED</b><i></i>
+    </div>
+    <div class="bottom">DZ IT · INDUSTRIAL SOLUTIONS</div>
+  </div>
+</section>
+
+<style>
+.sector{max-width:1450px;margin:auto;padding:145px 5% 90px;display:grid;grid-template-columns:1fr 1fr;gap:75px;align-items:center;color:#173a30}
+.content{max-width:610px}.eyebrow{color:#008b69;font-size:10px;font-weight:800;letter-spacing:2px}.overline{display:block;margin-top:55px;color:#96a49b;font-size:10px;font-weight:800;letter-spacing:2px}
+h1{font-size:clamp(40px,5vw,65px);line-height:1.08;letter-spacing:-2px;margin:18px 0 25px}h1 span{display:block;color:#008b69}
+.intro{color:#718078;font-size:15px;line-height:1.9}.features{display:grid;gap:22px;margin-top:35px}
+.features article{display:flex;gap:18px}.features article>b{color:#009574;font-size:12px}.features h3{font-size:14px;margin:0 0 6px}.features p{font-size:12px;color:#829087;margin:0;line-height:1.7}
+.cta{display:inline-flex;gap:25px;margin-top:35px;padding-bottom:10px;border-bottom:2px solid #009574;color:#008565;text-decoration:none;font-size:13px;font-weight:800}
+.visual{position:relative;min-height:510px;overflow:hidden;background:linear-gradient(145deg,#194b3d,#071d19);display:grid;place-items:center;color:white}
+.visual:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff10 1px,transparent 1px),linear-gradient(90deg,#ffffff10 1px,transparent 1px);background-size:35px 35px}
+.top,.bottom{position:absolute;left:25px;right:25px;display:flex;justify-content:space-between;color:#a9c9bc;font-size:9px;font-weight:800;letter-spacing:1.5px}.top{top:25px}.bottom{bottom:22px}
+.factory{position:relative;width:75%;height:240px;border-bottom:8px solid #69cba5}
+.factory-body{position:absolute;bottom:8px;left:10%;width:85%;height:160px;background:linear-gradient(90deg,#3b765f,#9ac4ae,#3b765f)}
+.roof{position:absolute;top:-35px;left:-15px;width:110%;height:35px;background:#73cda7;clip-path:polygon(0 100%,10% 0,90% 0,100% 100%)}
+.windows{position:absolute;top:30px;left:20px;right:20px;height:45px;background:repeating-linear-gradient(90deg,#174c3b 0 25px,transparent 25px 42px)}
+.door{position:absolute;bottom:0;right:35px;width:45px;height:75px;background:#174c3b}
+.chimney{position:absolute;bottom:168px;left:25%;width:30px;height:110px;background:linear-gradient(90deg,#39765e,#a4c8b5);z-index:2}
+.chimney:after{content:"";position:absolute;top:-8px;left:-5px;width:40px;height:10px;background:#70cda6}
+.chimney.second{left:60%;height:80px}
+.conveyor{position:absolute;bottom:30px;right:-15px;width:35%;height:10px;background:#79d2ac;transform:skewY(-15deg)}
+.factory-light{position:absolute;top:20px;right:0;width:9px;height:9px;background:#82efbc;border-radius:50%;box-shadow:0 0 20px #82efbc}
+.metrics{position:absolute;top:85px;right:25px;display:flex;gap:10px;align-items:center;color:#a9c9bc;font-size:9px}.metrics b{color:#70d8af}.metrics i{width:7px;height:7px;border-radius:50%;background:#70d8af}
+@media(max-width:900px){.sector{grid-template-columns:1fr;gap:45px}.visual{min-height:430px}}
+@media(max-width:550px){.sector{padding:110px 20px 65px}.overline{margin-top:35px}.visual{min-height:350px}.factory{transform:scale(.85)}}
+</style>

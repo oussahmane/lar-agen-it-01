@@ -1,14 +1,14 @@
 
 ---
 const partners = [
-  { name: "Cisco", file: "cisco.svg" },
-  { name: "Hewlett Packard", file: "hp.svg" },
-  { name: "Dell", file: "dell.svg" },
-  { name: "Fortinet", file: "fortinet.svg" },
-  { name: "Hikvision", file: "hikvision.svg" },
-  { name: "Alcatel", file: "alcatel.svg" },
-  { name: "Epson", file: "epson.svg" },
-  { name: "Black Box", file: "blackbox.svg" },
+  { name: "Cisco", file: "cisco.svg", url: "https://www.cisco.com/" },
+  { name: "Hewlett Packard", file: "hp.svg", url: "https://www.hp.com/" },
+  { name: "Dell", file: "dell.svg", url: "https://www.dell.com/" },
+  { name: "Fortinet", file: "fortinet.svg", url: "https://www.fortinet.com/" },
+  { name: "Hikvision", file: "hikvision.svg", url: "https://www.hikvision.com/" },
+  { name: "Alcatel-Lucent Enterprise", file: "alcatel.svg", url: "https://www.al-enterprise.com/" },
+  { name: "Epson", file: "epson.svg", url: "https://epson.com/" },
+  { name: "Black Box", file: "blackbox.svg", url: "https://www.blackbox.com/" },
 ];
 ---
 
@@ -27,21 +27,27 @@ const partners = [
       </h2>
 
       <p>
-        Les fabricants et marques technologiques présentés
-        sur notre ancien site témoignent de notre univers
-        de solutions et d'équipements professionnels.
+        Découvrez les fabricants et marques technologiques présents
+        dans notre univers de solutions et d'équipements professionnels.
       </p>
     </div>
 
     <div class="partners-grid">
       {partners.map((partner) => (
-        <div class="partner-item" title={partner.name}>
+        <a
+          class="partner-item"
+          href={partner.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          title={`Visiter le site officiel de ${partner.name}`}
+          aria-label={`Visiter le site officiel de ${partner.name} (nouvel onglet)`}
+        >
           <img
             src={`/images/partners/${partner.file}`}
             alt={partner.name}
             loading="lazy"
           />
-        </div>
+        </a>
       ))}
     </div>
 
@@ -121,6 +127,8 @@ const partners = [
     justify-content: center;
     border-right: 1px solid #dfe7e2;
     border-bottom: 1px solid #dfe7e2;
+    text-decoration: none;
+    cursor: pointer;
     transition: background 200ms ease;
   }
 
@@ -138,9 +146,15 @@ const partners = [
     transition: filter 250ms ease, opacity 250ms ease;
   }
 
-  .partner-item:hover img {
+  .partner-item:hover img,
+  .partner-item:focus-visible img {
     filter: grayscale(0);
     opacity: 1;
+  }
+
+  .partner-item:focus-visible {
+    outline: 2px solid #009574;
+    outline-offset: -3px;
   }
 
   .partners-note {

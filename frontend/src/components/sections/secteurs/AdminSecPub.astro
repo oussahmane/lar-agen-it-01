@@ -1,0 +1,64 @@
+
+<section class="sector">
+  <div class="content">
+    <span class="eyebrow">SECTEURS D'ACTIVITÉ · 01</span>
+    <span class="overline">ADMINISTRATION & SERVICES PUBLICS</span>
+    <h1>Des infrastructures publiques <span>plus connectées.</span></h1>
+    <p class="intro">
+      Des solutions technologiques pour moderniser les administrations,
+      améliorer les services publics et renforcer la sécurité des infrastructures.
+    </p>
+
+    <div class="features">
+      <article><b>01</b><div><h3>Infrastructure informatique</h3><p>Réseaux, serveurs et systèmes informatiques.</p></div></article>
+      <article><b>02</b><div><h3>Sécurité des bâtiments</h3><p>Contrôle d'accès et vidéosurveillance.</p></div></article>
+      <article><b>03</b><div><h3>Communication</h3><p>Téléphonie, collaboration et audiovisuel.</p></div></article>
+    </div>
+
+    <a href="/fr/contact" class="cta">Discutons de votre projet <span>↗</span></a>
+  </div>
+
+  <div class="visual">
+    <div class="visual-top"><span>PUBLIC INFRASTRUCTURE</span><span>01 / 08</span></div>
+    <div class="building">
+      <div class="building-roof"></div>
+      <div class="columns">
+        <i></i><i></i><i></i><i></i>
+      </div>
+      <div class="building-base"></div>
+    </div>
+    <div class="info-card card-one"><b>IT</b><span>Infrastructure</span></div>
+    <div class="info-card card-two"><b>SECURITY</b><span>Protection</span></div>
+    <div class="visual-bottom">DZ IT · PUBLIC SERVICES</div>
+  </div>
+</section>
+
+<style>
+.sector{max-width:1450px;margin:auto;padding:145px 5% 90px;display:grid;grid-template-columns:1fr 1fr;gap:75px;align-items:center;color:#173a30}
+.content{max-width:610px}
+.eyebrow{display:block;color:#008b69;font-size:10px;font-weight:800;letter-spacing:2px}
+.overline{display:block;margin-top:55px;color:#96a49b;font-size:10px;font-weight:800;letter-spacing:2px}
+h1{font-size:clamp(40px,5vw,65px);line-height:1.08;letter-spacing:-2px;margin:18px 0 25px}
+h1 span{display:block;color:#008b69}
+.intro{color:#718078;font-size:15px;line-height:1.9;max-width:540px}
+.features{display:grid;gap:22px;margin-top:35px}
+.features article{display:flex;gap:18px;align-items:flex-start}
+.features article>b{color:#009574;font-size:12px}
+.features h3{font-size:14px;margin:0 0 6px}
+.features p{font-size:12px;color:#829087;margin:0;line-height:1.7}
+.cta{display:inline-flex;gap:25px;margin-top:35px;padding-bottom:10px;border-bottom:2px solid #009574;color:#008565;text-decoration:none;font-size:13px;font-weight:800}
+.visual{position:relative;min-height:510px;overflow:hidden;background:linear-gradient(145deg,#174b3c,#071e19);display:grid;place-items:center;color:white}
+.visual:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff12 1px,transparent 1px),linear-gradient(90deg,#ffffff12 1px,transparent 1px);background-size:35px 35px}
+.visual-top,.visual-bottom{position:absolute;left:25px;right:25px;display:flex;justify-content:space-between;color:#a9c9bc;font-size:9px;font-weight:800;letter-spacing:1.5px}
+.visual-top{top:25px}.visual-bottom{bottom:22px}
+.building{position:relative;width:260px;height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.building-roof{width:245px;height:35px;background:#70c9a8;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.columns{display:flex;gap:13px;padding:0 25px;height:155px}
+.columns i{width:40px;background:linear-gradient(90deg,#dcece4,#78ad98);border-radius:3px 3px 0 0}
+.building-base{width:270px;height:12px;background:#70c9a8}
+.info-card{position:absolute;padding:14px 17px;background:#ffffff12;border:1px solid #ffffff40;backdrop-filter:blur(10px);display:flex;flex-direction:column;gap:5px}
+.info-card b{font-size:11px;color:#7ce2bd}.info-card span{font-size:10px;color:#d2e3dc}
+.card-one{top:30%;left:5%}.card-two{right:5%;bottom:27%}
+@media(max-width:900px){.sector{grid-template-columns:1fr;gap:45px}.visual{min-height:430px}}
+@media(max-width:550px){.sector{padding:110px 20px 65px}.overline{margin-top:35px}.visual{min-height:350px}.building{transform:scale(.8)}}
+</style>

@@ -1,0 +1,55 @@
+
+---
+interface Props {
+  title: string;
+  category: string;
+  description: string;
+}
+
+const { title, category, description } = Astro.props;
+---
+
+<section class="expertise-item">
+  <div class="container">
+    <span class="eyebrow">{category}</span>
+    <h2>{title}</h2>
+    <p>{description}</p>
+  </div>
+</section>
+
+<style>
+  .expertise-item {
+    min-height: 350px;
+    padding: 100px 24px;
+    display: flex;
+    align-items: center;
+    background: #f5f8f6;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+  }
+
+  .eyebrow {
+    color: #009574;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+  }
+
+  h2 {
+    margin: 20px 0;
+    color: #173d32;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 800;
+  }
+
+  p {
+    max-width: 650px;
+    color: #687871;
+    font-size: 17px;
+    line-height: 1.8;
+  }
+</style>

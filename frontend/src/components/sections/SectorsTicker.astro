@@ -1,0 +1,135 @@
+
+---
+const sectors = [
+  "Industrie",
+  "Transport & mobilité",
+  "Aéroports",
+  "Ports & logistique",
+  "Énergie, Oil & Gas",
+  "Hôtellerie & santé",
+  "Administration & services publics",
+  "Lieux publics & tertiaire",
+];
+---
+
+<section class="sectors-section" aria-label="Secteurs d'activité">
+  <div class="sectors-header">
+    <span class="eyebrow">NOS DOMAINES D'INTERVENTION</span>
+    <span class="sectors-label">SECTEURS</span>
+  </div>
+
+  <div class="ticker">
+    <div class="ticker-track">
+      {Array.from({ length: 2 }).map(() => (
+        <div class="ticker-group" aria-hidden="true">
+          {sectors.map((sector) => (
+            <span class="ticker-item">
+              {sector}
+              <span class="separator">✳</span>
+            </span>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .sectors-section {
+    width: 100%;
+    padding: 30px 0;
+    overflow: hidden;
+    background: #f7f9f8;
+    border-top: 1px solid #e5ebe8;
+    border-bottom: 1px solid #e5ebe8;
+  }
+
+  .sectors-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 6%;
+    margin-bottom: 22px;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #71817a;
+  }
+
+  .sectors-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #16845f;
+  }
+
+  .ticker {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .ticker-track {
+    display: flex;
+    width: max-content;
+    animation: ticker-scroll 45s linear infinite;
+  }
+
+  .ticker:hover .ticker-track {
+    animation-play-state: paused;
+  }
+
+  .ticker-group {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .ticker-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 35px;
+    padding-left: 35px;
+    white-space: nowrap;
+    font-size: clamp(17px, 2vw, 23px);
+    font-weight: 600;
+    color: #183d32;
+  }
+
+  .separator {
+    color: #e34b3c;
+    font-size: 16px;
+  }
+
+  @keyframes ticker-scroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .sectors-section {
+      padding: 24px 0;
+    }
+
+    .sectors-header {
+      padding: 0 20px;
+    }
+
+    .ticker-item {
+      gap: 22px;
+      padding-left: 22px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ticker-track {
+      animation: none;
+    }
+  }
+</style>

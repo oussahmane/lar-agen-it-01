@@ -1,0 +1,46 @@
+
+---
+import MainLayout from "../../../layouts/MainLayout.astro";
+
+import AdminSecPub from "../../../components/sections/secteurs/AdminSecPub.astro";
+import Aeroports from "../../../components/sections/secteurs/Aeroports.astro";
+import EnergOilGas from "../../../components/sections/secteurs/EnergOilGas.astro";
+import HotelSant from "../../../components/sections/secteurs/HotelSant.astro";
+import Industrie from "../../../components/sections/secteurs/Industrie.astro";
+import LieuxPubTert from "../../../components/sections/secteurs/LieuxPubTert.astro";
+import PortLogis from "../../../components/sections/secteurs/PortLogis.astro";
+import Transport from "../../../components/sections/secteurs/Transport.astro";
+import Navbar from "../../../components/layout/Navbar.astro";
+import Footer from "../../../components/layout/Footer.astro";
+
+export function getStaticPaths() {
+  const sectors = [
+    { slug: "administration-services-publics", title: "Administration & services publics", component: AdminSecPub },
+    { slug: "aeroports", title: "Aéroports", component: Aeroports },
+    { slug: "energie-oil-gas", title: "Énergie, Oil & Gas", component: EnergOilGas },
+    { slug: "hotellerie-sante", title: "Hôtellerie & santé", component: HotelSant },
+    { slug: "industrie", title: "Industrie", component: Industrie },
+    { slug: "lieux-publics-tertiaire", title: "Lieux publics & tertiaire", component: LieuxPubTert },
+    { slug: "ports-logistique", title: "Ports & logistique", component: PortLogis },
+    { slug: "transport-mobilite", title: "Transport & mobilité", component: Transport },
+  ];
+
+  return sectors.map((sector) => ({
+    params: { slug: sector.slug },
+    props: {
+      title: sector.title,
+      SectorComponent: sector.component,
+    },
+  }));
+}
+
+const { title, SectorComponent } = Astro.props;
+---
+
+<MainLayout title={`${title} | DZ IT`}>
+  <Navbar />
+
+  <SectorComponent />
+
+  <Footer />
+</MainLayout>

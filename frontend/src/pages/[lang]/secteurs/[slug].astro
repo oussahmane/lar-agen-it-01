@@ -1,0 +1,28 @@
+---
+import SectorPage from "../../../components/sections/secteurs/SectorPage.astro";
+
+export function getStaticPaths() {
+  const languages = ["fr", "en", "ar"];
+
+  const slugs = [
+    "administration-services-publics",
+    "aeroports",
+    "energie-oil-gas",
+    "hotellerie-sante",
+    "industrie",
+    "lieux-publics-tertiaire",
+    "ports-logistique",
+    "transport-mobilite",
+  ];
+
+  return languages.flatMap((lang) =>
+    slugs.map((slug) => ({
+      params: { lang, slug },
+      props: { lang, slug },
+    }))
+  );
+}
+
+const { lang, slug } = Astro.props;
+---
+<SectorPage lang={lang} slug={slug} />

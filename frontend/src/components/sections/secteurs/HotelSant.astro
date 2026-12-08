@@ -1,0 +1,54 @@
+
+<section class="sector">
+  <div class="content">
+    <span class="eyebrow">SECTEURS D'ACTIVITÉ · 04</span>
+    <span class="overline">HÔTELLERIE & SANTÉ</span>
+    <h1>Des environnements connectés <span>au service des personnes.</span></h1>
+    <p class="intro">
+      Des solutions technologiques pour accompagner les établissements
+      hôteliers et de santé dans la gestion de leurs infrastructures,
+      leurs communications et leur sécurité.
+    </p>
+    <div class="features">
+      <article><b>01</b><div><h3>Connectivité & infrastructure</h3><p>Réseaux et accès aux services numériques.</p></div></article>
+      <article><b>02</b><div><h3>Communication & audiovisuel</h3><p>Téléphonie, affichage et collaboration.</p></div></article>
+      <article><b>03</b><div><h3>Sécurité des établissements</h3><p>Surveillance et contrôle des accès.</p></div></article>
+    </div>
+    <a href="/fr/contact" class="cta">Parler de votre projet <span>↗</span></a>
+  </div>
+
+  <div class="visual">
+    <div class="top">HOSPITALITY & HEALTHCARE <span>04 / 08</span></div>
+    <div class="architecture">
+      <div class="wing wing-left"><i></i><i></i><i></i></div>
+      <div class="main-building"><div class="cross">+</div><div class="windows"></div></div>
+      <div class="wing wing-right"><i></i><i></i><i></i></div>
+      <div class="base"></div>
+    </div>
+    <div class="connection"><i></i><span>CONNECTED ENVIRONMENTS</span></div>
+    <div class="bottom">DZ IT · HOSPITALITY & HEALTHCARE</div>
+  </div>
+</section>
+
+<style>
+.sector{max-width:1450px;margin:auto;padding:145px 5% 90px;display:grid;grid-template-columns:1fr 1fr;gap:75px;align-items:center;color:#173a30}
+.content{max-width:610px}.eyebrow{color:#008b69;font-size:10px;font-weight:800;letter-spacing:2px}.overline{display:block;margin-top:55px;color:#96a49b;font-size:10px;font-weight:800;letter-spacing:2px}
+h1{font-size:clamp(40px,5vw,65px);line-height:1.08;letter-spacing:-2px;margin:18px 0 25px}h1 span{display:block;color:#008b69}
+.intro{color:#718078;font-size:15px;line-height:1.9}.features{display:grid;gap:22px;margin-top:35px}
+.features article{display:flex;gap:18px}.features article>b{color:#009574;font-size:12px}.features h3{font-size:14px;margin:0 0 6px}.features p{font-size:12px;color:#829087;margin:0;line-height:1.7}
+.cta{display:inline-flex;gap:25px;margin-top:35px;padding-bottom:10px;border-bottom:2px solid #009574;color:#008565;text-decoration:none;font-size:13px;font-weight:800}
+.visual{position:relative;min-height:510px;overflow:hidden;background:linear-gradient(145deg,#194b3d,#081f1a);display:grid;place-items:center;color:white}
+.visual:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff10 1px,transparent 1px),linear-gradient(90deg,#ffffff10 1px,transparent 1px);background-size:35px 35px}
+.top,.bottom{position:absolute;left:25px;right:25px;display:flex;justify-content:space-between;color:#a9c9bc;font-size:9px;font-weight:800;letter-spacing:1.5px}.top{top:25px}.bottom{bottom:22px}
+.architecture{position:relative;width:85%;height:250px;display:flex;justify-content:center;align-items:flex-end}
+.main-building{position:relative;width:130px;height:220px;background:linear-gradient(90deg,#6d9e89,#d4e6dc,#679a84);border-top:8px solid #7de0b7;z-index:2}
+.cross{position:absolute;top:25px;left:50%;transform:translateX(-50%);font-size:45px;color:#008b69;font-weight:300}
+.windows{position:absolute;bottom:15px;left:15px;right:15px;height:80px;background:repeating-linear-gradient(90deg,#245c4a 0 12px,transparent 12px 24px);border-top:5px solid #245c4a}
+.wing{height:145px;width:105px;background:linear-gradient(90deg,#467e68,#9dc9b3);display:flex;justify-content:space-evenly;align-items:center;border-top:6px solid #72c6a3}
+.wing i{height:75px;width:14px;background:#245c4a}.wing-left{transform:skewY(5deg)}.wing-right{transform:skewY(-5deg)}
+.base{position:absolute;bottom:0;width:100%;height:8px;background:#6ad2a8}
+.connection{position:absolute;top:85px;right:25px;display:flex;gap:9px;align-items:center;font-size:9px;color:#b6d8c9;letter-spacing:1px}
+.connection i{width:7px;height:7px;background:#69e4ad;border-radius:50%}
+@media(max-width:900px){.sector{grid-template-columns:1fr;gap:45px}.visual{min-height:430px}}
+@media(max-width:550px){.sector{padding:110px 20px 65px}.overline{margin-top:35px}.visual{min-height:350px}.architecture{transform:scale(.8)}}
+</style>

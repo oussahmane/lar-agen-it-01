@@ -1,0 +1,892 @@
+---
+const sectors = [
+  { name: "Industrie", slug: "industrie" },
+  { name: "Transport & mobilité", slug: "transport-mobilite" },
+  { name: "Aéroports", slug: "aeroports" },
+  { name: "Ports & logistique", slug: "ports-logistique" },
+  { name: "Énergie, Oil & Gas", slug: "energie-oil-gas" },
+  { name: "Hôtellerie & santé", slug: "hotellerie-sante" },
+  { name: "Administration & services publics", slug: "administration-services-publics" },
+  { name: "Lieux publics & tertiaire", slug: "lieux-publics-tertiaire" },
+];
+
+/* Inline 24x24 sector icons, keyed by slug */
+const icons: Record<string, string> = {
+  "industrie": `<path d="M3 21h18"/><path d="M5 21V9l4 3V9l4 3V9l4 3v9"/><path d="M5 21V4h3v5"/>`,
+  "transport-mobilite": `<rect x="4" y="4" width="16" height="12" rx="2"/><path d="M4 11h16"/><path d="M8 16v3"/><path d="M16 16v3"/><path d="M7.5 8h.01M16.5 8h.01"/>`,
+  "aeroports": `<path d="M10.5 3.5a1.5 1.5 0 0 1 3 0v4l7 4v2l-7-1.5v4l2.5 2v1.5l-4-1-4 1V18l2.5-2v-4L3 13.5v-2l7-4z"/>`,
+  "ports-logistique": `<path d="M3 18l2-8h14l2 8"/><path d="M3 18h18"/><rect x="8" y="6" width="8" height="4" rx="1"/><path d="M12 3v3"/>`,
+  "energie-oil-gas": `<path d="M13 2 4 14h6l-1 8 9-12h-6z"/>`,
+  "hotellerie-sante": `<path d="M3 20v-8"/><path d="M3 15h18v5"/><path d="M21 20v-5a3 3 0 0 0-3-3h-6v3"/><circle cx="7.5" cy="9.5" r="2.5"/>`,
+  "administration-services-publics": `<path d="M3 10 12 4l9 6"/><path d="M5 10v9"/><path d="M19 10v9"/><path d="M9.5 10v9"/><path d="M14.5 10v9"/><path d="M3 21h18"/>`,
+  "lieux-publics-tertiaire": `<path d="M3 21V8h8v13"/><path d="M11 21V11h10v10"/><path d="M3 21h18"/><path d="M6 12h2M6 16h2M15 14h2M15 18h2"/>`,
+};
+---
+
+<section class="sectors-timeline" data-timeline>
+  <div class="timeline-heading">
+    <span class="eyebrow">
+      <span class="eyebrow-line"></span>
+      NOS DOMAINES D'INTERVENTION
+    </span>
+
+    <h2>
+      Des solutions adaptées à
+      <span> chaque secteur.</span>
+    </h2>
+
+    <p>
+      Nous accompagnons les organisations dans leurs projets
+      d'infrastructure, de sécurité et de transformation technologique.
+    </p>
+  </div>
+
+  <div class="timeline-viewport">
+    <div class="timeline-scroll">
+      <div class="timeline">
+        {sectors.map((sector, index) => (
+          <a
+            href={`/fr/secteurs/${sector.slug}`}
+            style={`--item-index: ${index}`}
+            class:list={[
+              "timeline-item",
+              index % 2 === 0 ? "timeline-top" : "timeline-bottom"
+            ]}
+            aria-label={`Découvrir notre secteur : ${sector.name}`}
+          >
+            <span class="timeline-segment" aria-hidden="true"></span>
+
+            <span class="timeline-label">
+              <svg
+                class="sector-icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                set:html={icons[sector.slug]}
+              />
+              <span class="sector-name">{sector.name}</span>
+            </span>
+
+            <span class="timeline-connector" aria-hidden="true"></span>
+
+            <span class="timeline-marker" aria-hidden="true">
+              <span class="marker-inner"></span>
+            </span>
+
+            <span class="timeline-number">{String(index + 1).padStart(2, "0")}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="timeline-footer">
+    <div class="timeline-hint">
+      <span class="hint-line"></span>
+      <span>Faites défiler pour explorer les 8 secteurs</span>
+    </div>
+    <div class="timeline-nav">
+      <button type="button" aria-label="Secteurs précédents" data-timeline-prev>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+      </button>
+      <button type="button" aria-label="Secteurs suivants" data-timeline-next>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+      </button>
+    </div>
+  </div>
+
+  </section>
+
+<style>
+  .sectors-timeline {
+    --green: #16845f;
+    --green-deep: #0f6f4f;
+    --green-soft: #a8d0bf;
+    --dark-green: #14382d;
+    --red: #e34b3c;
+    --line-base: #dfe9e4;
+    --card-border: rgba(23, 61, 50, 0.09);
+
+    position: relative;
+    width: 100%;
+    padding: 104px 0 84px;
+    overflow: hidden;
+    background:
+      radial-gradient(780px 400px at 50% -10%, #e9f3ee 0%, rgba(233, 243, 238, 0) 68%),
+      linear-gradient(180deg, #fbfdfc 0%, #f4f8f6 100%);
+  }
+
+  /* ---------- Heading ---------- */
+
+  .timeline-heading {
+    max-width: 780px;
+    margin: 0 auto 60px;
+    padding: 0 24px;
+    text-align: center;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    margin-bottom: 22px;
+    color: var(--green);
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .eyebrow-line {
+    width: 26px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--red);
+  }
+
+  .timeline-heading h2 {
+    margin: 0;
+    color: var(--dark-green);
+    font-size: clamp(31px, 4vw, 50px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -1.8px;
+  }
+
+  .timeline-heading h2 span {
+    color: var(--green);
+  }
+
+  .timeline-heading p {
+    max-width: 560px;
+    margin: 20px auto 0;
+    color: #6f8078;
+    font-size: 15.5px;
+    line-height: 1.85;
+  }
+
+  /* ---------- Track ---------- */
+
+  .timeline-viewport {
+    position: relative;
+  }
+
+  .timeline-scroll {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 6px 40px 12px;
+    scroll-snap-type: x proximity;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #c8d8d0 transparent;
+  }
+
+  .timeline-scroll::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  .timeline-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .timeline-scroll::-webkit-scrollbar-thumb {
+    border-radius: 99px;
+    background: #c8d8d0;
+  }
+
+  /* Edge fades only when the track actually overflows */
+
+  .timeline-viewport.is-scrollable .timeline-scroll {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 52px, #000 calc(100% - 52px), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 52px, #000 calc(100% - 52px), transparent 100%);
+  }
+
+  .timeline-viewport.is-scrollable.at-start .timeline-scroll {
+    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 52px), transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 52px), transparent 100%);
+  }
+
+  .timeline-viewport.is-scrollable.at-end .timeline-scroll {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 52px, #000 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 52px, #000 100%);
+  }
+
+  .timeline {
+    position: relative;
+    display: flex;
+    width: max-content;
+    min-width: 100%;
+    height: 336px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6px;
+  }
+
+  /* ---------- Item ---------- */
+
+  .timeline-item {
+    position: relative;
+    display: flex;
+    flex: 1 0 158px;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    color: var(--dark-green);
+    text-decoration: none;
+    outline: none;
+    scroll-snap-align: center;
+    -webkit-tap-highlight-color: transparent;
+    transition: opacity 0.35s ease;
+  }
+
+  .timeline-item:hover,
+  .timeline-item:focus-visible {
+    z-index: 5;
+  }
+
+  .timeline-item:focus-visible .timeline-marker {
+    outline: 2px solid var(--red);
+    outline-offset: 5px;
+  }
+
+  /* ---------- Line: one segment per item, so the rule always meets each dot exactly ---------- */
+
+  .timeline-segment {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    left: 0;
+    height: 2px;
+    overflow: hidden;
+    transform: translateY(-50%);
+  }
+
+  .timeline-segment::before,
+  .timeline-segment::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .timeline-segment::before {
+    background: var(--line-base);
+  }
+
+  .timeline-segment::after {
+    background: var(--green);
+    transform: scaleX(1);
+    transform-origin: left center;
+    transition: transform 0.95s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: calc(var(--item-index) * 100ms + 260ms);
+  }
+
+  .timeline-item:first-child .timeline-segment {
+    left: 50%;
+  }
+
+  .timeline-item:last-child .timeline-segment {
+    right: 50%;
+  }
+
+  /* ---------- Marker ---------- */
+
+  .timeline-marker {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    width: 26px;
+    height: 26px;
+    flex: 0 0 26px;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--green);
+    border-radius: 50%;
+    background: #fbfdfc;
+    box-shadow: 0 0 0 6px rgba(22, 132, 95, 0.07);
+    transition:
+      border-color 0.3s ease,
+      transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
+      box-shadow 0.35s ease,
+      background 0.3s ease;
+  }
+
+  .marker-inner {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    transition:
+      background 0.3s ease,
+      transform 0.3s ease;
+  }
+
+  /* ---------- Connector ---------- */
+
+  .timeline-connector {
+    position: absolute;
+    left: 50%;
+    z-index: 1;
+    width: 1px;
+    height: 30px;
+    transform: translateX(-50%);
+    transition:
+      background 0.3s ease,
+      width 0.3s ease;
+  }
+
+  .timeline-top .timeline-connector {
+    top: calc(50% - 44px);
+    background: linear-gradient(0deg, rgba(169, 197, 184, 0.25), #b3cbc0);
+  }
+
+  .timeline-bottom .timeline-connector {
+    top: calc(50% + 14px);
+    background: linear-gradient(180deg, rgba(169, 197, 184, 0.25), #b3cbc0);
+  }
+
+  /* ---------- Cards ---------- */
+
+  .timeline-label {
+    position: absolute;
+    left: 50%;
+    display: flex;
+    width: 100%;
+    max-width: 182px;
+    min-height: 92px;
+    padding: 13px 12px 14px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--card-border);
+    border-radius: 15px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.78));
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.9) inset,
+      0 1px 2px rgba(23, 61, 50, 0.05),
+      0 16px 28px -22px rgba(23, 61, 50, 0.6);
+    color: var(--dark-green);
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.45;
+    letter-spacing: -0.1px;
+    text-align: center;
+    overflow-wrap: break-word;
+    transform: translateX(-50%);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    transition:
+      color 0.3s ease,
+      border-color 0.3s ease,
+      box-shadow 0.35s ease,
+      background 0.3s ease,
+      transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .sector-icon {
+    display: block;
+    width: 21px;
+    height: 21px;
+    margin-bottom: 8px;
+    color: var(--green);
+    transition: color 0.3s ease, transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .sector-name {
+    display: block;
+    text-wrap: balance;
+  }
+
+  .timeline-item:hover .sector-icon,
+  .timeline-item:focus-visible .sector-icon {
+    color: var(--red);
+    transform: translateY(-1px) scale(1.06);
+  }
+
+  .timeline-label::before {
+    content: "";
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--red), rgba(227, 75, 60, 0.08));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .timeline-top .timeline-label {
+    bottom: calc(50% + 46px);
+  }
+
+  .timeline-top .timeline-label::before {
+    bottom: 0;
+  }
+
+  .timeline-bottom .timeline-label {
+    top: calc(50% + 46px);
+  }
+
+  .timeline-bottom .timeline-label::before {
+    top: 0;
+  }
+
+  /* ---------- Ghost numerals, always on the opposite side of the card ---------- */
+
+  .timeline-number {
+    position: absolute;
+    left: 50%;
+    color: rgba(23, 61, 50, 0.13);
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -1px;
+    font-variant-numeric: tabular-nums;
+    transform: translateX(-50%);
+    pointer-events: none;
+    transition:
+      color 0.3s ease,
+      transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .timeline-top .timeline-number {
+    top: calc(50% + 30px);
+  }
+
+  .timeline-bottom .timeline-number {
+    bottom: calc(50% + 30px);
+  }
+
+  /* ---------- Hover / focus ---------- */
+
+  .timeline-item:hover .timeline-marker,
+  .timeline-item:focus-visible .timeline-marker {
+    border-color: var(--red);
+    background: #fff;
+    box-shadow: 0 0 0 9px rgba(227, 75, 60, 0.12);
+    transform: scale(1.14);
+  }
+
+  .timeline-item:hover .marker-inner,
+  .timeline-item:focus-visible .marker-inner {
+    background: var(--red);
+    transform: scale(1.15);
+  }
+
+  .timeline-item:hover .timeline-connector,
+  .timeline-item:focus-visible .timeline-connector {
+    width: 2px;
+    background: var(--red);
+  }
+
+  .timeline-item:hover .timeline-label,
+  .timeline-item:focus-visible .timeline-label {
+    color: #b9372a;
+    border-color: rgba(227, 75, 60, 0.42);
+    background: linear-gradient(180deg, #ffffff, rgba(255, 248, 247, 0.9));
+    box-shadow:
+      0 2px 3px rgba(227, 75, 60, 0.05),
+      0 20px 36px -22px rgba(20, 56, 45, 0.6);
+  }
+
+  .timeline-item:hover .timeline-label::before,
+  .timeline-item:focus-visible .timeline-label::before {
+    opacity: 1;
+  }
+
+  .timeline-top:hover .timeline-label,
+  .timeline-top:focus-visible .timeline-label {
+    transform: translateX(-50%) translateY(-5px);
+  }
+
+  .timeline-bottom:hover .timeline-label,
+  .timeline-bottom:focus-visible .timeline-label {
+    transform: translateX(-50%) translateY(5px);
+  }
+
+  .timeline-item:hover .timeline-number,
+  .timeline-item:focus-visible .timeline-number {
+    color: rgba(227, 75, 60, 0.42);
+  }
+
+  .timeline:has(.timeline-item:hover) .timeline-item:not(:hover) {
+    opacity: 0.5;
+  }
+
+  /* ---------- Footer ---------- */
+
+  .timeline-footer {
+    display: flex;
+    max-width: 1280px;
+    margin: 24px auto 0;
+    padding: 0 40px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .timeline-hint {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: #8b9a92;
+    font-size: 11px;
+    letter-spacing: 0.4px;
+  }
+
+  .hint-line {
+    width: 24px;
+    height: 1px;
+    background: #c9d6d0;
+  }
+
+  .timeline-nav {
+    display: inline-flex;
+    gap: 8px;
+  }
+
+  .timeline-nav button {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    place-items: center;
+    border: 1px solid rgba(23, 61, 50, 0.12);
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 10px 20px -14px rgba(23, 61, 50, 0.6);
+    color: var(--dark-green);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 0.25s ease,
+      visibility 0.25s ease,
+      background 0.25s ease,
+      border-color 0.25s ease,
+      color 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  .timeline-viewport.is-scrollable ~ .timeline-footer .timeline-nav button {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .timeline-nav button:hover {
+    border-color: var(--green);
+    background: var(--green);
+    color: #fff;
+    transform: translateY(-1px);
+  }
+
+  .timeline-nav button:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 2px;
+  }
+
+  .timeline-nav button[disabled] {
+    opacity: 0.28 !important;
+    box-shadow: none;
+    pointer-events: none;
+  }
+
+  .timeline-nav svg {
+    display: block;
+    width: 14px;
+    height: 14px;
+  }
+
+  /* ---------- Scroll-triggered entrance ---------- */
+
+  .sectors-timeline.motion-ready .timeline-segment::after {
+    transform: scaleX(0);
+  }
+
+  .sectors-timeline.motion-ready .timeline-item {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  .sectors-timeline.motion-ready.is-visible .timeline-item {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity 0.65s ease,
+      transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: calc(var(--item-index) * 100ms + 380ms);
+  }
+
+  .sectors-timeline.motion-ready.is-visible .timeline-segment::after {
+    transform: scaleX(1);
+  }
+
+  .sectors-timeline.motion-ready .timeline-marker {
+    transform: scale(0.6);
+  }
+
+  .sectors-timeline.motion-ready.is-visible .timeline-marker {
+    animation: marker-appear 0.62s ease backwards;
+    animation-delay: calc(var(--item-index) * 100ms + 560ms);
+  }
+
+  @keyframes marker-appear {
+    0% {
+      box-shadow: 0 0 0 0 rgba(22, 132, 95, 0.28);
+      transform: scale(0.6);
+    }
+
+    70% {
+      box-shadow: 0 0 0 10px rgba(22, 132, 95, 0);
+      transform: scale(1.12);
+    }
+
+    100% {
+      box-shadow: 0 0 0 6px rgba(22, 132, 95, 0.07);
+      transform: scale(1);
+    }
+  }
+
+  /* ---------- Responsive ---------- */
+
+  @media (max-width: 1100px) {
+    .sectors-timeline {
+      padding: 88px 0 68px;
+    }
+
+    .timeline-heading {
+      margin-bottom: 46px;
+    }
+
+    .timeline-scroll {
+      padding: 6px 28px 12px;
+    }
+
+    .timeline {
+      height: 316px;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .sectors-timeline {
+      padding: 72px 0 54px;
+    }
+
+    .timeline-heading {
+      margin-bottom: 34px;
+    }
+
+    .timeline-heading h2 {
+      letter-spacing: -1.2px;
+    }
+
+    .timeline-heading p {
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    .timeline-scroll {
+      padding: 4px 18px 10px;
+    }
+
+    .timeline {
+      height: 296px;
+      padding: 0 4px;
+    }
+
+    .timeline-item {
+      flex: 0 0 168px;
+    }
+
+    .timeline-label {
+      max-width: 158px;
+      min-height: 82px;
+      padding: 11px 10px 12px;
+      border-radius: 13px;
+      font-size: 12px;
+      line-height: 1.38;
+    }
+
+    .sector-icon {
+      width: 19px;
+      height: 19px;
+      margin-bottom: 7px;
+    }
+
+    .timeline-top .timeline-label {
+      bottom: calc(50% + 43px);
+    }
+
+    .timeline-bottom .timeline-label {
+      top: calc(50% + 43px);
+    }
+
+    .timeline-number {
+      font-size: 18px;
+    }
+
+    .timeline-top .timeline-number {
+      top: calc(50% + 27px);
+    }
+
+    .timeline-bottom .timeline-number {
+      bottom: calc(50% + 27px);
+    }
+
+    .timeline-connector {
+      height: 27px;
+    }
+
+    .timeline-top .timeline-connector {
+      top: calc(50% - 41px);
+    }
+
+    .timeline-bottom .timeline-connector {
+      top: calc(50% + 13px);
+    }
+
+    .timeline-footer {
+      margin-top: 18px;
+      padding: 0 18px;
+    }
+
+    .timeline-hint {
+      font-size: 10.5px;
+    }
+
+    .timeline-hint .hint-line {
+      width: 18px;
+    }
+
+    .timeline-nav button {
+      width: 36px;
+      height: 36px;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .timeline-item {
+      flex: 0 0 140px;
+    }
+
+    .timeline-label {
+      max-width: 154px;
+      font-size: 12px;
+    }
+  }
+
+  /* ---------- Reduced motion ---------- */
+
+  @media (prefers-reduced-motion: reduce) {
+    .sectors-timeline.motion-ready .timeline-item {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .sectors-timeline.motion-ready .timeline-segment::after,
+    .sectors-timeline.motion-ready.is-visible .timeline-segment::after {
+      transform: scaleX(1);
+      transition: none;
+    }
+
+    .sectors-timeline.motion-ready .timeline-marker {
+      transform: none;
+      animation: none;
+    }
+
+    .timeline-item,
+    .timeline-segment::after,
+    .timeline-marker,
+    .marker-inner,
+    .timeline-connector,
+    .timeline-label,
+    .timeline-number,
+    .timeline-nav button {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  function initializeTimelines() {
+    const timelines = document.querySelectorAll<HTMLElement>("[data-timeline]");
+
+    timelines.forEach((timeline) => {
+      if (timeline.dataset.initialized === "true") return;
+
+      timeline.dataset.initialized = "true";
+      timeline.classList.add("motion-ready");
+
+      /* Overflow awareness: edge fades + prev/next buttons only when needed */
+      const viewport = timeline.querySelector<HTMLElement>(".timeline-viewport");
+      const scroller = timeline.querySelector<HTMLElement>(".timeline-scroll");
+      const prev = timeline.querySelector<HTMLButtonElement>("[data-timeline-prev]");
+      const next = timeline.querySelector<HTMLButtonElement>("[data-timeline-next]");
+
+      if (viewport && scroller) {
+        const syncTrack = () => {
+          const max = scroller.scrollWidth - scroller.clientWidth;
+          const scrollable = max > 2;
+          viewport.classList.toggle("is-scrollable", scrollable);
+          const atStart = scroller.scrollLeft <= 2;
+          const atEnd = scroller.scrollLeft >= max - 2;
+          viewport.classList.toggle("at-start", scrollable && atStart);
+          viewport.classList.toggle("at-end", scrollable && atEnd);
+          if (prev) prev.disabled = !scrollable || atStart;
+          if (next) next.disabled = !scrollable || atEnd;
+        };
+
+        if (!viewport.dataset.bound) {
+          viewport.dataset.bound = "true";
+
+          const nudge = (direction: number) => {
+            const card = scroller.querySelector<HTMLElement>(".timeline-item");
+            const step = card ? card.getBoundingClientRect().width : scroller.clientWidth / 3;
+            scroller.scrollBy({ left: direction * step * 2, behavior: "smooth" });
+          };
+
+          prev?.addEventListener("click", () => nudge(-1));
+          next?.addEventListener("click", () => nudge(1));
+          scroller.addEventListener("scroll", syncTrack, { passive: true });
+          window.addEventListener("resize", syncTrack, { passive: true });
+          window.addEventListener("load", syncTrack);
+          if ("ResizeObserver" in window) new ResizeObserver(syncTrack).observe(scroller);
+        }
+
+        syncTrack();
+      }
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        timeline.classList.add("is-visible");
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              timeline.classList.add("is-visible");
+              observer.unobserve(timeline);
+            }
+          });
+        },
+        { threshold: 0.2 }
+      );
+
+      observer.observe(timeline);
+    });
+  }
+
+  initializeTimelines();
+
+  document.addEventListener("astro:page-load", initializeTimelines);
+</script>

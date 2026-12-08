@@ -1,0 +1,78 @@
+
+---
+import MainLayout from "../../../layouts/MainLayout.astro";
+import Navbar from "../../../components/layout/Navbar.astro";
+import Footer from "../../../components/layout/Footer.astro";
+
+import CorpNet from "../../../components/sections/expertise/itnetcs/CorpNet.astro";
+import CyberSecurit from "../../../components/sections/expertise/itnetcs/CyberSecurit.astro";
+import DataCenter from "../../../components/sections/expertise/itnetcs/DataCenter.astro";
+import SysCloud from "../../../components/sections/expertise/itnetcs/SysCloud.astro";
+
+import Vdi from "../../../components/sections/expertise/infracfa/Vdi.astro";
+import FibreOptique from "../../../components/sections/expertise/infracfa/FibreOptique.astro";
+import Telephonie from "../../../components/sections/expertise/infracfa/Telephonie.astro";
+import AudioVisuel from "../../../components/sections/expertise/infracfa/AudioVisuel.astro";
+import Collaboration from "../../../components/sections/expertise/infracfa/Collaboration.astro";
+
+import VidSurv from "../../../components/sections/expertise/secsur/VidSurv.astro";
+import ControlAcces from "../../../components/sections/expertise/secsur/ControlAcces.astro";
+import Intrusion from "../../../components/sections/expertise/secsur/Intrusion.astro";
+import Interphonie from "../../../components/sections/expertise/secsur/Interphonie.astro";
+import Parking from "../../../components/sections/expertise/secsur/Parking.astro";
+
+import GtbBms from "../../../components/sections/expertise/sbsaf/GtbBms.astro";
+import FireDetection from "../../../components/sections/expertise/sbsaf/FireDetection.astro";
+import Cmsi from "../../../components/sections/expertise/sbsaf/Cmsi.astro";
+import Extinction from "../../../components/sections/expertise/sbsaf/Extinction.astro";
+import Supervision from "../../../components/sections/expertise/sbsaf/Supervision.astro";
+
+export function getStaticPaths() {
+  const expertisePages = {
+    "reseaux-entreprise": { title: "Réseaux d'entreprise", component: CorpNet },
+    "cybersecurite": { title: "Cybersécurité", component: CyberSecurit },
+    "data-center": { title: "Data Center", component: DataCenter },
+    "systemes-cloud": { title: "Systèmes & Cloud", component: SysCloud },
+
+    "vdi": { title: "VDI", component: Vdi },
+    "fibre-optique": { title: "Fibre optique", component: FibreOptique },
+    "telephonie": { title: "Téléphonie", component: Telephonie },
+    "audiovisuel": { title: "Audiovisuel", component: AudioVisuel },
+    "collaboration": { title: "Collaboration", component: Collaboration },
+
+    "videosurveillance": { title: "Vidéosurveillance", component: VidSurv },
+    "controle-acces": { title: "Contrôle d'accès", component: ControlAcces },
+    "intrusion": { title: "Intrusion", component: Intrusion },
+    "interphonie": { title: "Interphonie", component: Interphonie },
+    "parking": { title: "Parking", component: Parking },
+
+    "gtb-bms": { title: "GTB / BMS", component: GtbBms },
+    "detection-incendie": { title: "Détection incendie", component: FireDetection },
+    "cmsi": { title: "CMSI", component: Cmsi },
+    "extinction": { title: "Extinction", component: Extinction },
+    "supervision": { title: "Supervision", component: Supervision },
+  };
+
+  return Object.entries(expertisePages).map(([slug, page]) => ({
+    params: { slug },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props;
+const ExpertiseComponent = page.component;
+---
+
+<MainLayout
+  title={`${page.title} | DZ IT`}
+  description={`Découvrez notre expertise en ${page.title}.`}
+  lang="fr"
+>
+  <Navbar />
+
+  <main>
+    <ExpertiseComponent />
+  </main>
+
+  <Footer />
+</MainLayout>

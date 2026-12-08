@@ -1,19 +1,53 @@
-
 ---
 import MainLayout from "../../../layouts/MainLayout.astro";
 import Navbar from "../../../components/layout/Navbar.astro";
 import Footer from "../../../components/layout/Footer.astro";
-import { services } from "../../../data/services";
 
-export function getStaticPaths() {
+export async function getStaticPaths() {
+  const apiBaseUrl = import.meta.env.API_BASE_URL;
+
+  if (!apiBaseUrl) {
+    throw new Error("API_BASE_URL is not configured.");
+  }
+
+  const response = await fetch(`${apiBaseUrl}/services?locale=fr`);
+
+  if (!response.ok) {
+    throw new Error(`Services API error: ${response.status}`);
+  }
+
+  const result = await response.json();
+  const backendServices = result.data;
+
+  if (!Array.isArray(backendServices) || backendServices.length === 0) {
+    throw new Error("No services returned by Laravel API.");
+  }
+
+  const services = backendServices.map((service, index) => ({
+    ...service,
+    number: String(service.sort_order ?? index + 1).padStart(2, "0"),
+    shortTitle: service.title,
+    image: service.cover_image || "",
+    keywords: service.keywords || [],
+    capabilities: service.capabilities || [],
+    benefits: service.benefits || [],
+    overview: service.overview || "",
+    subtitle: service.subtitle || "",
+    description: service.description || "",
+  }));
+
   return services.map((service) => ({
     params: { slug: service.slug },
-    props: { service },
+    props: {
+      service,
+      otherServices: services.filter(
+        (item) => item.slug !== service.slug
+      ),
+    },
   }));
 }
 
-const { service } = Astro.props;
-const otherServices = services.filter((item) => item.slug !== service.slug);
+const { service, otherServices } = Astro.props;
 ---
 
 <MainLayout
