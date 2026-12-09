@@ -19,6 +19,14 @@ import ValueProposition from "../components/sections/ValueProposition.astro";
 import SectorsTimeline from "../components/sections/SectorsTimeline.astro";
 
 import ExpertiseGrid from "../components/sections/ExpertiseGrid.astro";
+
+
+import PartnersCarousel from "../components/sections/PartnersCarousel.astro";
+
+import SectorsMap from "../components/sections/SectorsMap.astro";
+
+
+import EventsNews from "../components/sections/EventsNews.astro";
 ---
 
 <MainLayout
@@ -31,15 +39,19 @@ import ExpertiseGrid from "../components/sections/ExpertiseGrid.astro";
   <main>
     <Hero />
     <!-- <AboutIntro /> -->
+    <PartnersCarousel />
     <Statistics />
     <ValueProposition />
     <!-- <Services /> -->
 	  <!-- <Projects /> -->
     <ExpertiseGrid />
-    <SectorsTimeline />
-    <Partners />
+    <!-- Place after the Expertise section -->
+    <SectorsMap />
+    <!-- <SectorsTimeline /> -->
+    <!-- <Partners /> -->
 
     <!-- <WhyDzit /> -->
+    <EventsNews />
     <ContactCTA />
   </main>
 

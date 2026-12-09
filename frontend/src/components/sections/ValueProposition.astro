@@ -1,8 +1,6 @@
-
 ---
 const steps = [
   {
-    number: "01",
     title: "CONCEVOIR",
     description:
       "Nous analysons vos besoins pour définir une architecture adaptée à vos objectifs, à vos contraintes et à votre environnement.",
@@ -14,7 +12,6 @@ const steps = [
     ],
   },
   {
-    number: "02",
     title: "INTÉGRER",
     description:
       "Nous réunissons les technologies et les équipements nécessaires pour construire des infrastructures cohérentes, fiables et évolutives.",
@@ -26,7 +23,6 @@ const steps = [
     ],
   },
   {
-    number: "03",
     title: "SÉCURISER",
     description:
       "Nous renforçons la protection de vos systèmes, de vos infrastructures et de vos espaces pour réduire les risques et assurer leur continuité.",
@@ -38,7 +34,6 @@ const steps = [
     ],
   },
   {
-    number: "04",
     title: "ACCOMPAGNER",
     description:
       "Nous assurons le suivi de vos installations et leur évolution afin de préserver leur disponibilité, leur sécurité et leurs performances.",
@@ -53,29 +48,25 @@ const steps = [
 
 const advantages = [
   {
-    number: "01",
     title: "Expertise technique",
     description: "Une équipe qualifiée et expérimentée.",
   },
   {
-    number: "02",
     title: "Partenariats technologiques",
     description: "Des solutions issues de technologies reconnues.",
   },
   {
-    number: "03",
     title: "Présence nationale",
     description: "Des projets réalisés dans plus de 40 wilayas.",
   },
   {
-    number: "04",
     title: "Approche intégrée",
     description: "Une maîtrise multi-sites et multi-technologies.",
   },
   {
-    number: "05",
     title: "Engagement durable",
-    description: "La qualité, la sécurité et la fiabilité au cœur de nos projets.",
+    description:
+      "La qualité, la sécurité et la fiabilité au cœur de nos projets.",
   },
 ];
 ---
@@ -84,7 +75,7 @@ const advantages = [
   <div class="value-container">
 
     <!-- INTRODUCTION -->
-    <header class="value-header">
+    <header class="value-header" data-reveal="up">
       <div class="value-heading">
         <span class="eyebrow">
           <span class="eyebrow-line"></span>
@@ -103,65 +94,102 @@ const advantages = [
         </p>
       </div>
 
-      <div class="header-aside">
+      <!-- <div class="header-aside">
         <span class="aside-label">NOTRE MÉTHODE</span>
         <p>
           Une approche structurée pour des infrastructures fiables
           et durables.
         </p>
         <span class="aside-line"></span>
-      </div>
+      </div> -->
     </header>
 
-    <!-- FOUR STAGES -->
-    <div class="process">
-      <div class="process-track" aria-hidden="true">
-        <span></span>
-      </div>
+    <!-- HORIZONTAL TIMELINE -->
+    <div class="process" data-process>
+      <div class="process-rail">
 
-      <div class="process-grid">
-        {steps.map((step, index) => (
-          <article
-            class="process-card"
-            style={`--index: ${index}`}
-          >
-            <div class="card-top">
-              <span class="card-number">{step.number}</span>
-              <span class="card-marker" aria-hidden="true"></span>
-            </div>
+        <!-- CONTINUOUS TRACK -->
+        <div class="process-line" aria-hidden="true">
+          <span class="process-fill"></span>
+        </div>
 
-            <div class="card-content">
-              <h3>{step.title}</h3>
+        <!-- STAGES -->
+        <ol class="process-grid">
+          {steps.map((step, index) => (
+            <li class="process-step" style={`--index: ${index}`}>
+              <span class="step-node" aria-hidden="true"></span>
 
-              <p class="card-description">
-                {step.description}
-              </p>
+              <div class="step-card" data-reveal="up">
+                <div class="step-body">
+                  <div class="step-icon" aria-hidden="true">
+                    {index === 0 && (
+                      <svg viewBox="0 0 48 48" fill="none">
+                        <path d="M8 37L37 8M25 8h12v12" />
+                        <path d="M10 13h10M10 13v10M28 38h10M38 28v10" />
+                        <path d="M14 34l-3 3M34 14l3-3" />
+                        <circle cx="24" cy="24" r="5" />
+                      </svg>
+                    )}
+                    {index === 1 && (
+                      <svg viewBox="0 0 48 48" fill="none">
+                        <rect x="5" y="7" width="13" height="13" rx="2" />
+                        <rect x="30" y="7" width="13" height="13" rx="2" />
+                        <rect x="17.5" y="29" width="13" height="13" rx="2" />
+                        <path d="M18 13.5h12M36.5 20v4.5h-12M11.5 20v4.5h12" />
+                      </svg>
+                    )}
+                    {index === 2 && (
+                      <svg viewBox="0 0 48 48" fill="none">
+                        <path d="M24 5l15 6v11c0 9-6.4 16.2-15 21-8.6-4.8-15-12-15-21V11l15-6Z" />
+                        <path d="m17 24 5 5 10-11" />
+                      </svg>
+                    )}
+                    {index === 3 && (
+                      <svg viewBox="0 0 48 48" fill="none">
+                        <path d="M8 26v-3a16 16 0 0 1 32 0v3" />
+                        <rect x="6" y="23" width="8" height="13" rx="3" />
+                        <rect x="34" y="23" width="8" height="13" rx="3" />
+                        <path d="M38 36c-2 4-6 6-12 6h-4" />
+                        <rect x="17" y="39" width="7" height="4" rx="2" />
+                      </svg>
+                    )}
+                  </div>
+                  <span class="step-number">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
 
-              <div class="card-divider"></div>
+                  <h3>{step.title}</h3>
 
-              <span class="services-label">
-                DOMAINES D'INTERVENTION
-              </span>
+                  <p class="step-description">
+                    {step.description}
+                  </p>
 
-              <ul>
-                {step.services.map((service) => (
-                  <li>
-                    <span class="service-bullet"></span>
-                    {service}
-                  </li>
-                ))}
-              </ul>
-            </div>
+                  <div class="card-divider"></div>
 
-            <span class="card-bottom-line"></span>
-          </article>
-        ))}
+                  {/* <span class="services-label">
+                    DOMAINES D'INTERVENTION
+                  </span>
+
+                  <ul>
+                    {step.services.map((service) => (
+                      <li>
+                        <span class="service-bullet"></span>
+                        {service}
+                      </li>
+                    ))}
+                  </ul> */}
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+
       </div>
     </div>
 
     <!-- DIFFERENTIATORS -->
-    <div class="advantages">
-      <div class="advantages-heading">
+    <!-- <div class="advantages">
+      <div class="advantages-heading" data-reveal="up">
         <span class="eyebrow">
           <span class="eyebrow-line"></span>
           POURQUOI DZ IT
@@ -177,10 +205,11 @@ const advantages = [
         {advantages.map((advantage, index) => (
           <article
             class="advantage"
+            data-reveal="up"
             style={`--index: ${index}`}
           >
             <span class="advantage-number">
-              {advantage.number}
+              {String(index + 1).padStart(2, "0")}
             </span>
 
             <h4>{advantage.title}</h4>
@@ -189,7 +218,7 @@ const advantages = [
           </article>
         ))}
       </div>
-    </div>
+    </div> -->
 
   </div>
 </section>
@@ -232,7 +261,6 @@ const advantages = [
     align-items: flex-end;
     gap: 60px;
     margin-bottom: 65px;
-    animation: intro-in 800ms ease both;
   }
 
   .value-heading {
@@ -307,10 +335,23 @@ const advantages = [
   }
 
   /* =========================================
-     PROCESS
+     ALTERNATING TIMELINE GEOMETRY
+     All four nodes share one central horizontal
+     rail. Cards alternate above and below it.
   ========================================= */
 
   .process {
+    --gap: 28px;
+    --col: calc((100% - var(--gap) * 3) / 4);
+    --node-y: 50%;
+    --node-size: 14px;
+    --card-gap: 38px;
+    --fill-duration: 1600ms;
+
+    position: relative;
+  }
+
+  .process-rail {
     position: relative;
   }
 
@@ -318,97 +359,209 @@ const advantages = [
     position: relative;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
+    gap: var(--gap);
+    height: 820px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
   }
 
-  .process-track {
+  /* --- continuous line --- */
+
+  .process-line {
     position: absolute;
-    top: -2px;
-    left: 0;
-    z-index: 2;
-    width: 100%;
-    height: 3px;
-    overflow: hidden;
+    top: var(--node-y);
+    right: calc(var(--col) / 2);
+    left: calc(var(--col) / 2);
+    z-index: 1;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--line);
     pointer-events: none;
   }
 
-  .process-track span {
+  .process-fill {
     display: block;
     width: 100%;
     height: 100%;
-    background: var(--green);
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--green-dark), var(--green));
+    transform: scaleX(1);
+    transform-origin: left center;
+    transition: transform var(--fill-duration) cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* no JS: the track stays complete and readable */
+  .value-section.motion-ready .process-fill {
     transform: scaleX(0);
-    transform-origin: left;
-    animation: track-in 1.4s 400ms ease forwards;
   }
 
-  .process-card {
+  .process.is-visible .process-fill {
+    transform: scaleX(1);
+  }
+
+  /* =========================================
+     TIMELINE STAGES
+  ========================================= */
+
+  /* Each stage occupies the full timeline height. */
+  .process-step {
     position: relative;
-    display: flex;
-    flex-direction: column;
+    display: block;
     min-width: 0;
-    padding: 25px 25px 30px;
-    border-right: 1px solid var(--line);
-    opacity: 0;
-    transform: translateY(24px);
-    animation: card-in 700ms ease forwards;
-    animation-delay: calc(250ms + var(--index) * 150ms);
-    transition: background 300ms ease;
+    height: 100%;
   }
 
-  .process-card:first-child {
-    border-left: 1px solid var(--line);
+  /* Short connector between the centre rail and each card. */
+  .process-step::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    z-index: 0;
+    width: 1px;
+    height: var(--card-gap);
+    background: var(--line);
+    transform: translateX(-50%);
   }
 
-  .process-card:hover {
-    background: var(--surface);
+  /* 01 and 03 sit above the rail; 02 and 04 below it. */
+  .process-step:nth-child(odd)::before {
+    top: calc(50% - var(--card-gap));
   }
 
-  .card-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 42px;
+  .process-step:nth-child(even)::before {
+    top: 50%;
   }
 
-  .card-number {
-    color: var(--green);
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 1px;
-  }
+  /* --- node marker, centred on the track --- */
 
-  .card-marker {
-    position: relative;
-    width: 12px;
-    height: 12px;
-    background: #fff;
+  .step-node {
+    position: absolute;
+    top: var(--node-y);
+    left: 50%;
+    z-index: 2;
+    box-sizing: border-box;
+    width: var(--node-size);
+    height: var(--node-size);
     border: 2px solid var(--green);
     border-radius: 50%;
-    transition: background 250ms ease, transform 250ms ease;
-  }
-
-  .process-card:hover .card-marker {
     background: var(--green);
-    transform: scale(1.25);
+    box-shadow: 0 0 0 5px rgba(0, 149, 116, 0.1);
+    transform: translate(-50%, -50%);
+    transition:
+      background-color 420ms ease,
+      border-color 420ms ease,
+      box-shadow 420ms ease,
+      transform 420ms ease;
   }
 
-  .card-content h3 {
-    margin: 0 0 15px;
+  /* JS ready: nodes rest dormant until the fill reaches them */
+  .value-section.motion-ready .step-node {
+    border-color: #ccd5d2;
+    background: #fff;
+    box-shadow: 0 0 0 0 rgba(0, 149, 116, 0);
+  }
+
+  .value-section.motion-ready .step-node.is-active {
+    border-color: var(--green);
+    background: var(--green);
+    box-shadow: 0 0 0 6px rgba(0, 149, 116, 0.13);
+    transform: translate(-50%, -50%) scale(1.12);
+  }
+
+  /* Alternate cards around the central timeline rail. */
+  .step-card {
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    left: 0;
+    width: 100%;
+  }
+
+  .process-step:nth-child(odd) .step-card {
+    bottom: calc(50% + var(--card-gap));
+  }
+
+  .process-step:nth-child(even) .step-card {
+    top: calc(50% + var(--card-gap));
+  }
+
+  .step-body {
+    padding: 22px 24px 26px;
+    border: 1px solid var(--line);
+    background: #fff;
+    transition:
+      transform 350ms ease,
+      border-color 350ms ease,
+      box-shadow 350ms ease,
+      background-color 350ms ease;
+  }
+
+  .step-body:hover {
+    transform: translateY(-4px);
+    border-color: #cde2db;
+    background: #fcfdfd;
+    box-shadow: 0 16px 40px rgba(20, 45, 40, 0.07);
+  }
+
+  .step-icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    margin-bottom: 18px;
+    border: 1px solid #dcebe6;
+    border-radius: 10px;
+    background: #f3f8f6;
+    color: var(--green);
+    transition:
+      color 300ms ease,
+      background-color 300ms ease,
+      border-color 300ms ease,
+      transform 300ms ease;
+  }
+
+  .step-icon svg {
+    width: 25px;
+    height: 25px;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .step-body:hover .step-icon {
+    color: #fff;
+    background: var(--green);
+    border-color: var(--green);
+    transform: translateY(-2px);
+  }
+
+  .step-number {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--green);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+  }
+
+  .step-body h3 {
+    margin: 0 0 14px;
     color: var(--ink);
     font-size: clamp(19px, 2vw, 23px);
     font-weight: 800;
     letter-spacing: -0.5px;
-    transition: color 250ms ease;
+    transition: color 300ms ease;
   }
 
-  .process-card:hover .card-content h3 {
+  .step-body:hover h3 {
     color: var(--green-dark);
   }
 
-  .card-description {
-    min-height: 105px;
+  .step-description {
+    min-height: 88px;
     margin: 0;
     color: var(--muted);
     font-size: 12px;
@@ -418,20 +571,20 @@ const advantages = [
   .card-divider {
     width: 100%;
     height: 1px;
-    margin: 22px 0;
+    margin: 20px 0;
     background: var(--line);
   }
 
   .services-label {
     display: block;
-    margin-bottom: 16px;
+    margin-bottom: 15px;
     color: var(--grey);
     font-size: 8px;
     font-weight: 800;
     letter-spacing: 1.1px;
   }
 
-  .card-content ul {
+  .step-body ul {
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -440,7 +593,7 @@ const advantages = [
     list-style: none;
   }
 
-  .card-content li {
+  .step-body li {
     display: flex;
     align-items: flex-start;
     gap: 9px;
@@ -455,26 +608,15 @@ const advantages = [
     height: 5px;
     margin-top: 5px;
     background: var(--green);
+    transition: transform 250ms ease;
   }
 
-  .card-bottom-line {
-    position: absolute;
-    right: 25px;
-    bottom: 0;
-    left: 25px;
-    height: 2px;
-    background: var(--green);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 350ms ease;
-  }
-
-  .process-card:hover .card-bottom-line {
-    transform: scaleX(1);
+  .step-body:hover .service-bullet {
+    transform: scale(1.4);
   }
 
   /* =========================================
-     DIFFERENTIATORS
+     ADVANTAGES
   ========================================= */
 
   .advantages {
@@ -511,14 +653,15 @@ const advantages = [
   .advantage {
     padding: 5px 17px;
     border-right: 1px solid var(--line);
-    opacity: 0;
-    animation: card-in 600ms ease forwards;
-    animation-delay: calc(850ms + var(--index) * 80ms);
-    transition: background 250ms ease;
+
+    transition:
+      background-color 300ms ease,
+      transform 300ms ease;
   }
 
   .advantage:hover {
     background: var(--surface);
+    transform: translateY(-4px);
   }
 
   .advantage-number {
@@ -544,57 +687,73 @@ const advantages = [
   }
 
   /* =========================================
-     ANIMATIONS
+     SCROLL REVEAL ANIMATIONS
   ========================================= */
 
-  @keyframes intro-in {
-    from {
-      opacity: 0;
-      transform: translateY(18px);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+  /* Visible by default if JavaScript is unavailable */
+  .value-section [data-reveal] {
+    opacity: 1;
+    transform: none;
   }
 
-  @keyframes card-in {
-    from {
-      opacity: 0;
-      transform: translateY(24px);
-    }
+  /* Activated when the script initializes */
+  .value-section.motion-ready [data-reveal] {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0);
 
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    transition:
+      opacity 750ms cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 750ms cubic-bezier(0.2, 0.7, 0.2, 1);
+
+    transition-delay: 0ms;
+    will-change: opacity, transform;
   }
 
-  @keyframes track-in {
-    to {
-      transform: scaleX(1);
-    }
+  .value-section.motion-ready [data-reveal="up"].is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* Header entrance */
+  .value-header[data-reveal] {
+    transition-duration: 900ms;
+  }
+
+  /* Sequential stage cards — must override the 0ms reset above */
+  .value-section.motion-ready .step-card[data-reveal] {
+    transition-delay: calc(var(--index) * 130ms);
+  }
+
+  /* Advantages entrance */
+  .value-section.motion-ready .advantage[data-reveal] {
+    transition-delay: calc(var(--index) * 100ms);
   }
 
   /* =========================================
-     RESPONSIVE
+     TABLET — keep the horizontal track,
+     scroll it instead of squeezing the columns
   ========================================= */
 
   @media (max-width: 1100px) {
-    .process-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .process {
+      --gap: 24px;
+
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding-bottom: 10px;
+      scroll-snap-type: x proximity;
+      scrollbar-width: thin;
     }
 
-    .process-card:nth-child(2) {
-      border-right: 0;
+    .process-rail {
+      min-width: 980px;
     }
 
-    .process-card:nth-child(n + 3) {
-      border-top: 1px solid var(--line);
+    .process-step {
+      scroll-snap-align: center;
     }
 
-    .card-description {
+    .step-description {
       min-height: 75px;
     }
 
@@ -603,14 +762,16 @@ const advantages = [
       gap: 25px;
     }
 
-    .advantages-heading h3 br {
-      display: none;
-    }
-
     .advantages-grid {
       grid-template-columns: repeat(5, minmax(0, 1fr));
     }
   }
+
+  /* =========================================
+     MOBILE — vertical timeline, rail on the left.
+     The track becomes one segment per stage so it
+     always stops exactly on the last node.
+  ========================================= */
 
   @media (max-width: 760px) {
     .value-section {
@@ -637,33 +798,135 @@ const advantages = [
       width: 100%;
     }
 
+    .process {
+      --gap: 0;
+      --node-y: 26px;
+      --node-size: 13px;
+      --card-gap: 0px;
+      --rail-x: 9px;
+
+      overflow: visible;
+      padding-bottom: 0;
+      scroll-snap-type: none;
+    }
+
+    .process-rail {
+      min-width: 0;
+    }
+
     .process-grid {
       grid-template-columns: 1fr;
-    }
-
-    .process-card,
-    .process-card:first-child,
-    .process-card:nth-child(2) {
-      padding: 22px 20px 25px;
-      border: 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .process-card:last-child {
-      border-bottom: 0;
-    }
-
-    .card-top {
-      margin-bottom: 22px;
-    }
-
-    .card-description {
+      gap: 0;
       min-height: 0;
-      max-width: 520px;
+      height: auto;
+    }
+
+    /* the single horizontal track is replaced by segments */
+    .process-line {
+      display: none;
+    }
+
+    .process-step {
+      position: relative;
+      height: auto;
+      padding: 0 0 22px 40px;
+      scroll-snap-align: none;
+    }
+
+    .process-step:last-child {
+      padding-bottom: 0;
+    }
+
+    /* segment: from this node down to the next node */
+    .process-step::before {
+      top: var(--node-y);
+      bottom: calc(var(--node-y) * -1);
+      left: var(--rail-x);
+      width: 2px;
+      height: auto;
+      background: var(--line);
+      transform: translateX(-50%);
+    }
+
+    /* Override desktop odd/even connector placement on mobile. */
+    .process-step:nth-child(odd)::before,
+    .process-step:nth-child(even)::before {
+      top: var(--node-y);
+    }
+
+    /* the progressing part of each segment */
+    .process-step::after {
+      content: "";
+      position: absolute;
+      top: var(--node-y);
+      bottom: calc(var(--node-y) * -1);
+      left: var(--rail-x);
+      z-index: 1;
+      width: 2px;
+      height: auto;
+      background: var(--green);
+      transform: translateX(-50%) scaleY(1);
+      transform-origin: center top;
+      transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: calc(var(--index) * 260ms);
+    }
+
+    .value-section.motion-ready .process-step::after {
+      transform: translateX(-50%) scaleY(0);
+    }
+
+    .process.is-visible .process-step::after {
+      transform: translateX(-50%) scaleY(1);
+    }
+
+    .process-step:last-child::before,
+    .process-step:last-child::after {
+      display: none;
+    }
+
+    .step-node {
+      left: var(--rail-x);
+    }
+
+    .step-card {
+      position: relative;
+      top: auto;
+      right: auto;
+      bottom: auto;
+      left: auto;
+      margin-top: 0;
+    }
+
+    .process-step:nth-child(odd) .step-card,
+    .process-step:nth-child(even) .step-card {
+      top: auto;
+      bottom: auto;
+    }
+
+    .step-body {
+      padding: 18px 18px 22px;
+    }
+
+    .step-icon {
+      width: 42px;
+      height: 42px;
+      margin-bottom: 14px;
+    }
+
+    .step-body:hover {
+      transform: none;
+    }
+
+    .step-body h3 {
+      font-size: 20px;
+    }
+
+    .step-description {
+      min-height: 0;
     }
 
     .card-divider {
-      margin: 18px 0;
+      margin: 16px 0;
     }
 
     .advantages {
@@ -699,6 +962,19 @@ const advantages = [
       font-size: 34px;
     }
 
+    .process {
+      --node-y: 24px;
+      --rail-x: 8px;
+    }
+
+    .process-step {
+      padding-left: 32px;
+    }
+
+    .step-body {
+      padding: 16px 15px 18px;
+    }
+
     .advantages-grid {
       grid-template-columns: 1fr;
     }
@@ -728,6 +1004,116 @@ const advantages = [
       transition: none !important;
       opacity: 1 !important;
       transform: none !important;
+      scroll-behavior: auto !important;
+    }
+
+    /* restore the centring transforms the reset above strips */
+    .process-step::before {
+      transform: translateX(-50%) !important;
+    }
+
+    .process-step::after {
+      transform: translateX(-50%) scaleY(1) !important;
+    }
+
+    .step-node {
+      transform: translate(-50%, -50%) !important;
     }
   }
 </style>
+
+<script>
+  function initValueSectionAnimations() {
+    const sections = document.querySelectorAll(".value-section");
+
+    sections.forEach((section) => {
+      // Avoid initializing the same section twice
+      if (section.dataset.animationInitialized === "true") return;
+
+      section.dataset.animationInitialized = "true";
+
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      if (prefersReducedMotion) return;
+
+      const revealElements = section.querySelectorAll("[data-reveal]");
+      const process = section.querySelector("[data-process]");
+
+      // Activate animation styles only after JS is ready
+      section.classList.add("motion-ready");
+
+      // Reveal elements when they enter the viewport
+      const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          });
+        },
+        {
+          threshold: 0.12,
+          rootMargin: "0px 0px -55px 0px",
+        }
+      );
+
+      revealElements.forEach((element) => {
+        revealObserver.observe(element);
+      });
+
+      if (!process) return;
+
+      const nodes = Array.from(
+        process.querySelectorAll(".step-node")
+      );
+
+      /**
+       * Light each marker as the fill line reaches it.
+       * Node i sits at i / (n - 1) of the track length,
+       * so it flashes on exactly when the fill passes it.
+       */
+      const activateNodes = () => {
+        if (!nodes.length) return;
+
+        const fillMs =
+          parseFloat(
+            getComputedStyle(process).getPropertyValue("--fill-duration")
+          ) || 1600;
+
+        const lastIndex = nodes.length - 1;
+
+        nodes.forEach((node, index) => {
+          const delay = lastIndex === 0 ? 0 : (fillMs * index) / lastIndex;
+          window.setTimeout(() => node.classList.add("is-active"), delay);
+        });
+      };
+
+      // Animate the process timeline when it scrolls into view
+      const processObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+
+            process.classList.add("is-visible");
+            activateNodes();
+            observer.unobserve(entry.target);
+          });
+        },
+        {
+          threshold: 0.15,
+        }
+      );
+
+      processObserver.observe(process);
+    });
+  }
+
+  // Initialize on normal page load
+  initValueSectionAnimations();
+
+  // Support Astro client-side navigation if enabled
+  document.addEventListener("astro:page-load", initValueSectionAnimations);
+</script>

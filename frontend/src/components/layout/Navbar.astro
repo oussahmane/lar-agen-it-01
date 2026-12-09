@@ -1,7 +1,7 @@
 ---
 const domains = [
   {
-    number: "01",
+    // number: "01",
     title: "IT, RÉSEAUX & CYBERSÉCURITÉ",
     description: "Des infrastructures IT performantes et sécurisées.",
     subcategories: [
@@ -12,7 +12,7 @@ const domains = [
     ],
   },
   {
-    number: "02",
+    // number: "02",
     title: "INFRASTRUCTURES CFA",
     description: "Des infrastructures de communication intégrées.",
     subcategories: [
@@ -24,7 +24,7 @@ const domains = [
     ],
   },
   {
-    number: "03",
+    // number: "03",
     title: "SÉCURITÉ & SÛRETÉ",
     description: "La protection des personnes et des installations.",
     subcategories: [
@@ -36,7 +36,7 @@ const domains = [
     ],
   },
   {
-    number: "04",
+    // number: "04",
     title: "SMART BUILDING & SAFETY",
     description: "Des bâtiments intelligents et plus sûrs.",
     subcategories: [
@@ -48,40 +48,47 @@ const domains = [
     ],
   },
 ];
-
 const sectors = [
-  { label: "Administration & services publics", href: "/fr/secteurs/administration-services-publics" },
-  { label: "Aéroports", href: "/fr/secteurs/aeroports" },
-  { label: "Énergie, Oil & Gas", href: "/fr/secteurs/energie-oil-gas" },
-  { label: "Hôtellerie & santé", href: "/fr/secteurs/hotellerie-sante" },
   { label: "Industrie", href: "/fr/secteurs/industrie" },
   { label: "Lieux publics & tertiaire", href: "/fr/secteurs/lieux-publics-tertiaire" },
-  { label: "Ports & logistique", href: "/fr/secteurs/ports-logistique" },
-  { label: "Transport & mobilité", href: "/fr/secteurs/transport-mobilite" },
+  { label: "Hôtellerie & santé", href: "/fr/secteurs/hotellerie-sante" },
+  { label: "Portuaire & logistique", href: "/fr/secteurs/ports-logistique" },
+  { label: "Administrations & secteur public", href: "/fr/secteurs/administration-services-publics" },
+  { label: "Énergie & Oil & Gas", href: "/fr/secteurs/energie-oil-gas" },
+  { label: "Transport", href: "/fr/secteurs/transport-mobilite" },
+  { label: "Aéroports", href: "/fr/secteurs/aeroports" },
 ];
-
 const links = [
   { label: "Accueil", href: "/" },
   { label: "À propos", href: "/fr/about" },
   { label: "Réalisations", href: "/fr/projects" },
   { label: "Partenaires", href: "/fr/partners" },
+  { label: "Rejoignez-nous", href: "/fr/recrutement" },
 ];
-
 const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
 const isHomePage = currentPath === "/";
-
 const isActive = (href: string) => {
   const target = href.replace(/\/+$/, "") || "/";
   if (target === "/") return currentPath === "/";
   return currentPath === target || currentPath.startsWith(`${target}/`);
 };
-
-const expertiseIsActive = domains.some((domain) =>
-  domain.subcategories.some((item) => isActive(item.href))
-);
-const sectorsIsActive = sectors.some((item) => isActive(item.href));
+const solutionsIsActive =
+  domains.some((domain) => domain.subcategories.some((item) => isActive(item.href))) ||
+  sectors.some((item) => isActive(item.href));
+const currentLocale = currentPath.match(/^\/(en|ar|fr)(?=\/|$)/)?.[1] ?? "fr";
+const languageOptions = [
+  { code: "en", label: "EN", flag: "🇬🇧", name: "English" },
+  { code: "ar", label: "AR", flag: "🇩🇿", name: "العربية" },
+  { code: "fr", label: "FR", flag: "🇫🇷", name: "Français" },
+];
+const getLanguageHref = (locale: string) => {
+  if (currentPath === "/") return locale === "fr" ? "/" : `/${locale}`;
+  const pathWithoutLocale = currentPath.replace(/^\/(en|ar|fr)(?=\/|$)/, "");
+  return locale === "fr"
+    ? `/fr${pathWithoutLocale}`
+    : `/${locale}${pathWithoutLocale}`;
+};
 ---
-
 <header
   class:list={[
     "site-header",
@@ -104,7 +111,6 @@ const sectorsIsActive = sectors.some((item) => isActive(item.href));
         alt="DZ IT Solutions & Systems"
       />
     </a>
-
     <nav class="desktop-nav" aria-label="Navigation principale">
       {links.slice(0, 2).map((link) => (
         <a
@@ -115,105 +121,119 @@ const sectorsIsActive = sectors.some((item) => isActive(item.href));
           {link.label}
         </a>
       ))}
-
-      <!-- MENU PAR EXPERTISES -->
-      <div class="nav-dropdown">
-        <button
-          type="button"
-          class:list={["nav-link", "dropdown-trigger", { active: expertiseIsActive }]}
-          aria-haspopup="true"
-        >
-          Par expertises
-          <svg viewBox="0 0 12 12" aria-hidden="true">
-            <path d="m2 4 4 4 4-4" />
-          </svg>
-        </button>
-
-        <div class="mega-menu expertise-menu">
-          <div class="mega-menu-header">
-            <div>
-              <span class="menu-eyebrow">NOS DOMAINES D'EXPERTISE</span>
-              <h2>Des solutions intégrées pour vos environnements professionnels.</h2>
-            </div>
-            <span class="mega-menu-count">04 DOMAINES</span>
-          </div>
-
-          <div class="mega-menu-grid">
-            {domains.map((domain) => (
-              <div class="mega-domain">
-                <div class="domain-heading">
-                  <span class="domain-number">{domain.number}</span>
-                  <h3>{domain.title}</h3>
-                </div>
-                <p class="domain-description">{domain.description}</p>
-                <ul class="domain-subcategories">
-                  {domain.subcategories.map((subcategory) => (
-                    <li>
-                      <span class="subcategory-dot"></span>
-                      <a
-                        href={subcategory.href}
-                        aria-current={isActive(subcategory.href) ? "page" : undefined}
-                      >
-                        {subcategory.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-
-          <div class="mega-menu-footer">
-            <span>CONCEVOIR · INTÉGRER · SÉCURISER · MAINTENIR</span>
-            <a href="/fr/contact">Discutons de votre projet <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </div>
-
-      <!-- MENU PAR SECTEURS -->
-      <div class="nav-dropdown">
-        <button
-          type="button"
-          class:list={["nav-link", "dropdown-trigger", { active: sectorsIsActive }]}
-          aria-haspopup="true"
-        >
-          Par secteurs
-          <svg viewBox="0 0 12 12" aria-hidden="true">
-            <path d="m2 4 4 4 4-4" />
-          </svg>
-        </button>
-
-        <div class="mega-menu sectors-menu">
-          <div class="mega-menu-header">
-            <div>
-              <span class="menu-eyebrow">NOS DOMAINES D'INTERVENTION</span>
-              <h2>Des réponses adaptées aux exigences de chaque secteur.</h2>
-            </div>
-            <span class="mega-menu-count">08 SECTEURS</span>
-          </div>
-
-          <div class="sectors-menu-grid">
-            {sectors.map((sector, index) => (
-              <a
-                href={sector.href}
-                class:list={{ "sector-link-active": isActive(sector.href) }}
-                aria-current={isActive(sector.href) ? "page" : undefined}
-              >
-                <span class="sector-number">{String(index + 1).padStart(2, "0")}</span>
-                <span>{sector.label}</span>
-                <span class="sector-arrow" aria-hidden="true">↗</span>
-              </a>
-            ))}
-          </div>
-
-          <div class="mega-menu-footer">
-            <span>DES SOLUTIONS CONÇUES POUR VOTRE ACTIVITÉ</span>
-            <a href="/fr/contact">Parlons de vos besoins <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </div>
-
-      {links.slice(2).map((link) => (
+      <!-- UNIFIED SOLUTIONS MENU -->
+     <div class="nav-dropdown solutions-dropdown">
+       <button
+         type="button"
+         class:list={["nav-link", "dropdown-trigger", { active: solutionsIsActive }]}
+         aria-haspopup="true"
+         aria-label="Ouvrir le menu des solutions"
+       >
+         Nos solutions
+         <svg viewBox="0 0 12 12" aria-hidden="true">
+           <path d="m2 4 4 4 4-4" />
+         </svg>
+       </button>
+       <div class="mega-menu solutions-menu">
+         <!-- <div class="mega-menu-header">
+           <div>
+             <span class="menu-eyebrow">NOS SOLUTIONS</span>
+             <h2>Des expertises technologiques au service de chaque secteur.</h2>
+           </div>
+           <span class="mega-menu-count">04 DOMAINES · 08 SECTEURS</span>
+         </div> -->
+         <div class="solutions-menu-content">
+           <!-- PAR EXPERTISE -->
+           <section class="solutions-category">
+             <div class="solutions-category-heading">
+               <!-- <span class="solutions-category-number">01</span> -->
+               <div>
+                 <span class="solutions-category-label">DÉCOUVRIR NOS COMPÉTENCES</span>
+                 <h3>Par expertise</h3>
+                 <p>Nos domaines de compétence et nos solutions techniques.</p>
+               </div>
+             </div>
+             <div class="expertise-menu-layout">
+               <div class="expertise-list" aria-label="Domaines d'expertise">
+                 {domains.map((domain) => (
+                   <div class="expertise-item">
+                     <button class="expertise-item-trigger" type="button">
+                       <span class="expertise-item-number">{domain.number}</span>
+                       <span class="expertise-item-copy">
+                         <strong>{domain.title}</strong>
+                         <small>{domain.description}</small>
+                       </span>
+                       <svg viewBox="0 0 12 12" aria-hidden="true">
+                         <path d="m4 2 4 4-4 4" />
+                       </svg>
+                     </button>
+                     <div class="expertise-submenu">
+                       <div class="expertise-submenu-heading">
+                         {/* <span>EXPERTISE {domain.number}</span> */}
+                         <h4>{domain.title}</h4>
+                         <p>{domain.description}</p>
+                       </div>
+                       <ul>
+                         {domain.subcategories.map((subcategory) => (
+                           <li>
+                             <a
+                               href={subcategory.href}
+                               class:list={{ active: isActive(subcategory.href) }}
+                               aria-current={isActive(subcategory.href) ? "page" : undefined}
+                             >
+                               <span class="solution-link-dot"></span>
+                               {subcategory.label}
+                               <span class="solution-link-arrow" aria-hidden="true">↗</span>
+                             </a>
+                           </li>
+                         ))}
+                       </ul>
+                     </div>
+                   </div>
+                 ))}
+               </div>
+               <!-- <div class="expertise-hover-hint" aria-hidden="true">
+                 <span class="expertise-hint-mark">+</span>
+                 <strong>Explorez nos expertises</strong>
+                 <p>Sélectionnez un domaine pour découvrir nos compétences et solutions techniques.</p>
+               </div> -->
+             </div>
+           </section>
+           <!-- PAR SECTEUR -->
+           <section class="solutions-category sectors-category">
+             <div class="solutions-category-heading">
+               <!-- <span class="solutions-category-number">02</span> -->
+               <div>
+                 <span class="solutions-category-label">NOS ENVIRONNEMENTS D'INTERVENTION</span>
+                 <h3>Par secteur 
+                  <!-- <span class="sector-count">08 secteurs</span> -->
+                </h3>
+                 <p>Des réponses adaptées aux besoins de chaque activité.</p>
+               </div>
+             </div>
+             <div class="sector-groups">
+               {sectors.map((sector) => (
+                 <div class="sector-group">
+                   <a
+                     href={sector.href}
+                     class:list={{ active: isActive(sector.href) }}
+                     aria-current={isActive(sector.href) ? "page" : undefined}
+                   >
+                     {sector.label}
+                     <span aria-hidden="true">↗</span>
+                   </a>
+                 </div>
+               ))}
+             </div>
+</section>
+         </div>
+         <div class="mega-menu-footer">
+           <span>CONCEVOIR · INTÉGRER · SÉCURISER · MAINTENIR</span>
+           <a href="/fr/contact">Discutons de votre projet <span aria-hidden="true">↗</span></a>
+         </div>
+       </div>
+     </div>
+     {links.slice(2).map((link) => (
         <a
           href={link.href}
           class:list={["nav-link", { active: isActive(link.href) }]}
@@ -223,16 +243,37 @@ const sectorsIsActive = sectors.some((item) => isActive(item.href));
         </a>
       ))}
     </nav>
-
     <div class="nav-actions">
+      <details class="language-switcher">
+        <summary aria-label="Choisir la langue">
+          <span class="language-current-flag" aria-hidden="true">{languageOptions.find((language) => language.code === currentLocale)?.flag ?? "🇫🇷"}</span>
+          <span>{currentLocale.toUpperCase()}</span>
+          <svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4" /></svg>
+        </summary>
+        <div class="language-dropdown" aria-label="Langues disponibles">
+          {languageOptions.map((language) => (
+            <a
+              href={getLanguageHref(language.code)}
+              class:list={["language-link", { active: currentLocale === language.code }]}
+              lang={language.code}
+              hreflang={language.code}
+              aria-label={language.name}
+              aria-current={currentLocale === language.code ? "page" : undefined}
+              title={language.name}
+            >
+              <span class="language-flag" aria-hidden="true">{language.flag}</span>
+              <span>{language.label}</span>
+              {currentLocale === language.code && <span class="language-check" aria-hidden="true">✓</span>}
+            </a>
+          ))}
+        </div>
+      </details>
       <a href="/fr/contact" class="nav-contact">Parlons de votre projet</a>
-
       <details class="mobile-menu">
         <summary aria-label="Ouvrir le menu">
           <span></span>
           <span></span>
         </summary>
-
         <nav class="mobile-nav" aria-label="Navigation mobile">
           {links.slice(0, 2).map((link) => (
             <a
@@ -243,36 +284,53 @@ const sectorsIsActive = sectors.some((item) => isActive(item.href));
               {link.label}
             </a>
           ))}
-
-          <div class="mobile-menu-label">PAR EXPERTISES</div>
-          {domains.map((domain) => (
-            <details class="mobile-domain">
-              <summary>
-                <span class="mobile-domain-number">{domain.number}</span>
-                <span class="mobile-domain-title">{domain.title}</span>
-                <span class="mobile-chevron" aria-hidden="true">⌄</span>
-              </summary>
-              <div class="mobile-subcategories">
-                {domain.subcategories.map((subcategory) => (
-                  <a href={subcategory.href}>{subcategory.label}</a>
-                ))}
-              </div>
-            </details>
-          ))}
-
-          <div class="mobile-menu-label">PAR SECTEURS</div>
-          <div class="mobile-sector-links">
-            {sectors.map((sector) => (
-              <a
-                href={sector.href}
-                class:list={{ active: isActive(sector.href) }}
-              >
-                {sector.label}
-              </a>
-            ))}
-          </div>
-
-          {links.slice(2).map((link) => (
+          <details class="mobile-solutions" open={solutionsIsActive}>
+           <summary>
+             <span>Nos solutions</span>
+             <span class="mobile-chevron" aria-hidden="true">⌄</span>
+           </summary>
+           <div class="mobile-solutions-section">
+             <div class="mobile-menu-label">PAR EXPERTISE</div>
+             {domains.map((domain) => (
+               <details
+                 class="mobile-domain"
+                 open={domain.subcategories.some((item) => isActive(item.href))}
+               >
+                 <summary>
+                   <span class="mobile-domain-number">{domain.number}</span>
+                   <span class="mobile-domain-title">{domain.title}</span>
+                   <span class="mobile-chevron" aria-hidden="true">⌄</span>
+                 </summary>
+                 <div class="mobile-subcategories">
+                   {domain.subcategories.map((subcategory) => (
+                     <a
+                       href={subcategory.href}
+                       class:list={{ active: isActive(subcategory.href) }}
+                       aria-current={isActive(subcategory.href) ? "page" : undefined}
+                     >
+                       {subcategory.label}
+                     </a>
+                   ))}
+                 </div>
+               </details>
+             ))}
+           </div>
+           <div class="mobile-solutions-section">
+             <div class="mobile-menu-label">PAR SECTEUR</div>
+             <div class="mobile-subcategories mobile-sector-links">
+               {sectors.map((sector) => (
+                 <a
+                   href={sector.href}
+                   class:list={{ active: isActive(sector.href) }}
+                   aria-current={isActive(sector.href) ? "page" : undefined}
+                 >
+                   {sector.label}
+                 </a>
+               ))}
+             </div>
+           </div>
+         </details>
+         {links.slice(2).map((link) => (
             <a
               href={link.href}
               class:list={{ active: isActive(link.href) }}
@@ -281,39 +339,47 @@ const sectorsIsActive = sectors.some((item) => isActive(item.href));
               {link.label}
             </a>
           ))}
-
-          <a href="/fr/contact" class="mobile-contact">Contactez-nous ↗</a>
+          <div class="mobile-language-switcher" aria-label="Choisir la langue">
+          {languageOptions.map((language) => (
+            <a
+              href={getLanguageHref(language.code)}
+              class:list={["language-link", { active: currentLocale === language.code }]}
+              lang={language.code}
+              hreflang={language.code}
+              aria-label={language.name}
+              aria-current={currentLocale === language.code ? "page" : undefined}
+            >
+              <span class="language-flag" aria-hidden="true">{language.flag}</span>
+              <span>{language.label}</span>
+            </a>
+          ))}
+        </div>
+        <a href="/fr/contact" class="mobile-contact">Contactez-nous ↗</a>
         </nav>
       </details>
     </div>
   </div>
 </header>
-
 <script>
   const header = document.querySelector(".site-header");
-
   if (header?.classList.contains("is-home")) {
     const updateHeader = () => {
       header.classList.toggle("scrolled", window.scrollY > 50);
     };
-
     updateHeader();
     window.addEventListener("scroll", updateHeader, { passive: true });
   }
-
   document.querySelectorAll(".mobile-menu").forEach((menu) => {
     const mobileMenu = menu as HTMLDetailsElement;
-
     mobileMenu.querySelectorAll<HTMLAnchorElement>(".mobile-nav a").forEach((link) => {
       link.addEventListener("click", () => {
         mobileMenu.open = false;
-        mobileMenu.querySelectorAll<HTMLDetailsElement>(".mobile-domain").forEach((item) => {
+        mobileMenu.querySelectorAll<HTMLDetailsElement>("details").forEach((item) => {
           item.open = false;
         });
       });
     });
   });
-
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
       document.querySelectorAll<HTMLDetailsElement>(".mobile-menu, .mobile-domain").forEach((item) => {
@@ -325,7 +391,6 @@ const sectorsIsActive = sectors.some((item) => isActive(item.href));
     }
   });
 </script>
-
 <style>
   .site-header {
     --header-height: 88px;
@@ -341,13 +406,11 @@ const sectorsIsActive = sectors.some((item) => isActive(item.href));
     box-shadow: 0 3px 18px rgba(10, 40, 30, 0.035);
     transition: background 250ms ease, box-shadow 250ms ease;
   }
-
   .site-header.is-home:not(.scrolled) {
     background: transparent;
     border-bottom-color: transparent;
     box-shadow: none;
   }
-
   .site-header.scrolled {
     background: rgba(255, 255, 255, 0.97);
     backdrop-filter: blur(18px);
@@ -355,7 +418,6 @@ const sectorsIsActive = sectors.some((item) => isActive(item.href));
     border-bottom-color: #e9eeeb;
     box-shadow: 0 5px 25px rgba(10, 40, 30, 0.07);
   }
-
   .nav-inner {
     width: 100%;
     max-width: none;
@@ -367,26 +429,21 @@ const sectorsIsActive = sectors.some((item) => isActive(item.href));
     justify-content: space-between;
     gap: 28px;
   }
-
   .brand {
     display: flex;
     align-items: center;
     flex-shrink: 0;
   }
-
   .brand img {
     display: block;
     width: 158px;
     height: auto;
     object-fit: contain;
   }
-
   .brand .logo-on-image { display: none; }
   .brand .logo-on-white { display: block; }
-
   .site-header.is-home:not(.scrolled) .brand .logo-on-image { display: block; }
   .site-header.is-home:not(.scrolled) .brand .logo-on-white { display: none; }
-
   .desktop-nav {
     height: var(--header-height);
     display: flex;
@@ -395,7 +452,6 @@ const sectorsIsActive = sectors.some((item) => isActive(item.href));
     gap: clamp(15px, 1.65vw, 28px);
     flex: 1;
   }
-
   .nav-link {
     position: relative;
     display: inline-flex;
@@ -413,15 +469,11 @@ const sectorsIsActive = sectors.some((item) => isActive(item.href));
     cursor: pointer;
     transition: color 200ms ease;
   }
-
   .site-header.is-home:not(.scrolled) .nav-link { color: #fff; }
-
   .nav-link:hover,
   .nav-link.active { color: var(--green); }
-
   .site-header.is-home:not(.scrolled) .nav-link:hover,
   .site-header.is-home:not(.scrolled) .nav-link.active { color: #73e0bd; }
-
   .nav-link::after {
     content: "";
     position: absolute;
@@ -432,19 +484,15 @@ const sectorsIsActive = sectors.some((item) => isActive(item.href));
     background: var(--green);
     transition: width 220ms ease;
   }
-
   .nav-link:hover::after,
   .nav-link.active::after { width: 100%; }
-
   .site-header.is-home:not(.scrolled) .nav-link::after { background: #73e0bd; }
-
   .nav-dropdown {
     position: static;
     height: 100%;
     display: flex;
     align-items: center;
   }
-
   .dropdown-trigger svg {
     width: 11px;
     height: 11px;
@@ -453,10 +501,8 @@ const sectorsIsActive = sectors.some((item) => isActive(item.href));
     stroke-width: 1.8;
     transition: transform 200ms ease;
   }
-
   .nav-dropdown:hover .dropdown-trigger svg,
   .nav-dropdown:focus-within .dropdown-trigger svg { transform: rotate(180deg); }
-
   .mega-menu {
     position: fixed;
     top: var(--header-height);
@@ -475,7 +521,6 @@ const sectorsIsActive = sectors.some((item) => isActive(item.href));
     transform: translateY(10px);
     transition: opacity 220ms ease, transform 220ms ease, visibility 220ms ease;
   }
-
   .nav-dropdown:hover .mega-menu,
   .nav-dropdown:focus-within .mega-menu {
     opacity: 1;
@@ -483,7 +528,6 @@ const sectorsIsActive = sectors.some((item) => isActive(item.href));
     pointer-events: auto;
     transform: translateY(0);
   }
-
   .mega-menu-header {
     width: min(1500px, 100%);
     margin: 0 auto;
@@ -494,7 +538,6 @@ const sectorsIsActive = sectors.some((item) => isActive(item.href));
     gap: 30px;
     border-bottom: 1px solid #edf1ee;
   }
-
   .menu-eyebrow {
     display: block;
     margin-bottom: 12px;
@@ -503,7 +546,6 @@ const sectorsIsActive = sectors.some((item) => isActive(item.href));
     font-weight: 800;
     letter-spacing: 2px;
   }
-
   .mega-menu-header h2 {
     max-width: 670px;
     margin: 0;
@@ -513,7 +555,6 @@ const sectorsIsActive = sectors.some((item) => isActive(item.href));
     line-height: 1.3;
     letter-spacing: -0.8px;
   }
-
   .mega-menu-count {
     flex-shrink: 0;
     color: #9aa69f;
@@ -521,7 +562,6 @@ const sectorsIsActive = sectors.some((item) => isActive(item.href));
     font-weight: 700;
     letter-spacing: 2px;
   }
-
   .mega-menu-grid {
     width: min(1500px, 100%);
     margin: 0 auto;
@@ -530,22 +570,18 @@ const sectorsIsActive = sectors.some((item) => isActive(item.href));
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 30px;
   }
-
   .mega-domain {
     min-width: 0;
     padding-right: 22px;
     border-right: 1px solid #e9eeeb;
   }
-
   .mega-domain:last-child { padding-right: 0; border-right: 0; }
-
   .domain-heading {
     display: flex;
     align-items: flex-start;
     gap: 12px;
     min-height: 50px;
   }
-
   .domain-number {
     width: 34px;
     height: 34px;
@@ -559,9 +595,7 @@ const sectorsIsActive = sectors.some((item) => isActive(item.href));
     font-weight: 800;
     transition: background 200ms ease;
   }
-
   .mega-domain:hover .domain-number { background: var(--green); }
-
   .domain-heading h3 {
     margin: 3px 0 0;
     color: var(--dark);
@@ -569,7 +603,6 @@ const sectorsIsActive = sectors.some((item) => isActive(item.href));
     line-height: 1.55;
     font-weight: 800;
   }
-
   .domain-description {
     min-height: 36px;
     margin: 10px 0 17px;
@@ -577,7 +610,6 @@ const sectorsIsActive = sectors.some((item) => isActive(item.href));
     font-size: 11px;
     line-height: 1.7;
   }
-
   .domain-subcategories {
     display: flex;
     flex-direction: column;
@@ -586,7 +618,6 @@ const sectorsIsActive = sectors.some((item) => isActive(item.href));
     margin: 0;
     list-style: none;
   }
-
   .domain-subcategories li {
     display: flex;
     align-items: center;
@@ -596,18 +627,14 @@ const sectorsIsActive = sectors.some((item) => isActive(item.href));
     line-height: 1.5;
     transition: transform 180ms ease;
   }
-
   .domain-subcategories li:hover { transform: translateX(4px); }
-
   .domain-subcategories a {
     color: inherit;
     text-decoration: none;
     transition: color 180ms ease;
   }
-
   .domain-subcategories a:hover,
   .domain-subcategories a[aria-current="page"] { color: var(--green); }
-
   .subcategory-dot {
     width: 5px;
     height: 5px;
@@ -615,7 +642,6 @@ const sectorsIsActive = sectors.some((item) => isActive(item.href));
     border-radius: 50%;
     background: #8bcf4a;
   }
-
   .sectors-menu-grid {
     width: min(1500px, 100%);
     margin: 0 auto;
@@ -624,7 +650,6 @@ const sectorsIsActive = sectors.some((item) => isActive(item.href));
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 12px 18px;
   }
-
   .sectors-menu-grid a {
     min-height: 66px;
     padding: 14px 15px;
@@ -640,7 +665,6 @@ const sectorsIsActive = sectors.some((item) => isActive(item.href));
     line-height: 1.5;
     transition: background 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
   }
-
   .sectors-menu-grid a:hover,
   .sectors-menu-grid a.sector-link-active {
     color: var(--green);
@@ -648,22 +672,18 @@ const sectorsIsActive = sectors.some((item) => isActive(item.href));
     border-color: #cfe5d9;
     transform: translateY(-2px);
   }
-
   .sector-number {
     color: #9aaa9f;
     font-size: 10px;
     font-weight: 800;
   }
-
   .sector-arrow {
     margin-left: auto;
     color: var(--green);
     opacity: 0;
     transition: opacity 180ms ease, transform 180ms ease;
   }
-
   .sectors-menu-grid a:hover .sector-arrow { opacity: 1; transform: translate(2px, -2px); }
-
   .mega-menu-footer {
     display: flex;
     align-items: center;
@@ -672,14 +692,12 @@ const sectorsIsActive = sectors.some((item) => isActive(item.href));
     padding: 19px clamp(24px, 5vw, 85px);
     background: #f4f8f5;
   }
-
   .mega-menu-footer > span {
     color: #7b8981;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 1.4px;
   }
-
   .mega-menu-footer a {
     display: inline-flex;
     align-items: center;
@@ -689,15 +707,88 @@ const sectorsIsActive = sectors.some((item) => isActive(item.href));
     font-weight: 800;
     text-decoration: none;
   }
-
   .mega-menu-footer a:hover { gap: 15px; }
-
   .nav-actions {
     display: flex;
     align-items: center;
     flex-shrink: 0;
   }
+  .language-switcher {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    margin-right: 14px;
+  }
+  .language-switcher > summary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 0 10px;
+    border: 1px solid #e2e9e4;
+    border-radius: 3px;
+    color: #35483f;
+    background: rgba(255, 255, 255, 0.92);
+    font-size: 11px;
+    font-weight: 750;
+    cursor: pointer;
+    list-style: none;
+    transition: color 180ms ease, background 180ms ease, border-color 180ms ease;
+  }
+  .language-switcher > summary::-webkit-details-marker { display: none; }
+  .language-switcher > summary svg {
+    width: 11px;
+    height: 11px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    transition: transform 180ms ease;
+  }
+  .language-switcher[open] > summary svg { transform: rotate(180deg); }
+  .language-current-flag, .language-flag { font-size: 15px; line-height: 1; }
+  .language-dropdown {
+    position: absolute;
+    top: calc(100% + 9px);
+    right: 0;
+    z-index: 1100;
+    min-width: 145px;
+    padding: 5px;
+    border: 1px solid #e7ede9;
+    border-radius: 3px;
+    background: #fff;
+    box-shadow: 0 14px 32px rgba(10, 40, 30, 0.14);
+  }
+  .language-link {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 37px;
+    padding: 0 9px;
+    border-radius: 2px;
+    color: #53645b;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 180ms ease, color 180ms ease;
+  }
+  .language-link:hover,
+  .language-link.active { color: var(--green); background: #edf6f1; }
+  .language-check { margin-left: auto; font-size: 12px; }
+  .mobile-language-switcher { display: none; }
 
+  /* Keep the language control transparent and readable over the hero. */
+  .site-header.is-home:not(.scrolled) .language-switcher > summary {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.55);
+    background: transparent;
+  }
+  .site-header.is-home:not(.scrolled) .language-switcher > summary:hover,
+  .site-header.is-home:not(.scrolled) .language-switcher[open] > summary {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.1);
+  }
   .nav-contact {
     display: inline-flex;
     align-items: center;
@@ -713,15 +804,12 @@ const sectorsIsActive = sectors.some((item) => isActive(item.href));
     white-space: nowrap;
     transition: background 200ms ease, border-color 200ms ease, transform 200ms ease;
   }
-
   .nav-contact:hover {
     background: #006e53;
     border-color: #006e53;
     transform: translateY(-1px);
   }
-
   .mobile-menu { display: none; }
-
   @media (max-width: 1250px) {
     .nav-inner { padding-inline: 24px; gap: 18px; }
     .brand img { width: 135px; }
@@ -731,14 +819,12 @@ const sectorsIsActive = sectors.some((item) => isActive(item.href));
     .mega-menu-grid { gap: 18px; }
     .mega-domain { padding-right: 13px; }
   }
-
   @media (max-width: 1050px) {
     .desktop-nav { gap: 10px; }
     .brand img { width: 120px; }
     .nav-link { font-size: 11px; }
     .nav-contact { padding: 11px 10px; font-size: 10px; }
   }
-
   @media (max-width: 900px) {
     .site-header { --header-height: 76px; }
     .nav-inner {
@@ -746,7 +832,8 @@ const sectorsIsActive = sectors.some((item) => isActive(item.href));
       padding-inline: 22px;
     }
     .desktop-nav,
-    .nav-contact { display: none; }
+    .nav-contact,
+    .language-switcher { display: none; }
     .brand img { width: 145px; }
     .mobile-menu { display: block; position: relative; }
     .mobile-menu > summary {
@@ -775,7 +862,6 @@ const sectorsIsActive = sectors.some((item) => isActive(item.href));
     .site-header.is-home:not(.scrolled) .mobile-menu > summary span { background: #fff; }
     .mobile-menu[open] > summary span:first-child { transform: translateY(4px) rotate(45deg); }
     .mobile-menu[open] > summary span:last-child { transform: translateY(-4px) rotate(-45deg); }
-
     .mobile-nav {
       position: absolute;
       top: 58px;
@@ -792,7 +878,6 @@ const sectorsIsActive = sectors.some((item) => isActive(item.href));
       box-shadow: 0 20px 50px rgba(10, 40, 30, .14);
       border-radius: 4px;
     }
-
     .mobile-nav > a {
       display: block;
       padding: 13px 12px;
@@ -803,10 +888,8 @@ const sectorsIsActive = sectors.some((item) => isActive(item.href));
       text-decoration: none;
       transition: background 180ms ease, color 180ms ease;
     }
-
     .mobile-nav > a:hover,
     .mobile-nav > a.active { background: #edf6f1; color: var(--green); }
-
     .mobile-menu-label {
       padding: 19px 12px 9px;
       color: var(--green);
@@ -814,9 +897,7 @@ const sectorsIsActive = sectors.some((item) => isActive(item.href));
       font-weight: 800;
       letter-spacing: 1.8px;
     }
-
     .mobile-domain { border-bottom: 1px solid #edf1ee; }
-
     .mobile-domain > summary {
       display: flex;
       align-items: center;
@@ -826,8 +907,7 @@ const sectorsIsActive = sectors.some((item) => isActive(item.href));
       cursor: pointer;
       list-style: none;
     }
-
-    .mobile-domain-number {
+    /* .mobile-domain-number {
       width: 30px;
       height: 30px;
       flex-shrink: 0;
@@ -838,24 +918,20 @@ const sectorsIsActive = sectors.some((item) => isActive(item.href));
       background: var(--dark);
       font-size: 9px;
       font-weight: 800;
-    }
-
+    } */
     .mobile-domain-title {
       flex: 1;
       font-size: 11px;
       font-weight: 800;
       line-height: 1.5;
     }
-
     .mobile-chevron { color: var(--green); transition: transform 200ms ease; }
     .mobile-domain[open] .mobile-chevron { transform: rotate(180deg); }
-
     .mobile-subcategories {
       display: flex;
       flex-direction: column;
       padding: 0 10px 13px 51px;
     }
-
     .mobile-subcategories a,
     .mobile-sector-links a {
       position: relative;
@@ -866,7 +942,6 @@ const sectorsIsActive = sectors.some((item) => isActive(item.href));
       text-decoration: none;
       transition: color 180ms ease;
     }
-
     .mobile-subcategories a::before {
       content: "";
       position: absolute;
@@ -878,23 +953,34 @@ const sectorsIsActive = sectors.some((item) => isActive(item.href));
       background: #8bcf4a;
       transform: translateY(-50%);
     }
-
     .mobile-subcategories a:hover,
     .mobile-sector-links a:hover,
     .mobile-sector-links a.active { color: var(--green); }
-
     .mobile-sector-links {
       display: grid;
       grid-template-columns: 1fr 1fr;
       column-gap: 18px;
       padding: 0 12px 10px;
     }
-
     .mobile-sector-links a {
       border-bottom: 1px solid #edf1ee;
       line-height: 1.45;
     }
-
+    .mobile-language-switcher {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+      padding: 12px 0 4px;
+      border-top: 1px solid #edf1ee;
+    }
+    .mobile-language-switcher .language-link {
+      min-height: 38px;
+      padding: 0 12px;
+      border: 1px solid #e7ede9;
+      font-size: 11px;
+    }
     .mobile-nav .mobile-contact {
       margin-top: 13px;
       padding: 14px;
@@ -902,22 +988,293 @@ const sectorsIsActive = sectors.some((item) => isActive(item.href));
       color: #fff;
       background: var(--green);
     }
-
     .mobile-nav .mobile-contact:hover { color: #fff; background: #006e53; }
   }
-
   @media (max-width: 600px) {
     .nav-inner { padding-inline: 18px; }
     .brand img { width: 135px; }
     .mobile-sector-links { grid-template-columns: 1fr; }
   }
-
+  /* =========================================
+     UNIFIED SOLUTIONS MEGA MENU
+  ========================================= */
+  .solutions-dropdown { position: static; }
+  .solutions-menu { width: 100%; }
+  .solutions-menu-content {
+    width: min(1500px, 100%);
+    margin: 0 auto;
+    padding: 32px clamp(24px, 5vw, 85px) 38px;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 38px;
+  }
+  .solutions-category { min-width: 0; }
+  .sectors-category { padding-left: 35px; border-left: 1px solid #e8eeea; }
+  .solutions-category-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 28px;
+  }
+  /* .solutions-category-number {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    background: var(--dark);
+    font-size: 12px;
+    font-weight: 800;
+  } */
+  .solutions-category-label {
+    color: var(--green);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+  }
+  .solutions-category-heading h3 {
+    margin: 5px 0;
+    color: var(--dark);
+    font-size: 21px;
+    font-weight: 750;
+  }
+  .sector-count {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 8px;
+    padding: 4px 7px;
+    border: 1px solid #e3ebe5;
+    border-radius: 2px;
+    color: #75847b;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    vertical-align: middle;
+  }
+  .solutions-category-heading p {
+    margin: 0;
+    color: #89968e;
+    font-size: 11px;
+    line-height: 1.6;
+  }
+  /* Huawei-inspired two-level expertise navigation */
+  .expertise-menu-layout {
+    position: relative;
+    min-height: 285px;
+    display: grid;
+    grid-template-columns: minmax(260px, 0.78fr) minmax(0, 1.22fr);
+    gap: 28px;
+  }
+  .expertise-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+  }
+  .expertise-item { min-width: 0; }
+  .expertise-item-trigger {
+    width: 100%;
+    min-height: 62px;
+    padding: 10px 13px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid transparent;
+    border-radius: 2px;
+    color: var(--dark);
+    background: transparent;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+    transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
+  }
+  /* .expertise-item-number {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    display: grid;
+    place-items: center;
+    color: var(--green);
+    background: #eef6f1;
+    font-size: 10px;
+    font-weight: 800;
+  } */
+  .expertise-item-copy { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+  .expertise-item-copy strong { color: var(--dark); font-size: 11px; line-height: 1.45; font-weight: 800; }
+  .expertise-item-copy small { color: #87948c; font-size: 10px; line-height: 1.4; }
+  .expertise-item-trigger > svg { width: 12px; height: 12px; flex: 0 0 12px; fill: none; stroke: #8b9991; stroke-width: 1.7; transition: transform 180ms ease, stroke 180ms ease; }
+  .expertise-item:hover > .expertise-item-trigger,
+  .expertise-item:focus-within > .expertise-item-trigger {
+    color: var(--green);
+    background: #f3f8f5;
+    border-color: #e0ece4;
+  }
+  .expertise-item:hover .expertise-item-trigger > svg,
+  .expertise-item:focus-within .expertise-item-trigger > svg { stroke: var(--green); transform: translateX(3px); }
+  .expertise-submenu {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: calc(59% - 14px);
+    padding: 12px 0 12px 34px;
+    border-left: 1px solid #e8eeea;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateX(8px);
+    transition: opacity 180ms ease, transform 180ms ease, visibility 180ms ease;
+  }
+  .expertise-item:hover .expertise-submenu,
+  .expertise-item:focus-within .expertise-submenu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(0);
+  }
+  .expertise-submenu-heading { margin-bottom: 22px; }
+  .expertise-submenu-heading > span { color: var(--green); font-size: 9px; font-weight: 800; letter-spacing: 1.5px; }
+  .expertise-submenu-heading h4 { margin: 7px 0 5px; color: var(--dark); font-size: 17px; line-height: 1.35; font-weight: 750; }
+  .expertise-submenu-heading p { margin: 0; color: #87948c; font-size: 11px; line-height: 1.6; }
+  .expertise-submenu ul, .sector-group ul { display: flex; flex-direction: column; gap: 7px; padding: 0; margin: 0; list-style: none; }
+  .expertise-submenu li a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 0;
+    color: #596a61;
+    font-size: 12px;
+    text-decoration: none;
+    border-bottom: 1px solid #f0f3f0;
+    transition: color 180ms ease, padding 180ms ease;
+  }
+  .solution-link-dot { width: 5px; height: 5px; flex-shrink: 0; border-radius: 50%; background: var(--green); opacity: .6; }
+  .solution-link-arrow { margin-left: auto; color: var(--green); opacity: 0; transition: opacity 180ms ease, transform 180ms ease; }
+  .expertise-submenu li a:hover, .expertise-submenu li a.active { color: var(--green); padding-left: 3px; }
+  .expertise-submenu li a:hover .solution-link-arrow { opacity: 1; transform: translate(2px, -2px); }
+  .expertise-hover-hint {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: calc(59% - 14px);
+    padding: 30px 0 20px 34px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    border-left: 1px solid #e8eeea;
+    pointer-events: none;
+    transition: opacity 180ms ease;
+  }
+  .expertise-menu-layout:has(.expertise-item:hover) .expertise-hover-hint,
+  .expertise-menu-layout:has(.expertise-item:focus-within) .expertise-hover-hint { opacity: 0; }
+  .expertise-hint-mark { width: 38px; height: 38px; display: grid; place-items: center; margin-bottom: 15px; color: var(--green); background: #eef6f1; font-size: 22px; font-weight: 300; }
+  .expertise-hover-hint strong { color: var(--dark); font-size: 15px; font-weight: 750; }
+  .expertise-hover-hint p { max-width: 270px; margin: 8px 0 0; color: #87948c; font-size: 11px; line-height: 1.7; }
+  .sector-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+  .sector-group { padding: 15px; background: #f7f9f7; border: 1px solid #edf1ee; transition: border-color 180ms ease, background 180ms ease; }
+  .sector-group:hover { background: #f1f7f3; border-color: #d4e7db; }
+  .sector-group > a { min-height: 54px; display: flex; align-items: center; justify-content: space-between; gap: 10px; color: #35483f; font-size: 11px; line-height: 1.5; font-weight: 700; text-decoration: none; }
+  .sector-group > a span { color: var(--green); opacity: 0; transition: opacity 180ms ease; }
+  .sector-group > a:hover, .sector-group > a.active { color: var(--green); }
+  .sector-group > a:hover span { opacity: 1; }
+  .sector-group-heading { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; }
+  .sector-group-heading > span { color: var(--green); font-size: 10px; font-weight: 800; }
+  .sector-group-heading h4 { margin: 0; color: var(--dark); font-size: 11px; font-weight: 800; }
+  .sector-group li a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 0;
+    color: #64736a;
+    font-size: 11px;
+    line-height: 1.5;
+    text-decoration: none;
+    transition: color 180ms ease;
+  }
+  .sector-group li a span { color: var(--green); opacity: 0; transition: opacity 180ms ease; }
+  .sector-group li a:hover, .sector-group li a.active { color: var(--green); }
+  .sector-group li a:hover span { opacity: 1; }
+  /* Mobile nested navigation */
+  .mobile-solutions { border-bottom: 1px solid #edf1ee; }
+  .mobile-solutions > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 12px;
+    color: #253c32;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+  }
+  .mobile-solutions > summary::-webkit-details-marker { display: none; }
+  .mobile-solutions[open] > summary { color: var(--green); background: #f4f8f5; }
+  .mobile-solutions-section { padding: 0 8px 12px; }
+  .mobile-domain { border-bottom: 1px solid #edf1ee; }
+  .mobile-domain > summary { display: flex; align-items: center; gap: 12px; padding: 12px 8px; color: var(--dark); cursor: pointer; list-style: none; }
+  .mobile-domain > summary::-webkit-details-marker { display: none; }
+  .mobile-domain-number { width: 30px; height: 30px; flex-shrink: 0; display: grid; place-items: center; border-radius: 3px; color: #fff; background: var(--dark); font-size: 9px; font-weight: 800; }
+  .mobile-domain-title { flex: 1; font-size: 11px; font-weight: 800; line-height: 1.5; }
+  .mobile-chevron { color: var(--green); transition: transform 200ms ease; }
+  .mobile-domain[open] > summary .mobile-chevron, .mobile-solutions[open] > summary .mobile-chevron { transform: rotate(180deg); }
+  .mobile-subcategories { display: flex; flex-direction: column; padding: 0 10px 12px 51px; }
+  .mobile-subcategories a { position: relative; display: block; padding: 9px 0; color: #68776e; font-size: 12px; line-height: 1.5; text-decoration: none; transition: color 180ms ease; }
+  .mobile-subcategories a::before { content: ""; position: absolute; top: 50%; left: -14px; width: 5px; height: 5px; border-radius: 50%; background: var(--green); transform: translateY(-50%); }
+  .mobile-subcategories a:hover, .mobile-subcategories a.active { color: var(--green); }
+  @media (max-width: 1100px) {
+    .solutions-menu-content { gap: 25px; }
+    .sectors-category { padding-left: 22px; }
+    .expertise-menu-layout { grid-template-columns: minmax(230px, 0.8fr) minmax(0, 1.2fr); gap: 18px; }
+    .expertise-submenu, .expertise-hover-hint { width: calc(58% - 9px); padding-left: 22px; }
+    .sector-groups { gap: 10px; }
+    .sector-group { padding: 11px; }
+  }
+  @media (max-width: 900px) {
+    .solutions-menu-content { display: block; }
+    .sectors-category { padding: 28px 0 0; margin-top: 30px; border-left: 0; border-top: 1px solid #e8eeea; }
+  }
   @media (prefers-reduced-motion: reduce) {
     .site-header *,
     .site-header *::before,
     .site-header *::after {
       transition-duration: 0.01ms !important;
       animation-duration: 0.01ms !important;
+    }
+  }
+  /* FIX: keep the hovered expertise row above adjacent rows */
+  .expertise-item {
+    position: static;
+    z-index: 0;
+  }
+  .expertise-item:hover,
+  .expertise-item:focus-within {
+    z-index: 5;
+  }
+  /* Keep the submenu panel physically connected to the expertise list */
+  .expertise-menu-layout {
+    grid-template-columns: minmax(0, 40%) minmax(0, 60%);
+    column-gap: 0;
+  }
+  .expertise-submenu,
+  .expertise-hover-hint {
+    left: calc(40% - 2px);
+    right: 0;
+    width: auto;
+  }
+  @media (min-width: 901px) and (max-width: 1100px) {
+    .expertise-menu-layout {
+      grid-template-columns: minmax(0, 40%) minmax(0, 60%);
+      column-gap: 0;
+    }
+    .expertise-submenu,
+    .expertise-hover-hint {
+      left: calc(40% - 2px);
+      right: 0;
+      width: auto;
     }
   }
 </style>

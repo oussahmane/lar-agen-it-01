@@ -1,0 +1,523 @@
+
+---
+const partners = [
+  {
+    name: "Huawei",
+    logo: "huawei.svg",
+    url: "https://www.huawei.com/",
+  },
+  {
+    name: "Fortinet",
+    logo: "fortinet.svg",
+    url: "https://www.fortinet.com/",
+  },
+  {
+    name: "HPE",
+    logo: "hpe.svg",
+    url: "https://www.hpe.com/",
+  },
+  {
+    name: "Alcatel-Lucent Enterprise",
+    logo: "alcatel_lucent.svg",
+    url: "https://www.al-enterprise.com/",
+  },
+  {
+    name: "Dell Technologies",
+    logo: "dell.svg",
+    url: "https://www.dell.com/",
+  },
+  {
+    name: "VMware",
+    logo: "vmware.svg",
+    url: "https://www.vmware.com/",
+  },
+  {
+    name: "Nutanix",
+    logo: "nutanix.svg",
+    url: "https://www.nutanix.com/",
+  },
+  {
+    name: "Legrand",
+    logo: "legrand.svg",
+    url: "https://www.legrand.com/",
+  },
+  {
+    name: "Schneider Electric",
+    logo: "schneider-electric.svg",
+    url: "https://www.se.com/",
+  },
+  {
+    name: "Panduit",
+    logo: "panduit.svg",
+    url: "https://www.panduit.com/",
+  },
+  {
+    name: "CommScope",
+    logo: "commscope.svg",
+    url: "https://www.commscope.com/",
+  },
+  {
+    name: "Fluke Networks",
+    logo: "fluke-networks.svg",
+    url: "https://www.flukenetworks.com/",
+  },
+  {
+    name: "Logitech",
+    logo: "logitech.svg",
+    url: "https://www.logitech.com/",
+  },
+  {
+    name: "Hikvision",
+    logo: "hikvision.svg",
+    url: "https://www.hikvision.com/",
+  },
+  {
+    name: "Dahua",
+    logo: "dahua.svg",
+    url: "https://www.dahuasecurity.com/",
+  },
+  {
+    name: "Avigilon",
+    logo: "avigilon.svg",
+    url: "https://www.avigilon.com/",
+  },
+  {
+    name: "Honeywell",
+    logo: "honeywell.svg",
+    url: "https://www.honeywell.com/",
+  },
+];
+---
+
+<section class="partners-section" aria-labelledby="partners-title">
+
+  <div class="partners-container">
+
+    <!-- HEADER -->
+    <header class="partners-header">
+
+      <div class="partners-heading">
+
+        <span class="partners-eyebrow">
+          <span class="eyebrow-line"></span>
+          NOS PARTENAIRES TECHNOLOGIQUES
+        </span>
+
+        <h2 id="partners-title">
+          Des technologies de référence.
+          <span>Des partenariats de confiance.</span>
+        </h2>
+
+      </div>
+
+      <!-- <p class="partners-description">
+        Nous intégrons des technologies reconnues pour proposer
+        des solutions fiables, performantes et adaptées aux
+        exigences de chaque environnement.
+      </p> -->
+
+    </header>
+
+  </div>
+
+  <!-- LOGO CAROUSEL -->
+  <div class="partners-carousel">
+
+    <div class="partners-track">
+
+      <!-- FIRST GROUP -->
+      <div class="partners-group">
+
+        {partners.map((partner) => (
+          <a
+            class="partner-logo"
+            href={partner.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Visiter le site officiel de ${partner.name}`}
+            title={partner.name}
+          >
+            <img
+              src={`/images/partners/${partner.logo}`}
+              alt={partner.name}
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+        ))}
+
+      </div>
+
+      <!-- DUPLICATE GROUP FOR INFINITE ANIMATION -->
+      <div class="partners-group" aria-hidden="true">
+
+        {partners.map((partner) => (
+          <a
+            class="partner-logo"
+            href={partner.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            tabindex="-1"
+          >
+            <img
+              src={`/images/partners/${partner.logo}`}
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+        ))}
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <div class="partners-footer">
+
+    <span class="footer-line"></span>
+
+    <span>
+      DES PARTENAIRES TECHNOLOGIQUES À LA HAUTEUR DE VOS PROJETS
+    </span>
+
+    <span class="footer-line"></span>
+
+  </div>
+
+</section>
+
+<style>
+  /* =========================================
+     BRAND COLORS
+  ========================================= */
+
+  .partners-section {
+    --green: #009574;
+    --red: #ed1c24;
+    --ink: #252d32;
+    --grey: #818485;
+    --line: #e8ebea;
+    --surface: #f5f7f6;
+
+    position: relative;
+    width: 100%;
+    padding: 85px 0 65px;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .partners-container {
+    width: min(1400px, calc(100% - 48px));
+    margin: 0 auto;
+  }
+
+  /* =========================================
+     HEADER
+  ========================================= */
+
+  .partners-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 50px;
+    margin-bottom: 48px;
+  }
+
+  .partners-heading {
+    max-width: 750px;
+  }
+
+  .partners-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 18px;
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+  }
+
+  .eyebrow-line {
+    width: 28px;
+    height: 2px;
+    background: var(--red);
+  }
+
+  .partners-heading h2 {
+    margin: 0;
+    color: var(--ink);
+    font-size: clamp(25px, 3vw, 38px);
+    line-height: 1.25;
+    font-weight: 750;
+    letter-spacing: -1.2px;
+  }
+
+  .partners-heading h2 span {
+    display: block;
+    color: var(--grey);
+    font-weight: 400;
+  }
+
+  .partners-description {
+    max-width: 350px;
+    margin: 0;
+    color: var(--grey);
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  /* =========================================
+     CAROUSEL
+  ========================================= */
+
+  .partners-carousel {
+    position: relative;
+    width: 100%;
+    padding: 30px 0;
+    overflow: hidden;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: #fff;
+  }
+
+  /* Gradient edges */
+
+  .partners-carousel::before,
+  .partners-carousel::after {
+    position: absolute;
+    top: 0;
+    z-index: 2;
+    width: 100px;
+    height: 100%;
+    content: "";
+    pointer-events: none;
+  }
+
+  .partners-carousel::before {
+    left: 0;
+    background: linear-gradient(to right, #fff, transparent);
+  }
+
+  .partners-carousel::after {
+    right: 0;
+    background: linear-gradient(to left, #fff, transparent);
+  }
+
+  /* Moving track */
+
+  .partners-track {
+    display: flex;
+    width: max-content;
+    animation: partners-scroll 55s linear infinite;
+    will-change: transform;
+  }
+
+  .partners-group {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 70px;
+    padding-right: 70px;
+  }
+
+  /* =========================================
+     PARTNER LOGOS
+  ========================================= */
+
+  .partner-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 145px;
+    height: 65px;
+    flex-shrink: 0;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .partner-logo img {
+    display: block;
+    max-width: 125px;
+    max-height: 48px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+
+    filter: grayscale(100%);
+    opacity: 0.62;
+
+    transition:
+      filter 300ms ease,
+      opacity 300ms ease,
+      transform 300ms ease;
+  }
+
+  .partner-logo:hover img {
+    filter: grayscale(0%);
+    opacity: 1;
+    transform: scale(1.08);
+  }
+
+  .partner-logo:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 5px;
+  }
+
+  /* Pause on hover and keyboard focus */
+
+  .partners-carousel:hover .partners-track,
+  .partners-carousel:focus-within .partners-track {
+    animation-play-state: paused;
+  }
+
+  /* =========================================
+     FOOTER
+  ========================================= */
+
+  .partners-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-top: 30px;
+    padding: 0 20px;
+
+    color: var(--grey);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-align: center;
+  }
+
+  .footer-line {
+    width: 28px;
+    height: 1px;
+    flex-shrink: 0;
+    background: var(--green);
+    opacity: 0.65;
+  }
+
+  /* =========================================
+     INFINITE ANIMATION
+  ========================================= */
+
+  @keyframes partners-scroll {
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* =========================================
+     TABLET
+  ========================================= */
+
+  @media (max-width: 900px) {
+
+    .partners-section {
+      padding: 70px 0 55px;
+    }
+
+    .partners-header {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 35px;
+    }
+
+    .partners-description {
+      max-width: 550px;
+    }
+
+    .partners-group {
+      gap: 50px;
+      padding-right: 50px;
+    }
+
+    .partner-logo {
+      width: 125px;
+    }
+  }
+
+  /* =========================================
+     MOBILE
+  ========================================= */
+
+  @media (max-width: 600px) {
+
+    .partners-section {
+      padding: 60px 0 45px;
+    }
+
+    .partners-container {
+      width: calc(100% - 36px);
+    }
+
+    .partners-heading h2 {
+      font-size: 27px;
+    }
+
+    .partners-description {
+      font-size: 12px;
+    }
+
+    .partners-carousel {
+      padding: 24px 0;
+    }
+
+    .partners-carousel::before,
+    .partners-carousel::after {
+      width: 45px;
+    }
+
+    .partners-group {
+      gap: 35px;
+      padding-right: 35px;
+    }
+
+    .partner-logo {
+      width: 105px;
+      height: 55px;
+    }
+
+    .partner-logo img {
+      max-width: 100px;
+      max-height: 38px;
+    }
+
+    .partners-track {
+      animation-duration: 42s;
+    }
+
+    .partners-footer {
+      font-size: 8px;
+      letter-spacing: 1px;
+    }
+
+    .footer-line {
+      width: 15px;
+    }
+  }
+
+  /* =========================================
+     ACCESSIBILITY
+  ========================================= */
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .partners-track {
+      animation: none;
+    }
+
+    .partner-logo img {
+      transition: none;
+    }
+  }
+</style>
