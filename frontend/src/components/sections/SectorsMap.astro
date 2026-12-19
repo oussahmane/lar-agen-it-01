@@ -78,8 +78,16 @@ const sectors = [
   },
 ];
 
-const leftSectors = sectors.filter((sector) => sector.side === "left");
-const rightSectors = sectors.filter((sector) => sector.side === "right");
+const markerPositions: Record<string, { x: number; y: number }> = {
+  industry: { x: 35.1, y: 31.4 },
+  energy: { x: 21.6, y: 43.6 },
+  ports: { x: 9.81, y: 66.21 },
+  transport: { x: 45.28, y: 70.67 },
+  public: { x: 46.05, y: 50.05 },
+  hospitality: { x: 82.36, y: 33.79 },
+  tertiary: { x: 65.79, y: 24.97 },
+  airports: { x: 87.08, y: 66.21 },
+};
 ---
 
 <section class="sectors-section" aria-labelledby="sectors-title">
@@ -115,32 +123,45 @@ const rightSectors = sectors.filter((sector) => sector.side === "right");
         <circle class="connection-dot dot--airports" cx="935" cy="315" r="7" />
       </svg>
 
-      <div class="sectors-list sectors-list--left">
-        {leftSectors.map((sector) => (
-          <a class="sector-card" data-sector={sector.id} href={sector.href}>
-            {/* <span class="sector-icon" aria-hidden="true">{sector.short}</span> */}
-            <span class="sector-copy">
-              <span class="sector-title"><span>{sector.number}.</span> {sector.title}</span>
-              <span class="sector-description">{sector.description}</span>
-            </span>
-            <span class="sector-arrow" aria-hidden="true">↗</span>
-          </a>
-        ))}
-      </div>
-
       <div class="sectors-map" aria-label="Illustration isométrique des secteurs d’intervention de DZ IT">
-        <img
-          src="/images/dzit-sectors-map.webp"
-          alt="Vue isométrique réunissant une zone industrielle, un port, des bâtiments, un hôpital, des transports et un aéroport"
-          loading="lazy"
-          decoding="async"
-        />
+        <div class="sectors-map-frame">
+          <img
+            src="/images/dzit-sectors-map.webp"
+            alt="Vue isométrique réunissant une zone industrielle, un port, des bâtiments, un hôpital, des transports et un aéroport"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="sector-markers">
+            {sectors.map((sector) => {
+              const position = markerPositions[sector.id];
+              return (
+                <button
+                  class="sector-marker"
+                  type="button"
+                  data-sector={sector.id}
+                  style={`--marker-x: ${position.x}%; --marker-y: ${position.y}%;`}
+                  aria-pressed="false"
+                  aria-controls={`sector-card-${sector.id}`}
+                  aria-label={`Sélectionner le secteur ${sector.number} : ${sector.title}`}
+                >
+                  {sector.number}
+                </button>
+              );
+            })}
+          </div>
+        </div>
         <!-- <span class="map-caption">UN ÉCOSYSTÈME · HUIT SECTEURS</span> -->
       </div>
 
-      <div class="sectors-list sectors-list--right">
-        {rightSectors.map((sector) => (
-          <a class="sector-card" data-sector={sector.id} href={sector.href}>
+      <div class="sectors-list">
+        {sectors.map((sector) => (
+          <a
+            class="sector-card"
+            id={`sector-card-${sector.id}`}
+            data-sector={sector.id}
+            data-side={sector.side}
+            href={sector.href}
+          >
             {/* <span class="sector-icon" aria-hidden="true">{sector.short}</span> */}
             <span class="sector-copy">
               <span class="sector-title"><span>{sector.number}.</span> {sector.title}</span>
@@ -180,16 +201,64 @@ const rightSectors = sectors.filter((sector) => sector.side === "right");
   } else {
     sectorSections.forEach((section) => section.classList.add("is-visible"));
   }
+
+  document.querySelectorAll<HTMLElement>(".sectors-stage").forEach((stage) => {
+    const cards = [...stage.querySelectorAll<HTMLAnchorElement>(".sector-card")];
+    const markers = [...stage.querySelectorAll<HTMLButtonElement>(".sector-marker")];
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const setActive = (id: string | null) => {
+      if (id) stage.setAttribute("data-active-sector", id);
+      else stage.removeAttribute("data-active-sector");
+
+      cards.forEach((card) => {
+        card.classList.toggle("is-selected", card.dataset.sector === id);
+      });
+
+      markers.forEach((marker) => {
+        const selected = marker.dataset.sector === id;
+        marker.classList.toggle("is-selected", selected);
+        marker.setAttribute("aria-pressed", selected ? "true" : "false");
+      });
+    };
+
+    cards.forEach((card) => {
+      const id = card.dataset.sector ?? null;
+
+      card.addEventListener("pointerenter", () => setActive(id));
+      card.addEventListener("pointerleave", (event) => {
+        if (event.pointerType === "mouse") setActive(null);
+      });
+      card.addEventListener("focus", () => setActive(id));
+      card.addEventListener("blur", () => setActive(null));
+      card.addEventListener("pointerdown", () => setActive(id));
+    });
+
+    markers.forEach((marker) => {
+      const id = marker.dataset.sector ?? null;
+
+      marker.addEventListener("click", () => {
+        setActive(id);
+        const card = id ? stage.querySelector<HTMLElement>(`#sector-card-${id}`) : null;
+        card?.scrollIntoView({
+          block: "nearest",
+          behavior: reduceMotion ? "auto" : "smooth",
+        });
+      });
+      marker.addEventListener("focus", () => setActive(id));
+      marker.addEventListener("pointerenter", () => setActive(id));
+    });
+  });
 </script>
 
 <style>
   .sectors-section {
-    --sector-green: #087b50;
-    --sector-dark: #17251f;
-    --sector-muted: #65716b;
+    --sector-green: #009574;
+    --sector-dark: #172d29;
+    --sector-muted: #68716e;
     position: relative;
     overflow: hidden;
-    padding: clamp(76px, 8vw, 118px) 0 clamp(70px, 7vw, 100px);
+    padding: var(--section-space, 88px) 0;
     background: #fff;
     isolation: isolate;
   }
@@ -209,7 +278,7 @@ const rightSectors = sectors.filter((sector) => sector.side === "right");
   .sectors-section::after { right: -200px; bottom: -250px; }
 
   .sectors-container {
-    width: min(1540px, calc(100% - 64px));
+    width: min(calc(100% - var(--page-padding, 24px) * 2), var(--page-width, 1280px));
     margin: 0 auto;
   }
 
@@ -232,16 +301,16 @@ const rightSectors = sectors.filter((sector) => sector.side === "right");
   .sectors-eyebrow > span {
     width: 34px;
     height: 2px;
-    background: #e36d32;
+    background: #ed1c24;
   }
 
   .sectors-heading h2 {
     margin: 17px 0 13px;
     color: var(--sector-dark);
-    font-size: clamp(30px, 3.4vw, 49px);
+    font-size: var(--heading-size, clamp(1.75rem, 1.2rem + 1.8vw, 2.75rem));
     font-weight: 750;
-    letter-spacing: -1.8px;
-    line-height: 1.14;
+    letter-spacing: -0.03em;
+    line-height: 1.18;
   }
 
   .sectors-heading h2 em {
@@ -260,9 +329,11 @@ const rightSectors = sectors.filter((sector) => sector.side === "right");
   .sectors-stage {
     position: relative;
     display: grid;
-    grid-template-columns: minmax(245px, 1fr) minmax(400px, 1.9fr) minmax(245px, 1fr);
-    align-items: center;
-    gap: clamp(14px, 2vw, 32px);
+    grid-template-columns: minmax(230px, 0.92fr) minmax(360px, 1.7fr) minmax(230px, 0.92fr);
+    grid-template-rows: repeat(4, minmax(94px, auto));
+    align-items: stretch;
+    column-gap: clamp(16px, 2vw, 28px);
+    row-gap: 16px;
     min-height: 500px;
   }
 
@@ -276,7 +347,8 @@ const rightSectors = sectors.filter((sector) => sector.side === "right");
     pointer-events: none;
   }
 
-  .connection {
+  .connection,
+  .map-stem {
     fill: none;
     stroke: #0b9a62;
     stroke-width: 1.7;
@@ -285,90 +357,136 @@ const rightSectors = sectors.filter((sector) => sector.side === "right");
     stroke-dasharray: 650;
     stroke-dashoffset: 650;
     animation: none;
+    transition: stroke .2s ease, stroke-width .2s ease;
   }
 
-  .sectors-section.is-visible .connection {
+  .map-stem {
+    stroke-width: 4;
+    stroke-dasharray: 120;
+    stroke-dashoffset: 120;
+  }
+
+  .sectors-section.is-visible .connection,
+  .sectors-section.is-visible .map-stem {
     animation: draw-connection 1.25s ease forwards;
   }
 
-  .connection--energy { animation-delay: .12s; }
-  .connection--ports { animation-delay: .24s; }
-  .connection--transport { animation-delay: .36s; }
-  .connection--public { animation-delay: .48s; }
-  .connection--hospitality { animation-delay: .60s; }
-  .connection--tertiary { animation-delay: .72s; }
-  .connection--airports { animation-delay: .84s; }
+  .connection--energy,
+  .map-stem--energy { animation-delay: .12s; }
+  .connection--ports,
+  .map-stem--ports { animation-delay: .24s; }
+  .connection--transport,
+  .map-stem--transport { animation-delay: .36s; }
+  .connection--public,
+  .map-stem--public { animation-delay: .48s; }
+  .connection--hospitality,
+  .map-stem--hospitality { animation-delay: .60s; }
+  .connection--tertiary,
+  .map-stem--tertiary { animation-delay: .72s; }
+  .connection--airports,
+  .map-stem--airports { animation-delay: .84s; }
 
-  /* Highlight only the route belonging to the hovered/focused sector card. */
-  .sectors-stage:has(.sector-card[data-sector="industry"]:hover) .connection--industry,
-  .sectors-stage:has(.sector-card[data-sector="industry"]:focus-visible) .connection--industry,
-  .sectors-stage:has(.sector-card[data-sector="energy"]:hover) .connection--energy,
-  .sectors-stage:has(.sector-card[data-sector="energy"]:focus-visible) .connection--energy,
-  .sectors-stage:has(.sector-card[data-sector="ports"]:hover) .connection--ports,
-  .sectors-stage:has(.sector-card[data-sector="ports"]:focus-visible) .connection--ports,
-  .sectors-stage:has(.sector-card[data-sector="transport"]:hover) .connection--transport,
-  .sectors-stage:has(.sector-card[data-sector="transport"]:focus-visible) .connection--transport,
-  .sectors-stage:has(.sector-card[data-sector="public"]:hover) .connection--public,
-  .sectors-stage:has(.sector-card[data-sector="public"]:focus-visible) .connection--public,
-  .sectors-stage:has(.sector-card[data-sector="hospitality"]:hover) .connection--hospitality,
-  .sectors-stage:has(.sector-card[data-sector="hospitality"]:focus-visible) .connection--hospitality,
-  .sectors-stage:has(.sector-card[data-sector="tertiary"]:hover) .connection--tertiary,
-  .sectors-stage:has(.sector-card[data-sector="tertiary"]:focus-visible) .connection--tertiary,
-  .sectors-stage:has(.sector-card[data-sector="airports"]:hover) .connection--airports,
-  .sectors-stage:has(.sector-card[data-sector="airports"]:focus-visible) .connection--airports {
-    stroke: #e36d32;
-    stroke-width: 3.2;
-    filter: drop-shadow(0 0 3px rgba(227, 109, 50, .35));
-  }
-
-  .connection-dot {
+  .connection-dot,
+  .map-dot,
+  .map-anchor {
     fill: #07945d;
     stroke: #fff;
     stroke-width: 3;
     transform-box: fill-box;
     transform-origin: center;
     animation: none;
+    transition: fill .2s ease, transform .2s ease;
+  }
+
+  .map-dot { stroke-width: 6; }
+  .map-anchor {
+    fill: #fff;
+    stroke: #0b9a62;
+    stroke-width: 3;
   }
 
   .sectors-section.is-visible .connection-dot {
     animation: marker-pulse 2.8s ease-in-out infinite;
   }
 
-  .sectors-list {
-    position: relative;
-    z-index: 3;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 22px;
-    height: 100%;
-    padding: 4px 0;
+  .sectors-section.is-visible .map-dot,
+  .sectors-section.is-visible .map-anchor {
+    animation: marker-arrive .45s ease both;
   }
+
+  .sectors-list {
+    display: contents;
+  }
+
+  .sector-card[data-side="left"] { grid-column: 1; }
+  .sector-card[data-side="right"] { grid-column: 3; }
+  .sector-card[data-sector="industry"],
+  .sector-card[data-sector="public"] { grid-row: 1; }
+  .sector-card[data-sector="energy"],
+  .sector-card[data-sector="hospitality"] { grid-row: 2; }
+  .sector-card[data-sector="ports"],
+  .sector-card[data-sector="tertiary"] { grid-row: 3; }
+  .sector-card[data-sector="transport"],
+  .sector-card[data-sector="airports"] { grid-row: 4; }
 
   .sector-card {
     position: relative;
+    z-index: 3;
     display: flex;
     align-items: center;
     gap: 14px;
     min-height: 94px;
+    height: 100%;
     padding: 14px 15px;
     border: 1px solid #e8eeea;
-    border-radius: 13px;
+    border-radius: 4px;
     color: inherit;
-    background: rgba(255, 255, 255, .96);
-    box-shadow: 0 8px 24px rgba(20, 53, 39, .075);
+    background: #fff;
+    box-shadow: 0 6px 18px rgba(23, 45, 41, .05);
     text-decoration: none;
-    transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
-    backdrop-filter: blur(8px);
+    transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease, opacity .22s ease;
   }
 
+  .sectors-section:not(.is-visible) .sector-card {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  .sectors-section.is-visible .sector-card {
+    animation: card-arrive .42s ease backwards;
+  }
+
+  .sector-card:nth-child(1) { animation-delay: .08s; }
+  .sector-card:nth-child(2) { animation-delay: .14s; }
+  .sector-card:nth-child(3) { animation-delay: .20s; }
+  .sector-card:nth-child(4) { animation-delay: .26s; }
+  .sector-card:nth-child(5) { animation-delay: .32s; }
+  .sector-card:nth-child(6) { animation-delay: .38s; }
+  .sector-card:nth-child(7) { animation-delay: .44s; }
+  .sector-card:nth-child(8) { animation-delay: .50s; }
+
   .sector-card:hover,
-  .sector-card:focus-visible {
+  .sector-card:focus-visible,
+  .sector-card.is-selected {
     z-index: 3;
     transform: translateY(-4px);
     border-color: rgba(8, 123, 80, .42);
     box-shadow: 0 13px 30px rgba(20, 75, 49, .14);
-    outline: none;
+  }
+
+  .sector-card.is-selected,
+  .sector-card:active {
+    border-color: #009574;
+    box-shadow: inset 3px 0 0 #009574, 0 10px 24px rgba(20, 75, 49, .12);
+  }
+
+  .sector-card:active {
+    transform: translateY(-1px);
+  }
+
+  .sector-card:focus-visible {
+    outline: 2px solid var(--sector-green);
+    outline-offset: 3px;
   }
 
   .sector-icon {
@@ -389,16 +507,26 @@ const rightSectors = sectors.filter((sector) => sector.side === "right");
 
   .sector-title {
     color: #18251f;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 800;
     line-height: 1.35;
   }
 
-  .sector-title > span { margin-right: 3px; color: var(--sector-green); }
+  .sector-title > span {
+    margin-right: 3px;
+    color: var(--sector-green);
+    transition: color .2s ease;
+  }
+
+  .sector-card.is-selected .sector-title > span,
+  .sector-card:active .sector-title > span,
+  .sector-card:focus-visible .sector-title > span {
+    color: #ed1c24;
+  }
 
   .sector-description {
     color: #65716b;
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.45;
   }
 
@@ -410,26 +538,113 @@ const rightSectors = sectors.filter((sector) => sector.side === "right");
   }
 
   .sector-card:hover .sector-arrow,
-  .sector-card:focus-visible .sector-arrow { transform: translate(3px, -3px); }
+  .sector-card:focus-visible .sector-arrow,
+  .sector-card.is-selected .sector-arrow { transform: translate(3px, -3px); }
 
   .sectors-map {
     position: relative;
     z-index: 1;
     display: flex;
+    grid-column: 2;
+    grid-row: 1 / 5;
     min-width: 0;
     align-items: center;
     justify-content: center;
+    padding: 8px 4px;
+  }
+
+  .sectors-map-frame {
+    position: relative;
+    width: 100%;
   }
 
   .sectors-map img {
     display: block;
-    width: 112%;
-    max-width: none;
+    width: 100%;
+    max-width: 100%;
     height: auto;
     object-fit: contain;
     filter: drop-shadow(0 17px 22px rgba(26, 55, 40, .12));
     opacity: 0;
   }
+
+  .sectors-map-overlay {
+    display: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .sector-markers {
+    display: none;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .sector-marker {
+    position: absolute;
+    left: var(--marker-x);
+    top: var(--marker-y);
+    z-index: 2;
+    display: grid;
+    width: clamp(28px, 7.4vw, 36px);
+    height: clamp(28px, 7.4vw, 36px);
+    place-items: center;
+    padding: 0;
+    border: 1.5px solid rgba(0, 149, 116, .55);
+    border-radius: 50%;
+    color: #172d29;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(23, 45, 41, .16);
+    font: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .02em;
+    line-height: 1;
+    cursor: pointer;
+    pointer-events: auto;
+    transform: translate(-50%, -50%);
+    transition: transform .2s ease, border-color .2s ease, color .2s ease, background .2s ease, box-shadow .2s ease;
+  }
+
+  .sector-marker:hover,
+  .sector-marker:focus-visible,
+  .sector-marker.is-selected {
+    color: #ed1c24;
+    border-color: #ed1c24;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(237, 28, 36, .16), 0 6px 14px rgba(23, 45, 41, .16);
+    transform: translate(-50%, -50%) scale(1.06);
+  }
+
+  .sector-marker:focus-visible {
+    outline: 2px solid #009574;
+    outline-offset: 3px;
+  }
+
+  .sector-marker:active {
+    transform: translate(-50%, -50%) scale(1.02);
+  }
+
+  .sectors-section:not(.is-visible) .sector-marker {
+    opacity: 0;
+  }
+
+  .sectors-section.is-visible .sector-marker {
+    animation: marker-pin-arrive .4s ease backwards;
+  }
+
+  .sector-marker[data-sector="energy"] { animation-delay: .06s; }
+  .sector-marker[data-sector="ports"] { animation-delay: .12s; }
+  .sector-marker[data-sector="transport"] { animation-delay: .18s; }
+  .sector-marker[data-sector="public"] { animation-delay: .24s; }
+  .sector-marker[data-sector="hospitality"] { animation-delay: .30s; }
+  .sector-marker[data-sector="tertiary"] { animation-delay: .36s; }
+  .sector-marker[data-sector="airports"] { animation-delay: .42s; }
 
   .sectors-section.is-visible .sectors-map img {
     animation: map-arrive .9s cubic-bezier(.2, .7, .2, 1) both;
@@ -442,7 +657,7 @@ const rightSectors = sectors.filter((sector) => sector.side === "right");
     padding: 7px 10px;
     border: 1px solid rgba(8, 123, 80, .14);
     border-radius: 3px;
-    color: #087b50;
+    color: #009574;
     background: rgba(255, 255, 255, .88);
     font-size: 8px;
     font-weight: 800;
@@ -459,7 +674,7 @@ const rightSectors = sectors.filter((sector) => sector.side === "right");
     min-height: 49px;
     padding: 0 25px;
     border: 1px solid var(--sector-green);
-    border-radius: 5px;
+    border-radius: 3px;
     color: #fff;
     background: var(--sector-green);
     font-size: 13px;
@@ -470,57 +685,290 @@ const rightSectors = sectors.filter((sector) => sector.side === "right");
 
   .sectors-cta:hover { gap: 24px; transform: translateY(-2px); background: #056440; }
 
+  /* Highlight the route and marker belonging to the active sector card. */
+  .sectors-stage:has(.sector-card[data-sector="industry"]:hover) .connection--industry,
+  .sectors-stage:has(.sector-card[data-sector="industry"]:focus-visible) .connection--industry,
+  .sectors-stage:has(.sector-card[data-sector="industry"]:active) .connection--industry,
+  .sectors-stage[data-active-sector="industry"] .connection--industry,
+  .sectors-stage:has(.sector-card[data-sector="industry"]:hover) .map-stem--industry,
+  .sectors-stage:has(.sector-card[data-sector="industry"]:focus-visible) .map-stem--industry,
+  .sectors-stage:has(.sector-card[data-sector="industry"]:active) .map-stem--industry,
+  .sectors-stage[data-active-sector="industry"] .map-stem--industry,
+  .sectors-stage:has(.sector-card[data-sector="energy"]:hover) .connection--energy,
+  .sectors-stage:has(.sector-card[data-sector="energy"]:focus-visible) .connection--energy,
+  .sectors-stage:has(.sector-card[data-sector="energy"]:active) .connection--energy,
+  .sectors-stage[data-active-sector="energy"] .connection--energy,
+  .sectors-stage:has(.sector-card[data-sector="energy"]:hover) .map-stem--energy,
+  .sectors-stage:has(.sector-card[data-sector="energy"]:focus-visible) .map-stem--energy,
+  .sectors-stage:has(.sector-card[data-sector="energy"]:active) .map-stem--energy,
+  .sectors-stage[data-active-sector="energy"] .map-stem--energy,
+  .sectors-stage:has(.sector-card[data-sector="ports"]:hover) .connection--ports,
+  .sectors-stage:has(.sector-card[data-sector="ports"]:focus-visible) .connection--ports,
+  .sectors-stage:has(.sector-card[data-sector="ports"]:active) .connection--ports,
+  .sectors-stage[data-active-sector="ports"] .connection--ports,
+  .sectors-stage:has(.sector-card[data-sector="ports"]:hover) .map-stem--ports,
+  .sectors-stage:has(.sector-card[data-sector="ports"]:focus-visible) .map-stem--ports,
+  .sectors-stage:has(.sector-card[data-sector="ports"]:active) .map-stem--ports,
+  .sectors-stage[data-active-sector="ports"] .map-stem--ports,
+  .sectors-stage:has(.sector-card[data-sector="transport"]:hover) .connection--transport,
+  .sectors-stage:has(.sector-card[data-sector="transport"]:focus-visible) .connection--transport,
+  .sectors-stage:has(.sector-card[data-sector="transport"]:active) .connection--transport,
+  .sectors-stage[data-active-sector="transport"] .connection--transport,
+  .sectors-stage:has(.sector-card[data-sector="transport"]:hover) .map-stem--transport,
+  .sectors-stage:has(.sector-card[data-sector="transport"]:focus-visible) .map-stem--transport,
+  .sectors-stage:has(.sector-card[data-sector="transport"]:active) .map-stem--transport,
+  .sectors-stage[data-active-sector="transport"] .map-stem--transport,
+  .sectors-stage:has(.sector-card[data-sector="public"]:hover) .connection--public,
+  .sectors-stage:has(.sector-card[data-sector="public"]:focus-visible) .connection--public,
+  .sectors-stage:has(.sector-card[data-sector="public"]:active) .connection--public,
+  .sectors-stage[data-active-sector="public"] .connection--public,
+  .sectors-stage:has(.sector-card[data-sector="public"]:hover) .map-stem--public,
+  .sectors-stage:has(.sector-card[data-sector="public"]:focus-visible) .map-stem--public,
+  .sectors-stage:has(.sector-card[data-sector="public"]:active) .map-stem--public,
+  .sectors-stage[data-active-sector="public"] .map-stem--public,
+  .sectors-stage:has(.sector-card[data-sector="hospitality"]:hover) .connection--hospitality,
+  .sectors-stage:has(.sector-card[data-sector="hospitality"]:focus-visible) .connection--hospitality,
+  .sectors-stage:has(.sector-card[data-sector="hospitality"]:active) .connection--hospitality,
+  .sectors-stage[data-active-sector="hospitality"] .connection--hospitality,
+  .sectors-stage:has(.sector-card[data-sector="hospitality"]:hover) .map-stem--hospitality,
+  .sectors-stage:has(.sector-card[data-sector="hospitality"]:focus-visible) .map-stem--hospitality,
+  .sectors-stage:has(.sector-card[data-sector="hospitality"]:active) .map-stem--hospitality,
+  .sectors-stage[data-active-sector="hospitality"] .map-stem--hospitality,
+  .sectors-stage:has(.sector-card[data-sector="tertiary"]:hover) .connection--tertiary,
+  .sectors-stage:has(.sector-card[data-sector="tertiary"]:focus-visible) .connection--tertiary,
+  .sectors-stage:has(.sector-card[data-sector="tertiary"]:active) .connection--tertiary,
+  .sectors-stage[data-active-sector="tertiary"] .connection--tertiary,
+  .sectors-stage:has(.sector-card[data-sector="tertiary"]:hover) .map-stem--tertiary,
+  .sectors-stage:has(.sector-card[data-sector="tertiary"]:focus-visible) .map-stem--tertiary,
+  .sectors-stage:has(.sector-card[data-sector="tertiary"]:active) .map-stem--tertiary,
+  .sectors-stage[data-active-sector="tertiary"] .map-stem--tertiary,
+  .sectors-stage:has(.sector-card[data-sector="airports"]:hover) .connection--airports,
+  .sectors-stage:has(.sector-card[data-sector="airports"]:focus-visible) .connection--airports,
+  .sectors-stage:has(.sector-card[data-sector="airports"]:active) .connection--airports,
+  .sectors-stage[data-active-sector="airports"] .connection--airports,
+  .sectors-stage:has(.sector-card[data-sector="airports"]:hover) .map-stem--airports,
+  .sectors-stage:has(.sector-card[data-sector="airports"]:focus-visible) .map-stem--airports,
+  .sectors-stage:has(.sector-card[data-sector="airports"]:active) .map-stem--airports,
+  .sectors-stage[data-active-sector="airports"] .map-stem--airports {
+    stroke: #ed1c24;
+    stroke-width: 3.2;
+  }
+
+  .sectors-stage[data-active-sector="industry"] .map-stem--industry,
+  .sectors-stage[data-active-sector="energy"] .map-stem--energy,
+  .sectors-stage[data-active-sector="ports"] .map-stem--ports,
+  .sectors-stage[data-active-sector="transport"] .map-stem--transport,
+  .sectors-stage[data-active-sector="public"] .map-stem--public,
+  .sectors-stage[data-active-sector="hospitality"] .map-stem--hospitality,
+  .sectors-stage[data-active-sector="tertiary"] .map-stem--tertiary,
+  .sectors-stage[data-active-sector="airports"] .map-stem--airports {
+    stroke-width: 6;
+  }
+
+  .sectors-stage:has(.sector-card[data-sector="industry"]:hover) .dot--industry,
+  .sectors-stage:has(.sector-card[data-sector="industry"]:focus-visible) .dot--industry,
+  .sectors-stage:has(.sector-card[data-sector="industry"]:active) .dot--industry,
+  .sectors-stage[data-active-sector="industry"] .dot--industry,
+  .sectors-stage:has(.sector-card[data-sector="industry"]:hover) .map-dot--industry,
+  .sectors-stage:has(.sector-card[data-sector="industry"]:focus-visible) .map-dot--industry,
+  .sectors-stage:has(.sector-card[data-sector="industry"]:active) .map-dot--industry,
+  .sectors-stage[data-active-sector="industry"] .map-dot--industry,
+  .sectors-stage:has(.sector-card[data-sector="energy"]:hover) .dot--energy,
+  .sectors-stage:has(.sector-card[data-sector="energy"]:focus-visible) .dot--energy,
+  .sectors-stage:has(.sector-card[data-sector="energy"]:active) .dot--energy,
+  .sectors-stage[data-active-sector="energy"] .dot--energy,
+  .sectors-stage:has(.sector-card[data-sector="energy"]:hover) .map-dot--energy,
+  .sectors-stage:has(.sector-card[data-sector="energy"]:focus-visible) .map-dot--energy,
+  .sectors-stage:has(.sector-card[data-sector="energy"]:active) .map-dot--energy,
+  .sectors-stage[data-active-sector="energy"] .map-dot--energy,
+  .sectors-stage:has(.sector-card[data-sector="ports"]:hover) .dot--ports,
+  .sectors-stage:has(.sector-card[data-sector="ports"]:focus-visible) .dot--ports,
+  .sectors-stage:has(.sector-card[data-sector="ports"]:active) .dot--ports,
+  .sectors-stage[data-active-sector="ports"] .dot--ports,
+  .sectors-stage:has(.sector-card[data-sector="ports"]:hover) .map-dot--ports,
+  .sectors-stage:has(.sector-card[data-sector="ports"]:focus-visible) .map-dot--ports,
+  .sectors-stage:has(.sector-card[data-sector="ports"]:active) .map-dot--ports,
+  .sectors-stage[data-active-sector="ports"] .map-dot--ports,
+  .sectors-stage:has(.sector-card[data-sector="transport"]:hover) .dot--transport,
+  .sectors-stage:has(.sector-card[data-sector="transport"]:focus-visible) .dot--transport,
+  .sectors-stage:has(.sector-card[data-sector="transport"]:active) .dot--transport,
+  .sectors-stage[data-active-sector="transport"] .dot--transport,
+  .sectors-stage:has(.sector-card[data-sector="transport"]:hover) .map-dot--transport,
+  .sectors-stage:has(.sector-card[data-sector="transport"]:focus-visible) .map-dot--transport,
+  .sectors-stage:has(.sector-card[data-sector="transport"]:active) .map-dot--transport,
+  .sectors-stage[data-active-sector="transport"] .map-dot--transport,
+  .sectors-stage:has(.sector-card[data-sector="public"]:hover) .dot--public,
+  .sectors-stage:has(.sector-card[data-sector="public"]:focus-visible) .dot--public,
+  .sectors-stage:has(.sector-card[data-sector="public"]:active) .dot--public,
+  .sectors-stage[data-active-sector="public"] .dot--public,
+  .sectors-stage:has(.sector-card[data-sector="public"]:hover) .map-dot--public,
+  .sectors-stage:has(.sector-card[data-sector="public"]:focus-visible) .map-dot--public,
+  .sectors-stage:has(.sector-card[data-sector="public"]:active) .map-dot--public,
+  .sectors-stage[data-active-sector="public"] .map-dot--public,
+  .sectors-stage:has(.sector-card[data-sector="hospitality"]:hover) .dot--hospitality,
+  .sectors-stage:has(.sector-card[data-sector="hospitality"]:focus-visible) .dot--hospitality,
+  .sectors-stage:has(.sector-card[data-sector="hospitality"]:active) .dot--hospitality,
+  .sectors-stage[data-active-sector="hospitality"] .dot--hospitality,
+  .sectors-stage:has(.sector-card[data-sector="hospitality"]:hover) .map-dot--hospitality,
+  .sectors-stage:has(.sector-card[data-sector="hospitality"]:focus-visible) .map-dot--hospitality,
+  .sectors-stage:has(.sector-card[data-sector="hospitality"]:active) .map-dot--hospitality,
+  .sectors-stage[data-active-sector="hospitality"] .map-dot--hospitality,
+  .sectors-stage:has(.sector-card[data-sector="tertiary"]:hover) .dot--tertiary,
+  .sectors-stage:has(.sector-card[data-sector="tertiary"]:focus-visible) .dot--tertiary,
+  .sectors-stage:has(.sector-card[data-sector="tertiary"]:active) .dot--tertiary,
+  .sectors-stage[data-active-sector="tertiary"] .dot--tertiary,
+  .sectors-stage:has(.sector-card[data-sector="tertiary"]:hover) .map-dot--tertiary,
+  .sectors-stage:has(.sector-card[data-sector="tertiary"]:focus-visible) .map-dot--tertiary,
+  .sectors-stage:has(.sector-card[data-sector="tertiary"]:active) .map-dot--tertiary,
+  .sectors-stage[data-active-sector="tertiary"] .map-dot--tertiary,
+  .sectors-stage:has(.sector-card[data-sector="airports"]:hover) .dot--airports,
+  .sectors-stage:has(.sector-card[data-sector="airports"]:focus-visible) .dot--airports,
+  .sectors-stage:has(.sector-card[data-sector="airports"]:active) .dot--airports,
+  .sectors-stage[data-active-sector="airports"] .dot--airports,
+  .sectors-stage:has(.sector-card[data-sector="airports"]:hover) .map-dot--airports,
+  .sectors-stage:has(.sector-card[data-sector="airports"]:focus-visible) .map-dot--airports,
+  .sectors-stage:has(.sector-card[data-sector="airports"]:active) .map-dot--airports,
+  .sectors-stage[data-active-sector="airports"] .map-dot--airports {
+    fill: #ed1c24;
+    animation: none;
+    transform: scale(1.18);
+  }
+
+  .sectors-stage[data-active-sector="industry"] .map-anchor--industry,
+  .sectors-stage[data-active-sector="energy"] .map-anchor--energy,
+  .sectors-stage[data-active-sector="ports"] .map-anchor--ports,
+  .sectors-stage[data-active-sector="transport"] .map-anchor--transport,
+  .sectors-stage[data-active-sector="public"] .map-anchor--public,
+  .sectors-stage[data-active-sector="hospitality"] .map-anchor--hospitality,
+  .sectors-stage[data-active-sector="tertiary"] .map-anchor--tertiary,
+  .sectors-stage[data-active-sector="airports"] .map-anchor--airports {
+    stroke: #ed1c24;
+    transform: scale(1.15);
+  }
+
   @keyframes draw-connection { to { stroke-dashoffset: 0; } }
   @keyframes map-arrive { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
   @keyframes marker-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.28); } }
+  @keyframes marker-arrive { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: scale(1); } }
+  @keyframes marker-pin-arrive {
+    from { opacity: 0; transform: translate(-50%, -50%) scale(.7); }
+    to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  }
+  @keyframes card-arrive { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-  @media (max-width: 1120px) {
+  @media (width < 1181px) {
     .sectors-connections { display: none; }
-    .sectors-container { width: min(100% - 40px, 980px); }
-    .sectors-stage { grid-template-columns: minmax(210px, 1fr) minmax(300px, 1.35fr) minmax(210px, 1fr); gap: 12px; }
-    .sector-card { gap: 10px; min-height: 88px; padding: 11px; }
-    .sector-icon { flex-basis: 43px; width: 43px; height: 43px; font-size: 9px; }
-    .sector-title { font-size: 11px; }
-    .sector-description { font-size: 10px; }
-    .sectors-map img { width: 125%; }
+    .sectors-heading { margin-bottom: 28px; }
+    .sectors-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      min-height: 0;
+    }
+    .sectors-map {
+      order: 0;
+      width: 100%;
+      padding: 8px 12px 4px;
+    }
+    .sectors-map-frame {
+      width: min(100%, 620px);
+    }
+    .sectors-map img {
+      width: 100%;
+      max-width: 620px;
+      height: auto;
+    }
+    .sectors-map-overlay { display: none; }
+    .sector-markers { display: block; }
+    .sectors-list {
+      display: grid;
+      order: 1;
+      width: 100%;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: 1fr;
+      gap: 14px;
+    }
+    .sector-card,
+    .sector-card[data-side="left"],
+    .sector-card[data-side="right"],
+    .sector-card[data-sector="industry"],
+    .sector-card[data-sector="energy"],
+    .sector-card[data-sector="ports"],
+    .sector-card[data-sector="transport"],
+    .sector-card[data-sector="public"],
+    .sector-card[data-sector="hospitality"],
+    .sector-card[data-sector="tertiary"],
+    .sector-card[data-sector="airports"] {
+      grid-column: auto;
+      grid-row: auto;
+      min-height: 96px;
+      height: 100%;
+    }
+    .sector-title { font-size: 14px; }
+    .sector-description { font-size: 13px; }
     .map-caption { display: none; }
+    .sectors-cta-wrap { margin-top: 28px; }
   }
 
-  @media (max-width: 820px) {
-    .sectors-section { padding: 72px 0; }
-    .sectors-container { width: min(100% - 36px, 680px); }
-    .sectors-heading { margin-bottom: 25px; }
-    .sectors-heading h2 { letter-spacing: -1px; }
-    .sectors-heading p { font-size: 13px; }
-    .sectors-stage { display: flex; flex-direction: column; gap: 20px; min-height: 0; }
-    .sectors-connections { display: none; }
-    .sectors-map { order: 0; width: 100%; }
-    .sectors-map img { width: 100%; max-width: 620px; }
-    .sectors-list { display: grid; width: 100%; height: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; padding: 0; }
-    .sectors-list--left { order: 1; }
-    .sectors-list--right { order: 2; }
-    .sector-card { min-height: 90px; align-items: flex-start; padding: 12px; }
-    .sector-icon { flex-basis: 39px; width: 39px; height: 39px; border-radius: 7px; font-size: 8px; }
-    .sector-arrow { display: none; }
-    .sector-title { font-size: 11px; }
-    .sector-description { font-size: 10px; }
-    .sectors-cta-wrap { margin-top: 25px; }
-  }
-
-  @media (max-width: 520px) {
-    .sectors-container { width: calc(100% - 30px); }
-    .sectors-eyebrow { font-size: 9px; letter-spacing: 1.5px; }
-    .sectors-heading h2 { font-size: 29px; }
-    .sectors-list { grid-template-columns: 1fr; gap: 9px; }
-    .sector-card { min-height: 76px; align-items: center; }
-    .sector-icon { flex-basis: 43px; width: 43px; height: 43px; font-size: 9px; }
-    .sector-title { font-size: 12px; }
-    .sector-description { font-size: 11px; }
+  @media (width < 641px) {
+    .sectors-section { padding: 64px 0; }
+    .sectors-heading { margin-bottom: 22px; }
+    .sectors-heading p { font-size: 14px; }
+    .sectors-stage { gap: 18px; }
+    .sectors-map { padding: 4px 8px 0; }
+    .sectors-map-frame { width: 100%; }
+    .sectors-map img { max-width: 100%; }
+    .sector-marker {
+      width: clamp(26px, 8.2vw, 32px);
+      height: clamp(26px, 8.2vw, 32px);
+      font-size: 10px;
+    }
+    .sectors-list {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .sector-card {
+      min-height: 84px;
+      padding: 14px 14px;
+      align-items: center;
+    }
+    .sector-title { font-size: 14px; }
+    .sector-description { font-size: 13px; line-height: 1.45; }
     .sector-arrow { display: block; }
   }
 
+  @media (hover: none) {
+    .sector-card:hover {
+      transform: none;
+      border-color: #e8eeea;
+      box-shadow: 0 6px 18px rgba(23, 45, 41, .05);
+    }
+
+    .sector-card:hover .sector-arrow { transform: none; }
+
+    .sector-card.is-selected,
+    .sector-card:active,
+    .sector-card:focus-visible {
+      transform: translateY(-2px);
+      border-color: #009574;
+      box-shadow: inset 3px 0 0 #009574, 0 10px 24px rgba(20, 75, 49, .12);
+    }
+
+    .sector-card.is-selected .sector-arrow,
+    .sector-card:active .sector-arrow,
+    .sector-card:focus-visible .sector-arrow { transform: translate(3px, -3px); }
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    .connection, .connection-dot, .sectors-map img { animation: none !important; stroke-dashoffset: 0; opacity: 1; }
-    .sector-card, .sector-arrow, .sectors-cta { transition: none; }
+    .connection,
+    .map-stem,
+    .connection-dot,
+    .map-dot,
+    .map-anchor,
+    .sectors-map img,
+    .sector-card,
+    .sector-marker { animation: none !important; stroke-dashoffset: 0; opacity: 1; }
+    .sector-marker { transform: translate(-50%, -50%); }
+    .sector-card, .sector-arrow, .sectors-cta, .connection, .map-stem, .connection-dot, .map-dot, .map-anchor, .sector-title > span, .sector-marker { transition: none; }
   }
 </style>

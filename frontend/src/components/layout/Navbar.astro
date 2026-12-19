@@ -393,9 +393,9 @@ const getLanguageHref = (locale: string) => {
 </script>
 <style>
   .site-header {
-    --header-height: 88px;
-    --green: #008b69;
-    --dark: #102f27;
+    --header-height: 84px;
+    --green: #009574;
+    --dark: #172d29;
     --text: #273a34;
     position: fixed;
     inset: 0 0 auto;
@@ -412,18 +412,16 @@ const getLanguageHref = (locale: string) => {
     box-shadow: none;
   }
   .site-header.scrolled {
-    background: rgba(255, 255, 255, 0.97);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border-bottom-color: #e9eeeb;
-    box-shadow: 0 5px 25px rgba(10, 40, 30, 0.07);
+    background: #fff;
+    border-bottom-color: #e5eae7;
+    box-shadow: 0 4px 18px rgba(23, 45, 41, 0.06);
   }
   .nav-inner {
-    width: 100%;
+    width: min(calc(100% - var(--page-padding, 24px) * 2), 1280px);
     max-width: none;
     min-height: var(--header-height);
-    padding-inline: clamp(24px, 5vw, 85px);
-    margin: 0;
+    padding-inline: 0;
+    margin-inline: auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -811,7 +809,7 @@ const getLanguageHref = (locale: string) => {
   }
   .mobile-menu { display: none; }
   @media (max-width: 1250px) {
-    .nav-inner { padding-inline: 24px; gap: 18px; }
+    .nav-inner { gap: 18px; }
     .brand img { width: 135px; }
     .desktop-nav { gap: 13px; }
     .nav-link { font-size: 12px; }
@@ -819,17 +817,10 @@ const getLanguageHref = (locale: string) => {
     .mega-menu-grid { gap: 18px; }
     .mega-domain { padding-right: 13px; }
   }
-  @media (max-width: 1050px) {
-    .desktop-nav { gap: 10px; }
-    .brand img { width: 120px; }
-    .nav-link { font-size: 11px; }
-    .nav-contact { padding: 11px 10px; font-size: 10px; }
-  }
-  @media (max-width: 900px) {
+  @media (max-width: 1100px) {
     .site-header { --header-height: 76px; }
     .nav-inner {
       min-height: var(--header-height);
-      padding-inline: 22px;
     }
     .desktop-nav,
     .nav-contact,
@@ -991,8 +982,7 @@ const getLanguageHref = (locale: string) => {
     .mobile-nav .mobile-contact:hover { color: #fff; background: #006e53; }
   }
   @media (max-width: 600px) {
-    .nav-inner { padding-inline: 18px; }
-    .brand img { width: 135px; }
+    .brand img { width: 128px; }
     .mobile-sector-links { grid-template-columns: 1fr; }
   }
   /* =========================================
@@ -1233,7 +1223,7 @@ const getLanguageHref = (locale: string) => {
     .sector-groups { gap: 10px; }
     .sector-group { padding: 11px; }
   }
-  @media (max-width: 900px) {
+  @media (max-width: 1100px) {
     .solutions-menu-content { display: block; }
     .sectors-category { padding: 28px 0 0; margin-top: 30px; border-left: 0; border-top: 1px solid #e8eeea; }
   }
@@ -1265,16 +1255,31 @@ const getLanguageHref = (locale: string) => {
     right: 0;
     width: auto;
   }
-  @media (min-width: 901px) and (max-width: 1100px) {
-    .expertise-menu-layout {
-      grid-template-columns: minmax(0, 40%) minmax(0, 60%);
-      column-gap: 0;
-    }
-    .expertise-submenu,
-    .expertise-hover-hint {
-      left: calc(40% - 2px);
-      right: 0;
-      width: auto;
-    }
+  .nav-link:focus-visible,
+  .nav-contact:focus-visible,
+  .language-switcher > summary:focus-visible,
+  .mobile-menu > summary:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 3px;
+  }
+
+  [dir="rtl"] .nav-link::after {
+    left: auto;
+    right: 0;
+  }
+
+  [dir="rtl"] .language-dropdown {
+    right: auto;
+    left: 0;
+  }
+
+  [dir="rtl"] .mobile-nav {
+    right: auto;
+    left: 0;
+  }
+
+  [dir="rtl"] .expertise-item-trigger > svg,
+  [dir="rtl"] .dropdown-trigger svg {
+    transform: scaleX(-1);
   }
 </style>

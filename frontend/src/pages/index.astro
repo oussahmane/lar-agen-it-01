@@ -15,19 +15,14 @@ import Projects from "../components/sections/Projects.astro";
 import Statistics from "../components/sections/Statistics.astro";
 import ValueProposition from "../components/sections/ValueProposition.astro";
 
-
 import SectorsTimeline from "../components/sections/SectorsTimeline.astro";
-
 import ExpertiseGrid from "../components/sections/ExpertiseGrid.astro";
-
-
 import PartnersCarousel from "../components/sections/PartnersCarousel.astro";
-
 import SectorsMap from "../components/sections/SectorsMap.astro";
-
-
 import EventsNews from "../components/sections/EventsNews.astro";
----
+
+// AI Chatbot
+import Chatbot from "../components/chatbot/Chatbot.astro";---
 
 <MainLayout
   title="Accueil"
@@ -38,22 +33,17 @@ import EventsNews from "../components/sections/EventsNews.astro";
 
   <main>
     <Hero />
-    <!-- <AboutIntro /> -->
     <PartnersCarousel />
     <Statistics />
     <ValueProposition />
-    <!-- <Services /> -->
-	  <!-- <Projects /> -->
     <ExpertiseGrid />
-    <!-- Place after the Expertise section -->
     <SectorsMap />
-    <!-- <SectorsTimeline /> -->
-    <!-- <Partners /> -->
-
-    <!-- <WhyDzit /> -->
     <EventsNews />
     <ContactCTA />
   </main>
 
   <Footer />
+
+  <!-- DZ IT AI Assistant -->
+  <Chatbot />
 </MainLayout>

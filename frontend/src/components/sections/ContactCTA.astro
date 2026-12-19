@@ -51,13 +51,13 @@
   .contact-cta {
     position: relative;
     overflow: hidden;
-    background: #eaf5f1;
-    padding-block: 100px 30px;
+    background: #e8f5f1;
+    padding-block: var(--section-space, 88px) clamp(48px, 5vw, 72px);
   }
 
   .cta-container {
     position: relative;
-    min-height: 380px;
+    min-height: 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -88,10 +88,10 @@
   .cta-content h2 {
     margin: 23px 0;
     color: #172d29;
-    font-size: clamp(40px, 5vw, 65px);
-    line-height: 1.1;
-    letter-spacing: -2.5px;
-    font-weight: 800;
+    font-size: var(--heading-size, clamp(1.75rem, 1.2rem + 1.8vw, 2.75rem));
+    line-height: 1.18;
+    letter-spacing: -0.03em;
+    font-weight: 750;
   }
 
   .cta-content h2 span {
@@ -102,16 +102,18 @@
   .cta-content p {
     max-width: 530px;
     color: #68716e;
-    font-size: 14px;
-    line-height: 1.9;
+    font-size: 15px;
+    line-height: 1.75;
   }
 
   .cta-button {
     display: inline-flex;
     align-items: center;
-    gap: 35px;
+    gap: 12px;
+    min-height: 48px;
     margin-top: 25px;
-    padding: 17px 23px;
+    padding: 0 22px;
+    border-radius: 3px;
     background: #009574;
     color: white;
     font-size: 13px;
@@ -218,12 +220,15 @@
 
   @media (max-width: 600px) {
     .contact-cta {
-      padding-block: 75px 25px;
+      padding-block: 64px 48px;
     }
 
     .cta-content h2 {
-      font-size: 43px;
-      letter-spacing: -1.8px;
+      font-size: clamp(1.75rem, 7vw, 2.25rem);
+    }
+
+    .cta-button {
+      width: 100%;
     }
 
     .cta-decoration {

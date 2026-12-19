@@ -1,4 +1,5 @@
 ---
+
 const steps = [
   {
     title: "CONCEVOIR",
@@ -71,6 +72,12 @@ const advantages = [
 ];
 ---
 
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,500,0,0"
+/>
+
+
 <section class="value-section" id="value-proposition">
   <div class="value-container">
 
@@ -104,91 +111,52 @@ const advantages = [
       </div> -->
     </header>
 
-    <!-- HORIZONTAL TIMELINE -->
+    <!-- PROCESS -->
     <div class="process" data-process>
-      <div class="process-rail">
-
-        <!-- CONTINUOUS TRACK -->
-        <div class="process-line" aria-hidden="true">
-          <span class="process-fill"></span>
-        </div>
-
-        <!-- STAGES -->
-        <ol class="process-grid">
-          {steps.map((step, index) => (
-            <li class="process-step" style={`--index: ${index}`}>
-              <span class="step-node" aria-hidden="true"></span>
-
-              <div class="step-card" data-reveal="up">
-                <div class="step-body">
-                  <div class="step-icon" aria-hidden="true">
-                    {index === 0 && (
-                      <svg viewBox="0 0 48 48" fill="none">
-                        <path d="M8 37L37 8M25 8h12v12" />
-                        <path d="M10 13h10M10 13v10M28 38h10M38 28v10" />
-                        <path d="M14 34l-3 3M34 14l3-3" />
-                        <circle cx="24" cy="24" r="5" />
-                      </svg>
-                    )}
-                    {index === 1 && (
-                      <svg viewBox="0 0 48 48" fill="none">
-                        <rect x="5" y="7" width="13" height="13" rx="2" />
-                        <rect x="30" y="7" width="13" height="13" rx="2" />
-                        <rect x="17.5" y="29" width="13" height="13" rx="2" />
-                        <path d="M18 13.5h12M36.5 20v4.5h-12M11.5 20v4.5h12" />
-                      </svg>
-                    )}
-                    {index === 2 && (
-                      <svg viewBox="0 0 48 48" fill="none">
-                        <path d="M24 5l15 6v11c0 9-6.4 16.2-15 21-8.6-4.8-15-12-15-21V11l15-6Z" />
-                        <path d="m17 24 5 5 10-11" />
-                      </svg>
-                    )}
-                    {index === 3 && (
-                      <svg viewBox="0 0 48 48" fill="none">
-                        <path d="M8 26v-3a16 16 0 0 1 32 0v3" />
-                        <rect x="6" y="23" width="8" height="13" rx="3" />
-                        <rect x="34" y="23" width="8" height="13" rx="3" />
-                        <path d="M38 36c-2 4-6 6-12 6h-4" />
-                        <rect x="17" y="39" width="7" height="4" rx="2" />
-                      </svg>
-                    )}
-                  </div>
-                  <span class="step-number">
-                    {String(index + 1).padStart(2, "0")}
+      <ol class="process-grid">
+        {steps.map((step, index) => (
+          <li class="process-step" style={`--index: ${index}`}>
+            <article
+              class="step-card"
+              data-reveal="up"
+              style={`--index: ${index}`}
+            >
+              <div class="step-body">
+                <div class="step-icon" aria-hidden="true">
+                  <span class="material-symbols-outlined">
+                    {["architecture", "hub", "verified_user", "support_agent"][index]}
                   </span>
-
-                  <h3>{step.title}</h3>
-
-                  <p class="step-description">
-                    {step.description}
-                  </p>
-
-                  <div class="card-divider"></div>
-
-                  {/* <span class="services-label">
-                    DOMAINES D'INTERVENTION
-                  </span>
-
-                  <ul>
-                    {step.services.map((service) => (
-                      <li>
-                        <span class="service-bullet"></span>
-                        {service}
-                      </li>
-                    ))}
-                  </ul> */}
                 </div>
-              </div>
-            </li>
-          ))}
-        </ol>
 
-      </div>
+                <span class="step-number">
+                  {String(index + 1).padStart(2, "0")} / 04
+                </span>
+
+                <h3>{step.title}</h3>
+
+                <p class="step-description">{step.description}</p>
+
+                <div class="card-divider"></div>
+
+                <span class="services-label">NOS DOMAINES D'INTERVENTION</span>
+
+                <ul>
+                  {step.services.map((service) => (
+                    <li>
+                      <span class="service-bullet" aria-hidden="true"></span>
+                      <span>{service}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          </li>
+        ))}
+      </ol>
     </div>
 
     <!-- DIFFERENTIATORS -->
-    <!-- <div class="advantages">
+    <div class="advantages">
       <div class="advantages-heading" data-reveal="up">
         <span class="eyebrow">
           <span class="eyebrow-line"></span>
@@ -218,7 +186,7 @@ const advantages = [
           </article>
         ))}
       </div>
-    </div> -->
+    </div>
 
   </div>
 </section>
@@ -240,14 +208,14 @@ const advantages = [
     --surface: #f5f7f6;
 
     position: relative;
-    padding: 105px 24px 90px;
+    padding: var(--section-space, 88px) var(--page-padding, 24px);
     overflow: hidden;
     background: #fff;
   }
 
   .value-container {
     width: 100%;
-    max-width: 1400px;
+    max-width: var(--page-width, 1280px);
     margin: 0 auto;
   }
 
@@ -260,7 +228,7 @@ const advantages = [
     justify-content: space-between;
     align-items: flex-end;
     gap: 60px;
-    margin-bottom: 65px;
+    margin-bottom: 40px;
   }
 
   .value-heading {
@@ -284,11 +252,11 @@ const advantages = [
   }
 
   .value-heading h2 {
-    margin: 22px 0 17px;
-    color: var(--ink);
-    font-size: clamp(36px, 5vw, 62px);
-    line-height: 1.08;
-    letter-spacing: -2.5px;
+    margin: 16px 0 14px;
+    color: #172d29;
+    font-size: var(--heading-size, clamp(1.75rem, 1.2rem + 1.8vw, 2.75rem));
+    line-height: 1.18;
+    letter-spacing: -0.03em;
     font-weight: 750;
   }
 
@@ -341,17 +309,8 @@ const advantages = [
   ========================================= */
 
   .process {
-    --gap: 28px;
-    --col: calc((100% - var(--gap) * 3) / 4);
-    --node-y: 50%;
-    --node-size: 14px;
-    --card-gap: 38px;
+    --gap: 16px;
     --fill-duration: 1600ms;
-
-    position: relative;
-  }
-
-  .process-rail {
     position: relative;
   }
 
@@ -360,134 +319,23 @@ const advantages = [
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--gap);
-    height: 820px;
     padding: 0;
     margin: 0;
     list-style: none;
   }
 
-  /* --- continuous line --- */
-
-  .process-line {
-    position: absolute;
-    top: var(--node-y);
-    right: calc(var(--col) / 2);
-    left: calc(var(--col) / 2);
-    z-index: 1;
-    height: 2px;
-    border-radius: 2px;
-    background: var(--line);
-    pointer-events: none;
-  }
-
-  .process-fill {
-    display: block;
-    width: 100%;
-    height: 100%;
-    border-radius: 2px;
-    background: linear-gradient(90deg, var(--green-dark), var(--green));
-    transform: scaleX(1);
-    transform-origin: left center;
-    transition: transform var(--fill-duration) cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  /* no JS: the track stays complete and readable */
-  .value-section.motion-ready .process-fill {
-    transform: scaleX(0);
-  }
-
-  .process.is-visible .process-fill {
-    transform: scaleX(1);
-  }
-
-  /* =========================================
-     TIMELINE STAGES
-  ========================================= */
-
-  /* Each stage occupies the full timeline height. */
   .process-step {
-    position: relative;
-    display: block;
     min-width: 0;
     height: 100%;
   }
 
-  /* Short connector between the centre rail and each card. */
-  .process-step::before {
-    content: "";
-    position: absolute;
-    left: 50%;
-    z-index: 0;
-    width: 1px;
-    height: var(--card-gap);
-    background: var(--line);
-    transform: translateX(-50%);
-  }
-
-  /* 01 and 03 sit above the rail; 02 and 04 below it. */
-  .process-step:nth-child(odd)::before {
-    top: calc(50% - var(--card-gap));
-  }
-
-  .process-step:nth-child(even)::before {
-    top: 50%;
-  }
-
-  /* --- node marker, centred on the track --- */
-
-  .step-node {
-    position: absolute;
-    top: var(--node-y);
-    left: 50%;
-    z-index: 2;
-    box-sizing: border-box;
-    width: var(--node-size);
-    height: var(--node-size);
-    border: 2px solid var(--green);
-    border-radius: 50%;
-    background: var(--green);
-    box-shadow: 0 0 0 5px rgba(0, 149, 116, 0.1);
-    transform: translate(-50%, -50%);
-    transition:
-      background-color 420ms ease,
-      border-color 420ms ease,
-      box-shadow 420ms ease,
-      transform 420ms ease;
-  }
-
-  /* JS ready: nodes rest dormant until the fill reaches them */
-  .value-section.motion-ready .step-node {
-    border-color: #ccd5d2;
-    background: #fff;
-    box-shadow: 0 0 0 0 rgba(0, 149, 116, 0);
-  }
-
-  .value-section.motion-ready .step-node.is-active {
-    border-color: var(--green);
-    background: var(--green);
-    box-shadow: 0 0 0 6px rgba(0, 149, 116, 0.13);
-    transform: translate(-50%, -50%) scale(1.12);
-  }
-
-  /* Alternate cards around the central timeline rail. */
   .step-card {
-    position: absolute;
-    z-index: 2;
-    right: 0;
-    left: 0;
-    width: 100%;
-  }
-
-  .process-step:nth-child(odd) .step-card {
-    bottom: calc(50% + var(--card-gap));
-  }
-
-  .process-step:nth-child(even) .step-card {
-    top: calc(50% + var(--card-gap));
+    height: 100%;
   }
 
   .step-body {
-    padding: 22px 24px 26px;
+    height: 100%;
+    padding: 22px 22px 24px;
     border: 1px solid var(--line);
     background: #fff;
     transition:
@@ -498,10 +346,10 @@ const advantages = [
   }
 
   .step-body:hover {
-    transform: translateY(-4px);
+    transform: translateY(-3px);
     border-color: #cde2db;
     background: #fcfdfd;
-    box-shadow: 0 16px 40px rgba(20, 45, 40, 0.07);
+    box-shadow: 0 10px 24px rgba(20, 45, 40, 0.06);
   }
 
   .step-icon {
@@ -511,7 +359,7 @@ const advantages = [
     height: 46px;
     margin-bottom: 18px;
     border: 1px solid #dcebe6;
-    border-radius: 10px;
+    border-radius: 4px;
     background: #f3f8f6;
     color: var(--green);
     transition:
@@ -521,13 +369,15 @@ const advantages = [
       transform 300ms ease;
   }
 
-  .step-icon svg {
-    width: 25px;
-    height: 25px;
-    stroke: currentColor;
-    stroke-width: 1.7;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+  .step-icon .material-symbols-outlined {
+    font-size: 27px;
+    font-weight: 500;
+    line-height: 1;
+    font-variation-settings:
+      "FILL" 0,
+      "wght" 500,
+      "GRAD" 0,
+      "opsz" 24;
   }
 
   .step-body:hover .step-icon {
@@ -561,11 +411,10 @@ const advantages = [
   }
 
   .step-description {
-    min-height: 88px;
     margin: 0;
     color: var(--muted);
-    font-size: 12px;
-    line-height: 1.85;
+    font-size: 13px;
+    line-height: 1.7;
   }
 
   .card-divider {
@@ -598,7 +447,7 @@ const advantages = [
     align-items: flex-start;
     gap: 9px;
     color: #4f5b66;
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.55;
   }
 
@@ -735,26 +584,8 @@ const advantages = [
   ========================================= */
 
   @media (max-width: 1100px) {
-    .process {
-      --gap: 24px;
-
-      overflow-x: auto;
-      overflow-y: hidden;
-      padding-bottom: 10px;
-      scroll-snap-type: x proximity;
-      scrollbar-width: thin;
-    }
-
-    .process-rail {
-      min-width: 980px;
-    }
-
-    .process-step {
-      scroll-snap-align: center;
-    }
-
-    .step-description {
-      min-height: 75px;
+    .process-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .advantages {
@@ -763,7 +594,7 @@ const advantages = [
     }
 
     .advantages-grid {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 
@@ -775,132 +606,32 @@ const advantages = [
 
   @media (max-width: 760px) {
     .value-section {
-      padding: 75px 20px;
+      padding: 64px var(--page-padding, 20px);
     }
 
     .value-header {
       flex-direction: column;
       align-items: flex-start;
       gap: 25px;
-      margin-bottom: 40px;
+      margin-bottom: 28px;
     }
 
     .value-heading h2 {
-      font-size: clamp(34px, 8vw, 48px);
-      letter-spacing: -1.5px;
+      font-size: clamp(1.75rem, 7vw, 2.25rem);
+      letter-spacing: -0.03em;
     }
 
     .value-heading > p {
-      font-size: 13px;
+      font-size: 14px;
     }
 
     .header-aside {
       width: 100%;
     }
 
-    .process {
-      --gap: 0;
-      --node-y: 26px;
-      --node-size: 13px;
-      --card-gap: 0px;
-      --rail-x: 9px;
-
-      overflow: visible;
-      padding-bottom: 0;
-      scroll-snap-type: none;
-    }
-
-    .process-rail {
-      min-width: 0;
-    }
-
     .process-grid {
       grid-template-columns: 1fr;
-      gap: 0;
-      min-height: 0;
-      height: auto;
-    }
-
-    /* the single horizontal track is replaced by segments */
-    .process-line {
-      display: none;
-    }
-
-    .process-step {
-      position: relative;
-      height: auto;
-      padding: 0 0 22px 40px;
-      scroll-snap-align: none;
-    }
-
-    .process-step:last-child {
-      padding-bottom: 0;
-    }
-
-    /* segment: from this node down to the next node */
-    .process-step::before {
-      top: var(--node-y);
-      bottom: calc(var(--node-y) * -1);
-      left: var(--rail-x);
-      width: 2px;
-      height: auto;
-      background: var(--line);
-      transform: translateX(-50%);
-    }
-
-    /* Override desktop odd/even connector placement on mobile. */
-    .process-step:nth-child(odd)::before,
-    .process-step:nth-child(even)::before {
-      top: var(--node-y);
-    }
-
-    /* the progressing part of each segment */
-    .process-step::after {
-      content: "";
-      position: absolute;
-      top: var(--node-y);
-      bottom: calc(var(--node-y) * -1);
-      left: var(--rail-x);
-      z-index: 1;
-      width: 2px;
-      height: auto;
-      background: var(--green);
-      transform: translateX(-50%) scaleY(1);
-      transform-origin: center top;
-      transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
-      transition-delay: calc(var(--index) * 260ms);
-    }
-
-    .value-section.motion-ready .process-step::after {
-      transform: translateX(-50%) scaleY(0);
-    }
-
-    .process.is-visible .process-step::after {
-      transform: translateX(-50%) scaleY(1);
-    }
-
-    .process-step:last-child::before,
-    .process-step:last-child::after {
-      display: none;
-    }
-
-    .step-node {
-      left: var(--rail-x);
-    }
-
-    .step-card {
-      position: relative;
-      top: auto;
-      right: auto;
-      bottom: auto;
-      left: auto;
-      margin-top: 0;
-    }
-
-    .process-step:nth-child(odd) .step-card,
-    .process-step:nth-child(even) .step-card {
-      top: auto;
-      bottom: auto;
+      gap: 14px;
     }
 
     .step-body {
@@ -954,21 +685,8 @@ const advantages = [
   }
 
   @media (max-width: 420px) {
-    .value-section {
-      padding: 60px 16px;
-    }
-
     .value-heading h2 {
-      font-size: 34px;
-    }
-
-    .process {
-      --node-y: 24px;
-      --rail-x: 8px;
-    }
-
-    .process-step {
-      padding-left: 32px;
+      font-size: 1.75rem;
     }
 
     .step-body {
@@ -1007,18 +725,6 @@ const advantages = [
       scroll-behavior: auto !important;
     }
 
-    /* restore the centring transforms the reset above strips */
-    .process-step::before {
-      transform: translateX(-50%) !important;
-    }
-
-    .process-step::after {
-      transform: translateX(-50%) scaleY(1) !important;
-    }
-
-    .step-node {
-      transform: translate(-50%, -50%) !important;
-    }
   }
 </style>
 

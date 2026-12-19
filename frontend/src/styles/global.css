@@ -1,8 +1,5 @@
 @import "tailwindcss";
 
-
-@import "tailwindcss";
-
 /* =========================================
    DZ IT — DESIGN SYSTEM
 ========================================= */
@@ -24,10 +21,10 @@
 
   --font-sans: "Manrope", "Noto Sans Arabic", sans-serif;
 
-  --radius-card: 1rem;
-  --radius-button: 0.5rem;
+  --radius-card: 4px;
+  --radius-button: 3px;
 
-  --shadow-card: 0 8px 30px rgb(23 45 41 / 5%);
+  --shadow-card: 0 8px 24px rgb(23 45 41 / 6%);
 }
 
 /* =========================================
@@ -38,9 +35,13 @@
   color-scheme: light;
 
   --page-width: 1280px;
-  --page-padding: 24px;
+  --page-padding: clamp(16px, 4vw, 32px);
 
-  --transition-base: 250ms ease;
+  --section-space: clamp(64px, 7.5vw, 104px);
+  --heading-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.75rem);
+  --lead-size: clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem);
+
+  --transition-base: 220ms ease;
 }
 
 /* =========================================
@@ -54,11 +55,13 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 100px;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
   min-width: 320px;
+  overflow-x: clip;
   background: var(--color-dzit-background);
   color: var(--color-dzit-ink);
   font-family: var(--font-sans);
@@ -70,7 +73,8 @@ body {
 body,
 button,
 input,
-textarea {
+textarea,
+select {
   font-family: var(--font-sans);
 }
 
@@ -98,6 +102,11 @@ img {
   background: var(--color-dzit-green);
 }
 
+:focus-visible {
+  outline: 2px solid var(--color-dzit-green);
+  outline-offset: 3px;
+}
+
 /* =========================================
    GLOBAL UTILITIES
 ========================================= */
@@ -111,7 +120,7 @@ img {
 }
 
 .section-padding {
-  padding-block: 100px;
+  padding-block: var(--section-space);
 }
 
 .text-balance {
@@ -122,6 +131,71 @@ img {
   color: var(--color-dzit-green);
 }
 
+.dz-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-dzit-green);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.dz-eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  flex-shrink: 0;
+  background: var(--color-dzit-red);
+}
+
+.dz-heading {
+  margin: 16px 0 0;
+  color: var(--color-dzit-ink);
+  font-size: var(--heading-size);
+  font-weight: 750;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.dz-lead {
+  max-width: 42rem;
+  margin: 16px 0 0;
+  color: var(--color-dzit-muted);
+  font-size: var(--lead-size);
+  line-height: 1.75;
+}
+
+.dz-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid var(--color-dzit-green);
+  border-radius: var(--radius-button);
+  background: var(--color-dzit-green);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    background var(--transition-base),
+    border-color var(--transition-base),
+    color var(--transition-base);
+}
+
+.dz-btn:hover {
+  background: var(--color-dzit-green-dark);
+  border-color: var(--color-dzit-green-dark);
+  color: #fff;
+}
+
 /* =========================================
    RESPONSIVE
 ========================================= */
@@ -130,10 +204,16 @@ img {
   :root {
     --page-padding: 20px;
   }
+}
 
-  .section-padding {
-    padding-block: 64px;
+@media (max-width: 430px) {
+  :root {
+    --page-padding: 16px;
   }
+}
+
+[dir="rtl"] .dz-eyebrow {
+  letter-spacing: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
