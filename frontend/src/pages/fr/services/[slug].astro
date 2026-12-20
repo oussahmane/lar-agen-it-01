@@ -2,22 +2,18 @@
 import MainLayout from "../../../layouts/MainLayout.astro";
 import Navbar from "../../../components/layout/Navbar.astro";
 import Footer from "../../../components/layout/Footer.astro";
+import { fetchLaravelServices } from "../../../lib/api/services";
+import type { LaravelService } from "../../../types/service";
 
 export async function getStaticPaths() {
-  const apiBaseUrl = import.meta.env.API_BASE_URL;
-
-  if (!apiBaseUrl) {
-    throw new Error("API_BASE_URL is not configured.");
-  }
-
-  const response = await fetch(`${apiBaseUrl}/services?locale=fr`);
+  const response = await fetchLaravelServices("fr");
 
   if (!response.ok) {
     throw new Error(`Services API error: ${response.status}`);
   }
 
   const result = await response.json();
-  const backendServices = result.data;
+  const backendServices = result.data as LaravelService[];
 
   if (!Array.isArray(backendServices) || backendServices.length === 0) {
     throw new Error("No services returned by Laravel API.");

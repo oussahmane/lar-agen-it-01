@@ -1,0 +1,405 @@
+---
+import {
+  companyContact,
+  getMailtoUrl,
+  getMapsEmbedUrl,
+  getMapsOpenUrl,
+  getTelUrl,
+  getWhatsAppUrl,
+  isConfigured,
+} from "../../data/contact";
+import { getDirection, type Locale } from "../../i18n/config";
+import { contactPageCopy } from "../../i18n/contact";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const copy = contactPageCopy[lang];
+const rtl = getDirection(lang) === "rtl";
+const mailto = getMailtoUrl();
+const mapsEmbedUrl = getMapsEmbedUrl(lang);
+const mapsOpenUrl = getMapsOpenUrl();
+const whatsappUrl = getWhatsAppUrl(copy.whatsappMessage);
+const primaryPhone = companyContact.phones[0];
+const primaryTel = primaryPhone ? getTelUrl(primaryPhone) : "";
+const addressText = companyContact.address.lines.filter(Boolean).join(", ");
+---
+
+<section
+  class="contact-details"
+  id="contact-details"
+  lang={lang}
+  dir={rtl ? "rtl" : "ltr"}
+  aria-labelledby="contact-details-title"
+>
+  <div class="contact-details__inner">
+    <header class="contact-details__header">
+      <span class="contact-details__eyebrow">{copy.detailsEyebrow}</span>
+      <h2 id="contact-details-title">{copy.detailsTitle}</h2>
+      <p>{copy.detailsIntro}</p>
+    </header>
+
+    <div class="contact-details__layout">
+      <div class="contact-details__list">
+        <article class="contact-details__item">
+          <span class="contact-details__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <rect x="3" y="5" width="18" height="14" rx="1.5"></rect>
+              <path d="m4 7 8 6 8-6"></path>
+            </svg>
+          </span>
+          <div>
+            <h3>{copy.emailLabel}</h3>
+            {mailto ? (
+              <a href={mailto}>{companyContact.email}</a>
+            ) : (
+              <p class="contact-details__placeholder">{copy.placeholder}</p>
+            )}
+          </div>
+        </article>
+
+        <article class="contact-details__item">
+          <span class="contact-details__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M7 3h3l1.5 4-2 1.5a12 12 0 0 0 6 6L17 13l4 1.5V18a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"></path>
+            </svg>
+          </span>
+          <div>
+            <h3>{copy.phoneLabel}</h3>
+            {companyContact.phones.length > 0 ? (
+              <ul class="contact-details__phones">
+                {companyContact.phones.map((phone) => {
+                  const href = getTelUrl(phone);
+                  return (
+                    <li>
+                      {href ? (
+                        <a href={href} dir="ltr">{phone.display}</a>
+                      ) : (
+                        <span dir="ltr">{phone.display}</span>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : (
+              <p class="contact-details__placeholder">{copy.placeholder}</p>
+            )}
+          </div>
+        </article>
+
+        <article class="contact-details__item">
+          <span class="contact-details__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M5 19.5 6.2 16A8 8 0 1 1 12 20a8.3 8.3 0 0 1-3.4-.7L5 19.5Z"></path>
+              <path d="M9 10.5c.4 1.6 1.9 3.1 3.5 3.5"></path>
+            </svg>
+          </span>
+          <div>
+            <h3>{copy.whatsappLabel}</h3>
+            {whatsappUrl ? (
+              <>
+                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" dir="ltr">
+                  {companyContact.whatsapp.display || companyContact.whatsapp.e164}
+                </a>
+                <a class="contact-details__action" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                  {copy.whatsappAction}
+                </a>
+              </>
+            ) : (
+              <p class="contact-details__placeholder">{copy.placeholder}</p>
+            )}
+          </div>
+        </article>
+
+        <article class="contact-details__item">
+          <span class="contact-details__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z"></path>
+              <circle cx="12" cy="10" r="2.2"></circle>
+            </svg>
+          </span>
+          <div>
+            <h3>{copy.addressLabel}</h3>
+            {isConfigured(addressText) ? (
+              <>
+                <address>
+                  {companyContact.address.lines.map((line) => (
+                    <span>{line}</span>
+                  ))}
+                </address>
+                {mapsOpenUrl && (
+                  <a class="contact-details__action" href={mapsOpenUrl} target="_blank" rel="noopener noreferrer">
+                    {copy.openAddress}
+                  </a>
+                )}
+              </>
+            ) : (
+              <p class="contact-details__placeholder">{copy.placeholder}</p>
+            )}
+          </div>
+        </article>
+      </div>
+
+      <div class="contact-details__map">
+        {mapsEmbedUrl ? (
+          <iframe
+            src={mapsEmbedUrl}
+            title={copy.mapTitle}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        ) : (
+          <div class="contact-details__map-placeholder" role="status">
+            <p>{copy.mapPlaceholder}</p>
+          </div>
+        )}
+
+        {mapsOpenUrl ? (
+          <a class="contact-details__map-link" href={mapsOpenUrl} target="_blank" rel="noopener noreferrer">
+            {copy.openMaps}
+          </a>
+        ) : (
+          <p class="contact-details__placeholder">{copy.openMaps} — {copy.placeholder}</p>
+        )}
+      </div>
+    </div>
+  </div>
+
+  <nav class="contact-details__mobile-actions" aria-label={copy.mobileActionsLabel}>
+    {primaryTel ? (
+      <a href={primaryTel}>{copy.callAction}</a>
+    ) : (
+      <span>{copy.callAction} — {copy.placeholder}</span>
+    )}
+    {whatsappUrl ? (
+      <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">{copy.whatsappAction}</a>
+    ) : (
+      <span>{copy.whatsappAction} — {copy.placeholder}</span>
+    )}
+  </nav>
+</section>
+
+<style>
+  .contact-details {
+    padding: 72px var(--page-padding, 24px) 96px;
+    background: #fff;
+    color: #172d29;
+  }
+
+  .contact-details__inner {
+    width: 100%;
+    max-width: var(--page-width, 1280px);
+    margin: 0 auto;
+  }
+
+  .contact-details__header {
+    max-width: 640px;
+    margin-bottom: 36px;
+  }
+
+  .contact-details__eyebrow {
+    display: inline-block;
+    color: #009574;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+  }
+
+  .contact-details__header h2 {
+    margin: 12px 0 10px;
+    color: #172d29;
+    font-size: clamp(1.6rem, 1.2rem + 1.2vw, 2.2rem);
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+
+  .contact-details__header p {
+    margin: 0;
+    color: #68716e;
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  .contact-details__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 40px;
+    align-items: start;
+  }
+
+  .contact-details__list {
+    display: grid;
+    gap: 0;
+    border-top: 1px solid #e5eae7;
+  }
+
+  .contact-details__item {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid #e5eae7;
+  }
+
+  .contact-details__icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    color: #009574;
+    border: 1px solid #d7e8e2;
+    background: #f5f7f6;
+  }
+
+  .contact-details__icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .contact-details__item h3 {
+    margin: 0 0 6px;
+    color: #172d29;
+    font-size: 14px;
+    font-weight: 750;
+  }
+
+  .contact-details__item a,
+  .contact-details__item span,
+  .contact-details__item address {
+    color: #3d4a47;
+    font-size: 15px;
+    line-height: 1.6;
+    text-decoration: none;
+  }
+
+  .contact-details__item a:hover,
+  .contact-details__item a:focus-visible {
+    color: #007a60;
+    text-decoration: underline;
+  }
+
+  .contact-details__item address {
+    display: grid;
+    font-style: normal;
+  }
+
+  .contact-details__phones {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .contact-details__action,
+  .contact-details__map-link {
+    display: inline-flex;
+    margin-top: 8px;
+    color: #009574;
+    font-size: 13px;
+    font-weight: 750;
+    text-decoration: none;
+  }
+
+  .contact-details__action:hover,
+  .contact-details__map-link:hover,
+  .contact-details__action:focus-visible,
+  .contact-details__map-link:focus-visible {
+    color: #007a60;
+    text-decoration: underline;
+  }
+
+  .contact-details__placeholder {
+    margin: 0;
+    color: #818485;
+    font-size: 14px;
+  }
+
+  .contact-details__map iframe,
+  .contact-details__map-placeholder {
+    display: block;
+    width: 100%;
+    min-height: 360px;
+    border: 1px solid #e5eae7;
+    background: #f5f7f6;
+  }
+
+  .contact-details__map-placeholder {
+    display: grid;
+    place-items: center;
+    padding: 32px;
+    text-align: center;
+  }
+
+  .contact-details__map-placeholder p {
+    max-width: 360px;
+    margin: 0;
+    color: #68716e;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .contact-details__mobile-actions {
+    display: none;
+  }
+
+  @media (max-width: 900px) {
+    .contact-details__layout {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .contact-details__map iframe,
+    .contact-details__map-placeholder {
+      min-height: 300px;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .contact-details {
+      padding: 56px var(--page-padding, 20px) 108px;
+    }
+
+    .contact-details__mobile-actions {
+      position: sticky;
+      bottom: 0;
+      z-index: 20;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 28px calc(var(--page-padding, 20px) * -1) -108px;
+      padding: 12px var(--page-padding, 20px) calc(12px + env(safe-area-inset-bottom));
+      border-top: 1px solid #e5eae7;
+      background: #fff;
+    }
+
+    .contact-details__mobile-actions a,
+    .contact-details__mobile-actions span {
+      display: grid;
+      place-items: center;
+      min-height: 46px;
+      padding: 10px 12px;
+      border: 1px solid #009574;
+      color: #009574;
+      font-size: 13px;
+      font-weight: 750;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .contact-details__mobile-actions a:last-child,
+    .contact-details__mobile-actions span:last-child {
+      background: #009574;
+      color: #fff;
+    }
+
+    .contact-details__mobile-actions span {
+      border-color: #d5ddda;
+      color: #818485;
+      background: #f5f7f6;
+    }
+  }
+</style>

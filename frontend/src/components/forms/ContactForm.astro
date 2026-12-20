@@ -1,6 +1,8 @@
 
 ---
-const contactEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? "";
+import { getContactEndpoint } from "../../lib/api/config";
+
+const contactEndpoint = getContactEndpoint();
 ---
 
 <section class="contact-section">

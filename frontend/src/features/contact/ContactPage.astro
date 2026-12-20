@@ -1,0 +1,27 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+import Navbar from "../../components/layout/Navbar.astro";
+import Footer from "../../components/layout/Footer.astro";
+import ContactForm from "../../components/forms/ContactForm.astro";
+import ContactDetails from "./ContactDetails.astro";
+import type { Locale } from "../../i18n/config";
+import { contactPageCopy } from "../../i18n/contact";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const copy = contactPageCopy[lang];
+---
+
+<MainLayout title={copy.title} description={copy.description} lang={lang}>
+  <Navbar />
+
+  <main>
+    <ContactForm />
+    <ContactDetails lang={lang} />
+  </main>
+
+  <Footer />
+</MainLayout>

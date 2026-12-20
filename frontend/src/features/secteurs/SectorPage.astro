@@ -1,7 +1,7 @@
 ---
-import MainLayout from "../../../layouts/MainLayout.astro";
-import Navbar from "../../layout/Navbar.astro";
-import Footer from "../../layout/Footer.astro";
+import MainLayout from "../../layouts/MainLayout.astro";
+import Navbar from "../../components/layout/Navbar.astro";
+import Footer from "../../components/layout/Footer.astro";
 import AdminSecPub from "./AdminSecPub.astro";
 import Aeroports from "./Aeroports.astro";
 import EnergOilGas from "./EnergOilGas.astro";
@@ -10,7 +10,9 @@ import Industrie from "./Industrie.astro";
 import LieuxPubTert from "./LieuxPubTert.astro";
 import PortLogis from "./PortLogis.astro";
 import Transport from "./Transport.astro";
-import { sectors, type SectorLocale } from "../../../data/sectors";
+import { sectors, type SectorLocale } from "../../data/sectors";
+import { getDirection } from "../../i18n/config";
+import { sectorPageLabels } from "../../i18n/labels";
 
 const components = {
   "administration-services-publics": AdminSecPub,
@@ -26,7 +28,8 @@ const components = {
 const { lang, slug } = Astro.props as { lang: SectorLocale; slug: string };
 const copy = sectors[slug]?.[lang];
 const Visual = components[slug as keyof typeof components];
-const rtl = lang === "ar";
+const rtl = getDirection(lang) === "rtl";
+const labels = sectorPageLabels[lang];
 const contactPath = lang === "fr" ? "/fr/contact" : "/fr/contact";
 const switchPaths = {
   fr: `/fr/secteurs/${slug}`,
@@ -41,9 +44,9 @@ const switchPaths = {
       <section class="sector-copy">
         <div class="copy-inner">
           <nav class="breadcrumb">
-            <a href={`/${lang}`}>{lang === "fr" ? "Accueil" : lang === "en" ? "Home" : "الرئيسية"}</a>
+            <a href={`/${lang}`}>{labels.home}</a>
             <span>/</span>
-            {lang === "fr" ? "Secteurs" : lang === "en" ? "Sectors" : "القطاعات"}
+            {labels.sectors}
           </nav>
           <p class="eyebrow">{copy.eyebrow}</p>
           <p class="overline">{copy.name}</p>

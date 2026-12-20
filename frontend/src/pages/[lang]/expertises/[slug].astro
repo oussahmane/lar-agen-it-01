@@ -3,10 +3,11 @@ import MainLayout from "../../../layouts/MainLayout.astro";
 import { expertises, categories, type Locale } from "../../../data/expertises";
 import Navbar from "../../../components/layout/Navbar.astro";
 import Footer from "../../../components/layout/Footer.astro";
+import { getDirection, locales } from "../../../i18n/config";
+import { expertisePageLabels } from "../../../i18n/labels";
 
 export function getStaticPaths() {
-  const langs = ["fr", "en", "ar"] as const;
-  return langs.flatMap((lang) =>
+  return locales.flatMap((lang) =>
     Object.entries(expertises).map(([slug, expertise]) => ({
       params: { lang, slug },
       props: { expertise },
@@ -19,19 +20,16 @@ const locale = lang as Locale;
 const { expertise } = Astro.props;
 const content = expertise[locale];
 const category = categories[locale][expertise.category];
-const rtl = locale === "ar";
-const homeLabel = { fr: "Accueil", en: "Home", ar: "الرئيسية" }[locale];
-const expertiseLabel = { fr: "Expertises", en: "Expertise", ar: "خبراتنا" }[locale];
-const capabilitiesLabel = { fr: "Nos capacités", en: "Our capabilities", ar: "قدراتنا" }[locale];
-const applicationsLabel = { fr: "Domaines d'application", en: "Application areas", ar: "مجالات التطبيق" }[locale];
-const overviewLabel = { fr: "Aperçu", en: "Overview", ar: "نظرة عامة" }[locale];
-const contactLabel = { fr: "Contactez-nous", en: "Contact us", ar: "اتصلوا بنا" }[locale];
-const ctaTitle = {
-  fr: "Construisons une solution adaptée à vos besoins.",
-  en: "Let's build a solution around your needs.",
-  ar: "لنبنِ حلاً يناسب احتياجاتكم.",
-}[locale];
-const switchPaths = ["fr", "en", "ar"].map((l) => ({ lang: l, href: `/${l}/expertises/${slug}` }));
+const rtl = getDirection(locale) === "rtl";
+const labels = expertisePageLabels[locale];
+const homeLabel = labels.home;
+const expertiseLabel = labels.expertise;
+const capabilitiesLabel = labels.capabilities;
+const applicationsLabel = labels.applications;
+const overviewLabel = labels.overview;
+const contactLabel = labels.contact;
+const ctaTitle = labels.ctaTitle;
+const switchPaths = locales.map((l) => ({ lang: l, href: `/${l}/expertises/${slug}` }));
 ---
 <MainLayout title={`${content.title} | DZ IT`} description={content.description}>
   <Navbar />
@@ -56,7 +54,7 @@ const switchPaths = ["fr", "en", "ar"].map((l) => ({ lang: l, href: `/${l}/exper
     <section class="feature-section">
       <div class="content-section inner">
         <p class="section-label"><span>02</span>{capabilitiesLabel}</p>
-        <h2>{locale === "fr" ? "Une approche complète, de l'étude à l'intégration." : locale === "en" ? "A complete approach, from design to integration." : "نهج متكامل من الدراسة إلى التنفيذ."}</h2>
+        <h2>{labels.approachTitle}</h2>
         <div class="feature-grid">
           {content.features.map((feature, i) => (
             <article class="feature-card"><span>{String(i + 1).padStart(2, "0")}</span><i></i><h3>{feature}</h3></article>
@@ -67,7 +65,7 @@ const switchPaths = ["fr", "en", "ar"].map((l) => ({ lang: l, href: `/${l}/exper
 
     <section class="content-section applications">
       <p class="section-label"><span>03</span>{applicationsLabel}</p>
-      <div><h2>{locale === "fr" ? "Des solutions adaptées à vos environnements." : locale === "en" ? "Solutions adapted to your environments." : "حلول تتكيف مع بيئاتكم."}</h2>
+      <div><h2>{labels.environmentsTitle}</h2>
         <ul>{content.uses.map((use) => <li>{use}</li>)}</ul>
       </div>
     </section>

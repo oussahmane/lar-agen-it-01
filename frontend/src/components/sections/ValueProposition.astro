@@ -111,48 +111,56 @@ const advantages = [
       </div> -->
     </header>
 
-    <!-- PROCESS -->
+    <!-- HORIZONTAL TIMELINE -->
     <div class="process" data-process>
-      <ol class="process-grid">
-        {steps.map((step, index) => (
-          <li class="process-step" style={`--index: ${index}`}>
-            <article
-              class="step-card"
-              data-reveal="up"
-              style={`--index: ${index}`}
-            >
-              <div class="step-body">
-                <div class="step-icon" aria-hidden="true">
-                  <span class="material-symbols-outlined">
-                    {["architecture", "hub", "verified_user", "support_agent"][index]}
+      <div class="process-rail">
+        <div class="process-line" aria-hidden="true">
+          <span class="process-fill"></span>
+        </div>
+
+        <ol class="process-grid">
+          {steps.map((step, index) => (
+            <li class="process-step" style={`--index: ${index}`}>
+              <span class="step-node" aria-hidden="true"></span>
+
+              <article
+                class="step-card"
+                data-reveal="up"
+                style={`--index: ${index}`}
+              >
+                <div class="step-body">
+                  <div class="step-icon" aria-hidden="true">
+                    <span class="material-symbols-outlined">
+                      {["architecture", "hub", "verified_user", "support_agent"][index]}
+                    </span>
+                  </div>
+
+                  <span class="step-number">
+                    {String(index + 1).padStart(2, "0")} / 04
                   </span>
+
+                  <h3>{step.title}</h3>
+
+                  <p class="step-description">{step.description}</p>
+
+                  <div class="card-divider"></div>
+
+                  <span class="services-label">NOS DOMAINES D'INTERVENTION</span>
+
+                  <ul>
+                    {step.services.map((service) => (
+                      <li>
+                        <span class="service-bullet" aria-hidden="true"></span>
+                        <span>{service}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-
-                <span class="step-number">
-                  {String(index + 1).padStart(2, "0")} / 04
-                </span>
-
-                <h3>{step.title}</h3>
-
-                <p class="step-description">{step.description}</p>
-
-                <div class="card-divider"></div>
-
-                <span class="services-label">NOS DOMAINES D'INTERVENTION</span>
-
-                <ul>
-                  {step.services.map((service) => (
-                    <li>
-                      <span class="service-bullet" aria-hidden="true"></span>
-                      <span>{service}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </article>
-          </li>
-        ))}
-      </ol>
+              </article>
+            </li>
+          ))}
+        </ol>
+      </div>
     </div>
 
     <!-- DIFFERENTIATORS -->
@@ -310,7 +318,15 @@ const advantages = [
 
   .process {
     --gap: 16px;
+    --col: calc((100% - var(--gap) * 3) / 4);
+    --node-y: 50%;
+    --node-size: 14px;
+    --card-gap: 34px;
     --fill-duration: 1600ms;
+    position: relative;
+  }
+
+  .process-rail {
     position: relative;
   }
 
@@ -319,22 +335,119 @@ const advantages = [
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--gap);
+    height: 1060px;
     padding: 0;
     margin: 0;
     list-style: none;
   }
 
+  .process-line {
+    position: absolute;
+    top: var(--node-y);
+    right: calc(var(--col) / 2);
+    left: calc(var(--col) / 2);
+    z-index: 1;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--line);
+    pointer-events: none;
+  }
+
+  .process-fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--green-dark), var(--green));
+    transform: scaleX(1);
+    transform-origin: left center;
+    transition: transform var(--fill-duration) cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .value-section.motion-ready .process-fill {
+    transform: scaleX(0);
+  }
+
+  .process.is-visible .process-fill {
+    transform: scaleX(1);
+  }
+
   .process-step {
+    position: relative;
     min-width: 0;
     height: 100%;
   }
 
+  .process-step::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    z-index: 0;
+    width: 1px;
+    height: var(--card-gap);
+    background: var(--line);
+    transform: translateX(-50%);
+  }
+
+  .process-step:nth-child(odd)::before {
+    top: calc(50% - var(--card-gap));
+  }
+
+  .process-step:nth-child(even)::before {
+    top: 50%;
+  }
+
+  .step-node {
+    position: absolute;
+    top: var(--node-y);
+    left: 50%;
+    z-index: 2;
+    box-sizing: border-box;
+    width: var(--node-size);
+    height: var(--node-size);
+    border: 2px solid var(--green);
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 0 5px rgba(0, 149, 116, 0.1);
+    transform: translate(-50%, -50%);
+    transition:
+      background-color 420ms ease,
+      border-color 420ms ease,
+      box-shadow 420ms ease,
+      transform 420ms ease;
+  }
+
+  .value-section.motion-ready .step-node {
+    border-color: #ccd5d2;
+    background: #fff;
+    box-shadow: 0 0 0 0 rgba(0, 149, 116, 0);
+  }
+
+  .value-section.motion-ready .step-node.is-active {
+    border-color: var(--green);
+    background: var(--green);
+    box-shadow: 0 0 0 6px rgba(0, 149, 116, 0.13);
+    transform: translate(-50%, -50%) scale(1.12);
+  }
+
   .step-card {
-    height: 100%;
+    position: absolute;
+    z-index: 2;
+    right: 0;
+    left: 0;
+    width: 100%;
+  }
+
+  .process-step:nth-child(odd) .step-card {
+    bottom: calc(50% + var(--card-gap));
+  }
+
+  .process-step:nth-child(even) .step-card {
+    top: calc(50% + var(--card-gap));
   }
 
   .step-body {
-    height: 100%;
+    min-height: 476px;
     padding: 22px 22px 24px;
     border: 1px solid var(--line);
     background: #fff;
@@ -584,8 +697,21 @@ const advantages = [
   ========================================= */
 
   @media (max-width: 1100px) {
-    .process-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .process {
+      --gap: 20px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding-bottom: 10px;
+      scroll-snap-type: x proximity;
+      scrollbar-width: thin;
+    }
+
+    .process-rail {
+      min-width: 1080px;
+    }
+
+    .process-step {
+      scroll-snap-align: center;
     }
 
     .advantages {
@@ -629,12 +755,98 @@ const advantages = [
       width: 100%;
     }
 
+    .process {
+      --gap: 0;
+      --node-y: 26px;
+      --node-size: 13px;
+      --card-gap: 0px;
+      --rail-x: 9px;
+      overflow: visible;
+      padding-bottom: 0;
+      scroll-snap-type: none;
+    }
+
+    .process-rail {
+      min-width: 0;
+    }
+
     .process-grid {
       grid-template-columns: 1fr;
-      gap: 14px;
+      gap: 0;
+      height: auto;
+    }
+
+    .process-line {
+      display: none;
+    }
+
+    .process-step {
+      height: auto;
+      padding: 0 0 22px 40px;
+      scroll-snap-align: none;
+    }
+
+    .process-step:last-child {
+      padding-bottom: 0;
+    }
+
+    .process-step::before,
+    .process-step:nth-child(odd)::before,
+    .process-step:nth-child(even)::before {
+      top: var(--node-y);
+      bottom: calc(var(--node-y) * -1);
+      left: var(--rail-x);
+      width: 2px;
+      height: auto;
+      background: var(--line);
+      transform: translateX(-50%);
+    }
+
+    .process-step::after {
+      content: "";
+      position: absolute;
+      top: var(--node-y);
+      bottom: calc(var(--node-y) * -1);
+      left: var(--rail-x);
+      z-index: 1;
+      width: 2px;
+      height: auto;
+      background: var(--green);
+      transform: translateX(-50%) scaleY(1);
+      transform-origin: center top;
+      transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: calc(var(--index) * 260ms);
+    }
+
+    .value-section.motion-ready .process-step::after {
+      transform: translateX(-50%) scaleY(0);
+    }
+
+    .process.is-visible .process-step::after {
+      transform: translateX(-50%) scaleY(1);
+    }
+
+    .process-step:last-child::before,
+    .process-step:last-child::after {
+      display: none;
+    }
+
+    .step-node {
+      left: var(--rail-x);
+    }
+
+    .step-card,
+    .process-step:nth-child(odd) .step-card,
+    .process-step:nth-child(even) .step-card {
+      position: relative;
+      top: auto;
+      right: auto;
+      bottom: auto;
+      left: auto;
     }
 
     .step-body {
+      min-height: 0;
       padding: 18px 18px 22px;
     }
 
@@ -689,6 +901,15 @@ const advantages = [
       font-size: 1.75rem;
     }
 
+    .process {
+      --node-y: 24px;
+      --rail-x: 8px;
+    }
+
+    .process-step {
+      padding-left: 32px;
+    }
+
     .step-body {
       padding: 16px 15px 18px;
     }
@@ -725,6 +946,17 @@ const advantages = [
       scroll-behavior: auto !important;
     }
 
+    .process-step::before {
+      transform: translateX(-50%) !important;
+    }
+
+    .process-step::after {
+      transform: translateX(-50%) scaleY(1) !important;
+    }
+
+    .step-node {
+      transform: translate(-50%, -50%) !important;
+    }
   }
 </style>
 

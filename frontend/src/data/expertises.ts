@@ -1,4 +1,6 @@
-export type Locale = "fr" | "en" | "ar";
+import type { Locale } from "../i18n/config";
+
+export type { Locale };
 type Category = "itnetcs" | "infracfa" | "secsur" | "sbsaf";
 type Copy = { title: string; subtitle: string; description: string; features: string[]; uses: string[] };
 type Entry = { category: Category; fr: Copy; en: Copy; ar: Copy };

@@ -14,7 +14,7 @@ import ChatMessage, {
 } from "./ChatMessage";
 
 import ChatInput from "./ChatInput";
-import { DZ_IT_KNOWLEDGE } from "../data/chatbot/Knowledge";
+import { DZ_IT_KNOWLEDGE } from "../../data/chatbot/knowledge";
 
 // const OLLAMA_URL = "http://127.0.0.1:11434/api/chat";
 

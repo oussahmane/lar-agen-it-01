@@ -1,4 +1,6 @@
-export type SectorLocale = "fr" | "en" | "ar";
+import type { Locale } from "../i18n/config";
+
+export type SectorLocale = Locale;
 export type SectorCopy = {
   eyebrow: string; name: string; title: string; accent: string; intro: string;
   features: { title: string; description: string }[];

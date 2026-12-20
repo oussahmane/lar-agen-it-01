@@ -1,70 +1,7 @@
 ---
-const domains = [
-  {
-    // number: "01",
-    title: "IT, RÉSEAUX & CYBERSÉCURITÉ",
-    description: "Des infrastructures IT performantes et sécurisées.",
-    subcategories: [
-      { label: "Réseaux d'entreprise", href: "/fr/expertises/reseaux-entreprise" },
-      { label: "Data Center", href: "/fr/expertises/data-center" },
-      { label: "Systèmes & Cloud", href: "/fr/expertises/systemes-cloud" },
-      { label: "Cybersécurité", href: "/fr/expertises/cybersecurite" },
-    ],
-  },
-  {
-    // number: "02",
-    title: "INFRASTRUCTURES CFA",
-    description: "Des infrastructures de communication intégrées.",
-    subcategories: [
-      { label: "VDI", href: "/fr/expertises/vdi" },
-      { label: "Fibre optique", href: "/fr/expertises/fibre-optique" },
-      { label: "Téléphonie", href: "/fr/expertises/telephonie" },
-      { label: "Audiovisuel", href: "/fr/expertises/audiovisuel" },
-      { label: "Collaboration", href: "/fr/expertises/collaboration" },
-    ],
-  },
-  {
-    // number: "03",
-    title: "SÉCURITÉ & SÛRETÉ",
-    description: "La protection des personnes et des installations.",
-    subcategories: [
-      { label: "Vidéosurveillance", href: "/fr/expertises/videosurveillance" },
-      { label: "Contrôle d'accès", href: "/fr/expertises/controle-acces" },
-      { label: "Intrusion", href: "/fr/expertises/intrusion" },
-      { label: "Interphonie", href: "/fr/expertises/interphonie" },
-      { label: "Parking", href: "/fr/expertises/parking" },
-    ],
-  },
-  {
-    // number: "04",
-    title: "SMART BUILDING & SAFETY",
-    description: "Des bâtiments intelligents et plus sûrs.",
-    subcategories: [
-      { label: "GTB / BMS", href: "/fr/expertises/gtb-bms" },
-      { label: "Détection incendie", href: "/fr/expertises/detection-incendie" },
-      { label: "CMSI", href: "/fr/expertises/cmsi" },
-      { label: "Extinction", href: "/fr/expertises/extinction" },
-      { label: "Supervision", href: "/fr/expertises/supervision" },
-    ],
-  },
-];
-const sectors = [
-  { label: "Industrie", href: "/fr/secteurs/industrie" },
-  { label: "Lieux publics & tertiaire", href: "/fr/secteurs/lieux-publics-tertiaire" },
-  { label: "Hôtellerie & santé", href: "/fr/secteurs/hotellerie-sante" },
-  { label: "Portuaire & logistique", href: "/fr/secteurs/ports-logistique" },
-  { label: "Administrations & secteur public", href: "/fr/secteurs/administration-services-publics" },
-  { label: "Énergie & Oil & Gas", href: "/fr/secteurs/energie-oil-gas" },
-  { label: "Transport", href: "/fr/secteurs/transport-mobilite" },
-  { label: "Aéroports", href: "/fr/secteurs/aeroports" },
-];
-const links = [
-  { label: "Accueil", href: "/" },
-  { label: "À propos", href: "/fr/about" },
-  { label: "Réalisations", href: "/fr/projects" },
-  { label: "Partenaires", href: "/fr/partners" },
-  { label: "Rejoignez-nous", href: "/fr/recrutement" },
-];
+import { navDomains as domains, navLinks as links, navSectors as sectors } from "../../data/navigation";
+import { getLanguageHref as buildLanguageHref, getLocaleFromPath, languageOptions } from "../../i18n/config";
+
 const currentPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
 const isHomePage = currentPath === "/";
 const isActive = (href: string) => {
@@ -75,19 +12,8 @@ const isActive = (href: string) => {
 const solutionsIsActive =
   domains.some((domain) => domain.subcategories.some((item) => isActive(item.href))) ||
   sectors.some((item) => isActive(item.href));
-const currentLocale = currentPath.match(/^\/(en|ar|fr)(?=\/|$)/)?.[1] ?? "fr";
-const languageOptions = [
-  { code: "en", label: "EN", flag: "🇬🇧", name: "English" },
-  { code: "ar", label: "AR", flag: "🇩🇿", name: "العربية" },
-  { code: "fr", label: "FR", flag: "🇫🇷", name: "Français" },
-];
-const getLanguageHref = (locale: string) => {
-  if (currentPath === "/") return locale === "fr" ? "/" : `/${locale}`;
-  const pathWithoutLocale = currentPath.replace(/^\/(en|ar|fr)(?=\/|$)/, "");
-  return locale === "fr"
-    ? `/fr${pathWithoutLocale}`
-    : `/${locale}${pathWithoutLocale}`;
-};
+const currentLocale = getLocaleFromPath(currentPath);
+const getLanguageHref = (locale: string) => buildLanguageHref(currentPath, locale);
 ---
 <header
   class:list={[

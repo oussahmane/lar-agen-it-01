@@ -1,18 +1,15 @@
 ---
-const apiBaseUrl = import.meta.env.API_BASE_URL;
+import { fetchLaravelServices, readServicesPayload } from "../../lib/api/services";
+import type { LaravelService, ServiceCard } from "../../types/service";
 
-if (!apiBaseUrl) {
-  throw new Error("API_BASE_URL is not configured.");
-}
-
-const response = await fetch(`${apiBaseUrl}/services?locale=fr`);
+const response = await fetchLaravelServices("fr");
 
 if (!response.ok) {
   throw new Error(`Failed to fetch services: ${response.status}`);
 }
 
 const payload = await response.json();
-const backendServices = Array.isArray(payload) ? payload : payload.data ?? [];
+const backendServices = readServicesPayload(payload) as LaravelService[];
 
 const iconBySlug: Record<string, string> = {
   "solutions-it": "solutions",
@@ -32,7 +29,7 @@ const tagBySlug: Record<string, string> = {
   "affichage": "DISPLAY SOLUTIONS",
 };
 
-const services = backendServices.map((service: any) => ({
+const services: ServiceCard[] = backendServices.map((service) => ({
   number: String(service.sort_order).padStart(2, "0"),
   title: service.title,
   description: service.excerpt || service.description || "",
